@@ -259,6 +259,118 @@ class PolicyRuleIntegrationTest {
         t.put("entryDate","2026-09-01");assertEquals("pending",call("au",t,false).get("status"));
         t.put("entryDate","2026-02-30");assertEquals("invalid",call("au",t,false).get("status"));
     }
+
+    @Test void guidedVisitRequiresActualTripFactsAndKeepsBilateralChecksPending() throws Exception {
+        Map<String, Object> trip = trip("guided");
+        trip.put("tripType", "stay");
+        trip.remove("passport");
+        assertEquals("passport_required", call("au", trip, false).get("reason"));
+        trip.put("passport", "ordinary");
+        trip.put("passportValid", false);
+        assertEquals("passport_validity", call("au", trip, false).get("reason"));
+        trip.put("passportValid", true);
+        assertEquals("eligible", call("au", trip, false).get("status"));
+        trip.put("purpose", "work");
+        assertEquals("visa_purpose", call("au", trip, false).get("reason"));
+        trip.put("purpose", "journalism");
+        assertEquals("visa_purpose", call("au", trip, false).get("reason"));
+        trip.put("purpose", "tourism");
+        Map<String, Object> thailand = call("thailand", trip, false);
+        assertEquals("pending", thailand.get("status"));
+        assertEquals("agreement_verification", thailand.get("reason"));
+        assertEquals(90, thailand.get("cumulativeDays"));
+        assertEquals(180, thailand.get("cumulativeWindowDays"));
+        assertTrue(String.valueOf(thailand.get("cumulativeSource")).contains("c1731181"));
+        trip.put("purpose", "private_affairs");
+        Map<String, Object> malaysia = call("my", trip, false);
+        assertEquals("pending", malaysia.get("status"));
+        assertEquals("agreement_verification", malaysia.get("reason"));
+        assertEquals(6, malaysia.get("minimumPassportMonths"));
+        assertTrue(String.valueOf(malaysia.get("cumulativeSource")).contains("c1731181"));
+    }
+
+    @Test void guidedHainanRequiresTheTravelerToConfirmTheRegionalScope() throws Exception {
+        Map<String, Object> trip = trip("guided");
+        trip.put("tripType", "stay");
+        Map<String, Object> direct = call("indonesia", trip, false);
+        assertEquals("no_direct_rule", direct.get("reason"));
+        assertEquals(true, direct.get("canCheckHainan"));
+        trip.put("checkHainan", true);
+        Map<String, Object> missing = call("indonesia", trip, false);
+        assertEquals("hainan_scope_required", missing.get("reason"));
+        assertNull(missing.get("indicativeLatestDeparture"));
+        trip.put("hainanOnly", true);
+        Map<String, Object> hainan = call("indonesia", trip, false);
+        assertEquals("pending", hainan.get("status"));
+        assertEquals("hainan_conditions", hainan.get("reason"));
+    }
+
+    @Test void guidedTransitUsesActualTimesAndLeavesPortAndPermitChecksPending() throws Exception {
+        Map<String, Object> trip = trip("guided");
+        trip.put("tripType", "transit");
+        trip.put("origin", "ID");
+        trip.put("destination", "SG");
+        trip.put("transitArrival", "2026-12-10T22:00");
+        trip.put("transitDeparture", "2026-12-11T22:00");
+        trip.remove("passport");
+        Map<String, Object> shortConnection = call("indonesia", trip, false);
+        assertEquals("transit24", shortConnection.get("recommendedRoute"));
+        assertEquals("transit24_port_check", shortConnection.get("reason"));
+        assertEquals(true, shortConnection.get("canCheckLongTransit"));
+        assertTrue(((List<?>) shortConnection.get("missingChecks")).contains("open_transit_ports"));
+        assertFalse(((List<?>) shortConnection.get("missingChecks")).contains("entry_exit_ports"));
+        assertEquals("transit24_port_check", call("thailand", trip, false).get("reason"));
+
+        trip.put("transitDeparture", "2026-12-11T22:01");
+        assertEquals("passport_required", call("indonesia", trip, false).get("reason"));
+        assertEquals("transit_not_listed", call("thailand", trip, false).get("reason"));
+        trip.put("passport", "ordinary");
+        Map<String, Object> longConnection = call("indonesia", trip, false);
+        assertEquals("transit240", longConnection.get("recommendedRoute"));
+        assertEquals("pending", longConnection.get("status"));
+        assertEquals("port_area_unverified", longConnection.get("reason"));
+        assertTrue(((List<?>) longConnection.get("missingChecks")).contains("transit_activities"));
+        assertTrue(String.valueOf(longConnection.get("countingSource")).startsWith("https://english.shanghai.gov.cn/"));
+        trip.put("transitDeparture", "2026-12-20T23:59");
+        assertEquals("port_area_unverified", call("indonesia", trip, false).get("reason"));
+        trip.put("transitDeparture", "2026-12-21T00:01");
+        assertEquals("duration_exceeded", call("indonesia", trip, false).get("reason"));
+        trip.put("transitDeparture", "2026-12-11T22:01");
+        trip.put("destination", "ID");
+        assertEquals("not_third_country", call("indonesia", trip, false).get("reason"));
+        trip.put("transitDeparture", "2026-12-10T21:59");
+        assertEquals("invalid_transit_times", call("indonesia", trip, false).get("reason"));
+    }
+
+    @Test void deadlineUsesOnlyTheEntryDateAndReturnsAConditionalCalculation() throws Exception {
+        String path = "/api/eligibility/au/deadline";
+        mvc.perform(post(path).contentType(MediaType.APPLICATION_JSON).content("{\"entryDate\":\"2028-12-31\"}"))
+                .andExpect(status().isOk()).andExpect(header().string("Cache-Control", "no-store"))
+                .andExpect(jsonPath("$.status").value("calculated")).andExpect(jsonPath("$.latestDeparture").value("2029-01-30"));
+        mvc.perform(post(path).contentType(MediaType.APPLICATION_JSON).content("{\"entryDate\":\"2029-01-01\"}"))
+                .andExpect(jsonPath("$.reason").value("policy_date_unconfirmed")).andExpect(jsonPath("$.latestDeparture").doesNotExist());
+        mvc.perform(post("/api/eligibility/thailand/deadline").contentType(MediaType.APPLICATION_JSON)
+                .content("{\"entryDate\":\"2026-12-31\"}"))
+                .andExpect(jsonPath("$.reason").value("calculator_scope")).andExpect(jsonPath("$.latestDeparture").doesNotExist());
+    }
+
+    @Test void allListedUnilateralPassportsRespectThePublishedExpiryAndStayLimit() throws Exception {
+        Map<String, Object> passports = mapper.readValue(
+                new org.springframework.core.io.ClassPathResource("unilateral.json").getInputStream(), Map.class);
+        assertEquals(50, passports.size());
+        Map<String, Object> visit = trip("guided");
+        visit.put("tripType", "stay");
+        visit.put("entryDate", "2028-12-31");
+        visit.put("departureDate", "2029-01-30");
+        for (String country : passports.keySet()) {
+            assertEquals("unilateral_basic_match", call(resolver.routeCode(country), visit, false).get("reason"), country);
+        }
+        visit.put("entryDate", "2029-01-01");
+        for (String country : passports.keySet()) {
+            String expected = "brunei".equals(country) ? "unilateral_basic_match" : "policy_date_unconfirmed";
+            assertEquals(expected, call(resolver.routeCode(country), visit, false).get("reason"), country);
+        }
+    }
     @Test void calculatorHandlesEndOfYearAndLeapDay()throws Exception{
         Map<String,Object> t=trip("direct");t.put("entryDate","2028-12-31");t.put("days",30);
         Map<String,Object> out=call("au",t,true);

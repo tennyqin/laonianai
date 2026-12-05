@@ -663,7 +663,8 @@
     "policySeo": {
       "unilateral": {
         "titleEn": "Australia to China Visa-Free 30 Days | Australian Passport Entry Rules",
-        "titleZh": "澳大利亚护照来华30天免签 | 入境条件与停留规则"
+        "titleZh": "澳洲护照去中国免签吗？30天免签条件与入境期限",
+        "headingZh": "澳洲护照去中国免签吗？"
       },
       "transit": {
         "titleEn": "Australia China 240-Hour Transit Visa-Free | Australian Passport Rules",
@@ -842,6 +843,18 @@
       "hainan": {
         "titleEn": "Canada to Hainan Visa-Free | 30-Day Regional Entry Rules",
         "titleZh": "加拿大公民赴海南30天免签 | 区域入境规则"
+      }
+    }
+  },
+  "indonesia": {
+    "policySeo": {
+      "transit": {
+        "titleEn": "China 240-Hour Visa-Free Transit for Indonesian Passports",
+        "titleZh": "印尼护照中国240小时过境免签｜第三地行程与口岸",
+        "headingEn": "Can Indonesian passport holders use China’s 240-hour visa-free transit?",
+        "headingZh": "印尼护照可以使用中国240小时过境免签吗？",
+        "descriptionEn": "Check China’s 240-hour visa-free transit for Indonesian ordinary passports. Compare onward itineraries and verify your confirmed ticket, eligible entry port and permitted stay area.",
+        "descriptionZh": "印尼普通护照经中国前往第三国或地区可核对240小时过境免签。查看联程客票、适用入境口岸和允许停留区域。"
       }
     }
   }

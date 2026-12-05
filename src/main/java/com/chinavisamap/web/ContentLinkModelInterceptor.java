@@ -146,7 +146,8 @@ public class ContentLinkModelInterceptor implements HandlerInterceptor {
                     Set<String> types = countryPolicyTypes.getOrDefault(primary, Collections.emptySet());
                     String topic = String.valueOf(article.getOrDefault("topicCluster", ""));
                     String route = "transit".equals(topic) && types.contains("transit") ? "transit240"
-                            : "hainan".equals(topic) && types.contains("hainan") ? "hainan" : "auto";
+                            : "hainan".equals(topic) && types.contains("hainan") ? "hainan"
+                            : "direct".equals(article.get("checkerRoute")) && types.contains("unilateral") ? "direct" : "auto";
                     String anchor = "dates".equals(article.get("toolIntent")) && types.contains("unilateral")
                             ? "stay-calculator" : "eligibility-checker";
                     mav.addObject("articleCheckerUrl", "/country/" + primary + "?lang=" + lang

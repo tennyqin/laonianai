@@ -19,6 +19,8 @@ import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.util.UriComponentsBuilder;
 
 import java.net.URI;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import javax.servlet.http.HttpServletRequest;
 import java.util.*;
 import java.util.stream.Collectors;
@@ -193,7 +195,9 @@ public class CountryController {
         model.addAttribute("agreementTermsVerified", Boolean.TRUE.equals(ruleEngine.rule(detailCountry).get("limitsVerified")));
         model.addAttribute("lang", normalizedLang);
         model.addAttribute("countryFlag", flagService.flag(pageCode));
-        model.addAttribute("countryExtra", extra);
+        model.addAttribute("countryExtra", schemaExtra);
+        model.addAttribute("policyExpiryDate", "unilateral".equals(type)
+                ? formatPolicyExpiry(policy.getPolicyExpiry(), "zh".equals(normalizedLang)) : "");
         model.addAttribute("countryProfile", buildCountryProfile(pageCode, detailCountry, rootExtra));
         model.addAttribute("countryIntent", policyIntent);
         model.addAttribute("relatedArticles", findRelatedArticles(detailCountry, pageCode, normalizedLang));
@@ -319,8 +323,8 @@ public class CountryController {
                       : "This page describes the recorded policy. Availability for the current date is not confirmed. Check official updates and your planned entry date before arranging travel.";
         }
         if ("unilateral".equals(type)) {
-            return zh ? "符合当前单方面免签条件的普通护照持有人，可以按这一路径免签入境中国。"
-                      : "Eligible ordinary-passport holders can use this unilateral visa-free route under the current conditions.";
+            return zh ? "符合条件的" + n + "普通护照持有人可免签入境中国，单次最长停留" + stayText(country, true) + "。"
+                      : "Eligible ordinary passport holders from " + n + " can enter China visa-free for up to " + stayText(country, false) + " per visit.";
         }
         if ("mutual".equals(type)) {
             return zh ? "符合中外互免签证协定条件的护照持有人，可以按协定免签入境。"
@@ -555,16 +559,9 @@ public class CountryController {
         }
         Map<String,Object> priority = priorityContentMap.get(resolver.policyKey(code));
         Object policySeo = priority == null ? null : priority.get("policySeo");
-        String priorityTitleEn = "", priorityTitleZh = "";
-        if (policySeo instanceof Map) {
-            Object item = ((Map<?,?>) policySeo).get(type);
-            if (item instanceof Map) {
-                priorityTitleEn = String.valueOf(((Map<?,?>) item).get("titleEn") == null ? "" : ((Map<?,?>) item).get("titleEn"));
-                priorityTitleZh = String.valueOf(((Map<?,?>) item).get("titleZh") == null ? "" : ((Map<?,?>) item).get("titleZh"));
-            }
-        }
-        String seoTitleEn = firstNonBlank(priorityTitleEn, firstNonBlank(string(rootExtra,"policySeoTitleEn"), defaultTitleEn));
-        String seoTitleZh = firstNonBlank(priorityTitleZh, firstNonBlank(string(rootExtra,"policySeoTitleZh"), defaultTitleZh));
+        Map<String, Object> routeSeo = asMap(asMap(policySeo).get(type));
+        String seoTitleEn = firstNonBlank(string(routeSeo, "titleEn"), firstNonBlank(string(rootExtra, "policySeoTitleEn"), defaultTitleEn));
+        String seoTitleZh = firstNonBlank(string(routeSeo, "titleZh"), firstNonBlank(string(rootExtra, "policySeoTitleZh"), defaultTitleZh));
         // Never let an English-only source value leak into the Chinese <title>.
         // If a localized value contains no Chinese characters, use the route-specific
         // Chinese title generated above.
@@ -576,10 +573,10 @@ public class CountryController {
         // Policy pages need their own search intent. Do not reuse the country-home
         // description because direct entry, bilateral exemption, transit and Hainan
         // answer materially different queries.
-        m.put("seoDescEn", policySeoDescription(country, type, policy, false));
-        m.put("seoDescZh", policySeoDescription(country, type, policy, true));
-        m.put("policyHeadingEn", policyHeading(country, type, false));
-        m.put("policyHeadingZh", policyHeading(country, type, true));
+        m.put("seoDescEn", firstNonBlank(string(routeSeo, "descriptionEn"), policySeoDescription(country, type, policy, false)));
+        m.put("seoDescZh", firstNonBlank(string(routeSeo, "descriptionZh"), policySeoDescription(country, type, policy, true)));
+        m.put("policyHeadingEn", firstNonBlank(string(routeSeo, "headingEn"), policyHeading(country, type, false)));
+        m.put("policyHeadingZh", firstNonBlank(string(routeSeo, "headingZh"), policyHeading(country, type, true)));
         return m;
     }
 
@@ -617,8 +614,21 @@ public class CountryController {
                     : "China–" + n + " mutual visa exemption: check the covered passport category, permitted purpose, stay limits, entry conditions and agreement terms.";
         }
         String stay = isBlank(c.getStayDays()) ? (zh ? "政策规定期限" : "the listed stay period") : c.getStayDays() + (zh ? "天" : " days");
+        String expiry = formatPolicyExpiry(p.getPolicyExpiry(), zh);
+        if (!expiry.isEmpty()) {
+            return zh ? n + "普通护照符合条件可免签来华最长" + stay + "，适用入境日期截至" + expiry + "。核对适用事由并计算最晚离境日。"
+                    : "Eligible ordinary passport holders from " + n + " can enter China visa-free for up to " + stay
+                    + " for entry through " + expiry + ". Check your trip and calculate your latest departure date.";
+        }
         return zh ? n + "普通护照来华" + stay + "单方面免签政策：查询允许事由、护照要求、停留期限及入境条件。"
                 : n + " ordinary-passport holders: check the China unilateral visa-free route, permitted purposes, maximum stay of " + stay + ", passport and entry conditions.";
+    }
+
+    private String formatPolicyExpiry(String expiry, boolean zh) {
+        if (isBlank(expiry)) return "";
+        DateTimeFormatter formatter = zh ? DateTimeFormatter.ofPattern("uuuu年M月d日", Locale.CHINA)
+                : DateTimeFormatter.ofPattern("MMMM d, uuuu", Locale.ENGLISH);
+        return LocalDate.parse(expiry).format(formatter);
     }
 
     private String policyIntentSummary(CountryDetail c,String type,CountryPolicy p,boolean zh){
@@ -751,7 +761,7 @@ public class CountryController {
         Map<String,Object> verifiedRule=ruleEngine.rule(detailCountry);
         policy.setOfficialSource(String.valueOf(verifiedRule.get("source")));
         policy.setLastVerified(String.valueOf(verifiedRule.get("verifiedAsOf")));
-        policy.setPolicyExpiry(firstNonBlank(string(extra, "policyExpiry"), detailCountry.getPolicyExpiry()));
+        policy.setPolicyExpiry(string(verifiedRule, "policyExpiry"));
         policy.setPermittedPurposesEn(firstNonBlank(string(extra, "permittedPurposesEn"), detailCountry.getPurpose()));
         policy.setPermittedPurposesZh(firstNonBlank(string(extra, "permittedPurposesZh"), detailCountry.getPurposeZh()));
         boolean transit = "transit".equals(type); boolean mutual = "mutual".equals(type); boolean hainan = "hainan".equals(type);

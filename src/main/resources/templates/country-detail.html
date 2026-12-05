@@ -29,6 +29,10 @@
             <span class="yes" th:text="${lang=='en'?decisionLabelEn:decisionLabelZh}"></span>
             <div class="pd-answer-title" th:text="${lang=='en'?decisionTitleEn:decisionTitleZh}"></div>
             <div class="pd-answer-text" th:text="${lang=='en'?policyDecisionEn:policyDecisionZh}"></div>
+            <div class="pd-expiry" th:if="${!#strings.isEmpty(policyExpiryDate)}">
+                <span th:text="${lang=='en'?'Last published date for entry':'已公布的最晚入境日期'}"></span>
+                <time th:datetime="${policy.policyExpiry}" th:text="${policyExpiryDate}"></time>
+            </div>
             <div class="pd-muted" th:text="${lang=='en'?decisionNoteEn:decisionNoteZh}"></div>
         </div>
         <div class="pd-trip-action">
@@ -42,10 +46,14 @@
             <div class="pd-stat"><small th:text="${lang=='en'?'Last verified':'最近核验'}"></small><b th:text="${policy.lastVerified}"></b></div>
         </div></section>
     <nav class="pd-nav"><a th:href="${countryOverviewUrl}" th:text="${lang=='en'?'Country overview':'国家概览'}"></a><a th:each="item : ${policyNavItems}" th:classappend="${item['type'] == type ? 'active' : ''}" th:href="${item['url']}" th:text="${item['label']}"></a></nav>
+    <section class="pd-section" th:if="${hasPolicyExplain}">
+        <h2 th:text="${lang=='en'?'Check your itinerary':'核对你的行程'}"></h2>
+        <p th:text="${policyExplainText}"></p>
+        <a th:href="${policy.officialSource}" th:text="${lang=='en'?'Check the official policy and port list':'核对官方政策及口岸名单'}"></a>
+    </section>
     <section class="pd-section"><h2 th:text="${lang=='en'?'Policy summary':'政策摘要'}"></h2><div class="pd-list"><div class="pd-item"><strong th:text="${lang=='en'?'Permitted purposes':'允许的出行目的'}"></strong><span th:text="${lang=='en'?policy.permittedPurposesEn:policy.permittedPurposesZh}"></span></div><div class="pd-item"><strong th:text="${lang=='en'?'Passport':'护照'}"></strong><span th:text="${lang=='en'?policy.passportTypeEn:policy.passportTypeZh}"></span></div><div class="pd-item"><strong th:text="${lang=='en'?'Passport validity':'护照要求'}"></strong><span th:text="${lang=='en'?policy.passportValidityEn:policy.passportValidityZh}"></span></div><div class="pd-item"><strong th:text="${lang=='en'?'Entry conditions':'入境条件'}"></strong><span th:text="${lang=='en'?policy.entryCountEn:policy.entryCountZh}"></span></div></div></section>
     <section class="pd-section"><h2 th:text="${lang=='en'?'Detailed rules':'详细规则'}"></h2><p th:text="${detailRuleText}"></p><p th:if="${hasDetailNotes}" th:text="${detailNotesText}"></p><p th:if="${hasDetailPorts}"><strong th:text="${lang=='en'?'Entry ports: ':'入境口岸：'}"></strong><span th:text="${detailPortsText}"></span></p></section>
     <section class="pd-section"><h2 th:text="${lang=='en'?'Documents and practical checks':'材料与实际核验'}"></h2><div class="pd-list"><div class="pd-item"><strong th:text="${lang=='en'?'Return / onward travel':'返程 / 后续行程'}"></strong><span th:text="${lang=='en'?policy.onwardTicketEn:policy.onwardTicketZh}"></span></div><div class="pd-item"><strong th:text="${lang=='en'?'Accommodation':'住宿信息'}"></strong><span th:text="${lang=='en'?policy.accommodationEn:policy.accommodationZh}"></span></div><div class="pd-item"><strong th:text="${lang=='en'?'Supporting documents':'辅助证明'}"></strong><span th:text="${lang=='en'?policy.financialProofEn:policy.financialProofZh}"></span></div><div class="pd-item"><strong th:text="${lang=='en'?'Staying longer':'延长停留'}"></strong><span th:text="${lang=='en'?policy.extensionRuleEn:policy.extensionRuleZh}"></span></div></div></section>
-    <section class="pd-section" th:if="${hasPolicyExplain}"><h2 th:text="${lang=='en'?'What this means in practice':'实际出行怎么理解'}"></h2><p th:text="${policyExplainText}"></p></section>
 
     <section class="pd-section" th:if="${policyFaqsAvailable}"><h2 th:text="${lang=='en'?'Frequently asked questions':'常见问题'}"></h2><details th:each="faq : ${policyFaqList}" class="pd-faq"><summary class="pd-faq-q" th:text="${faq.q}"></summary><p class="pd-muted" th:text="${faq.a}"></p></details></section>
     <p class="pd-muted" th:if="${type=='mutual' and !agreementTermsVerified}" th:text="${lang=='en'?'The verification date covers the bilateral nationality/passport list. Detailed stay, cumulative limits and purpose clauses have not all been verified for this agreement; confirm them with the official authority.':'该核验日期对应互免国籍及护照名单；本协定的具体停留、累计期限和事由条款尚未全部核实，请向官方确认。'}"></p>

@@ -46,6 +46,8 @@
                 <span th:text="${article['displayModifiedDate']}"></span>
             </th:block>
         </div>
+        <p class="article-lead" th:if="${article['leadEn'] != null and article['leadZh'] != null}"
+           th:text="${lang == 'en' ? article['leadEn'] : article['leadZh']}"></p>
         <aside class="article-task" th:if="${articleToolIntent!='none'}" aria-label="Trip tools">
             <strong th:text="${articleToolIntent=='dates'?(lang=='en'?'Apply the counting rule to your travel dates':'按你的出行日期核对停留期限'):(articleToolIntent=='transit24'?(lang=='en'?'Check your actual connection':'检查你的实际中转行程'):(lang=='en'?'Check how these rules apply to your trip':'检查这些规则是否适用于你的行程'))}"></strong>
             <p th:text="${lang=='en'?'Your passport, dates and route matter. A general guide cannot confirm your individual entry permission.':'护照、日期与行程决定适用路径；通用文章不能确认个人入境许可。'}"></p>

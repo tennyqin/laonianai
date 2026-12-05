@@ -19,4 +19,8 @@ public class EligibilityApiController {
     public ResponseEntity<Map<String,Object>> calculate(@PathVariable String code,@RequestBody Map<String,Object> input){
         return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(engine.evaluate(code,input,true));
     }
+    @PostMapping("/{code}/deadline")
+    public ResponseEntity<Map<String, Object>> deadline(@PathVariable String code, @RequestBody Map<String, Object> input) {
+        return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(engine.unilateralDeadline(code, input));
+    }
 }

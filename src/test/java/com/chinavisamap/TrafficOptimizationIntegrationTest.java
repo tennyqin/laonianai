@@ -134,6 +134,49 @@ class TrafficOptimizationIntegrationTest {
         }
     }
 
+    @Test void targetedPolicyPagesRenderTheVerifiedTermsAndConsistentMetadata() throws Exception {
+        for (String lang : Arrays.asList("en", "zh")) {
+            for (String route : Arrays.asList("au/unilateral", "gb/unilateral", "indonesia/transit")) {
+                MvcResult result = mvc.perform(get("/country/" + route).param("lang", lang))
+                        .andExpect(status().isOk()).andReturn();
+                Map<String, Object> model = result.getModelAndView().getModel();
+                Map<?, ?> intent = (Map<?, ?>) model.get("countryIntent");
+                String localeSuffix = "zh".equals(lang) ? "Zh" : "En";
+                String html = result.getResponse().getContentAsString(java.nio.charset.StandardCharsets.UTF_8);
+                JsonNode web = mapper.readTree(String.valueOf(model.get("structuredData"))).path("@graph").get(0);
+                assertEquals(intent.get("seoTitle" + localeSuffix), web.path("name").asText());
+                assertEquals(intent.get("seoDesc" + localeSuffix), web.path("description").asText());
+                if (route.endsWith("/unilateral")) {
+                    assertTrue(html.contains("<time datetime=\"2028-12-31\">"));
+                    assertTrue(html.contains("entryMode=direct#stay-calculator"));
+                } else {
+                    String city = "zh".equals(lang) ? "雅加达" : "Jakarta";
+                    String destination = "zh".equals(lang) ? "新加坡" : "Singapore";
+                    assertTrue(html.contains(city + " →"));
+                    assertTrue(html.contains("→ " + destination));
+                    assertTrue(html.contains("https://www.nia.gov.cn/n741440/n741577/c1731205/content.html"));
+                    assertTrue(html.contains("entryMode=transit240&amp;purpose=transit#eligibility-checker"));
+                }
+            }
+        }
+        assertEquals("", model("/country/brunei/unilateral", "zh").get("policyExpiryDate"));
+    }
+
+    @Test void ukArticleAnswersBeforeShowingTheDirectEntryTool() throws Exception {
+        for (String lang : Arrays.asList("en", "zh")) {
+            MvcResult result = mvc.perform(get("/articles/uk-china-direct-2026").param("lang", lang))
+                    .andExpect(status().isOk()).andReturn();
+            String html = result.getResponse().getContentAsString(java.nio.charset.StandardCharsets.UTF_8);
+            int leadStart = html.indexOf("class=\"article-lead\"");
+            int toolStart = html.indexOf("class=\"article-task\"");
+            String publishedDeadline = "zh".equals(lang) ? "2028年12月31日24时" : "December 31, 2028";
+            assertTrue(leadStart >= 0 && toolStart > leadStart);
+            assertTrue(html.substring(leadStart, toolStart).contains(publishedDeadline));
+            assertEquals("/country/gb?lang=" + lang + "&entryMode=direct#eligibility-checker",
+                    result.getModelAndView().getModel().get("articleCheckerUrl"));
+        }
+    }
+
     private Map<String,Object> model(String path, String lang) throws Exception {
         return mvc.perform(get(path).param("lang", lang)).andExpect(status().isOk()).andReturn().getModelAndView().getModel();
     }

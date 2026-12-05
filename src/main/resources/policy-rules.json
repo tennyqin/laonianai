@@ -94,7 +94,8 @@
           "business",
           "exchange",
           "transit",
-          "medical"
+          "medical",
+          "private_affairs"
         ],
         "perEntryDays": 30,
         "cumulativeDays": 90,

@@ -1606,7 +1606,9 @@
       "officialSource": "https://www.nia.gov.cn/n741440/n741577/c1731205/content.html",
       "lastVerified": "2026-10-17",
       "onwardTicketEn": "A confirmed onward ticket with date and seat to a third country or region is required. The preceding departure country/region and onward destination must differ; nationality is not a substitute for the departure point.",
-      "onwardTicketZh": "须持前往第三国或地区且日期、座位已确定的联程客票。前段出发国家或地区须与后续目的地不同；护照国籍不能替代实际出发地。"
+      "onwardTicketZh": "须持前往第三国或地区且日期、座位已确定的联程客票。前段出发国家或地区须与后续目的地不同；护照国籍不能替代实际出发地。",
+      "policyExplainEn": "Jakarta → mainland China → Singapore meets the third-country itinerary condition. Jakarta → mainland China → Jakarta returns to the same country and fails this condition. Carry your Indonesian ordinary passport and a confirmed onward ticket with a fixed date and itinerary. Check the official list for your entry port and stay within the permitted area.",
+      "policyExplainZh": "雅加达 → 中国大陆 → 新加坡符合前往第三国或地区的行程条件。雅加达 → 中国大陆 → 雅加达回到同一国家，不符合这项条件。请持印尼普通护照及日期和行程已确定的联程客票，按官方名单核对入境口岸，并在规定区域内停留。"
     },
     "hainan": {
       "officialSource": "https://www.nia.gov.cn/n741440/n741577/c1699641/content.html",
