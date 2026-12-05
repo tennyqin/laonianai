@@ -78,11 +78,13 @@ class SiteAuditIntegrationTest {
             dates.put(url.getElementsByTagName("loc").item(0).getTextContent(), url.getElementsByTagName("lastmod").item(0).getTextContent());
         }
         for (String lang : new String[]{"en", "zh"}) {
-            assertEquals("2026-11-07", dates.get("https://chinavisamap.com/?lang=" + lang));
+            assertEquals("2026-12-05", dates.get("https://chinavisamap.com/?lang=" + lang));
+            assertEquals("2026-12-05", dates.get("https://chinavisamap.com/country/au?lang=" + lang));
+            assertEquals("2026-12-05", dates.get("https://chinavisamap.com/country/au/unilateral?lang=" + lang));
             assertEquals("2026-11-07", dates.get("https://chinavisamap.com/country/thailand?lang=" + lang));
             assertEquals(metadata.sitemapBaselineLastModified(), dates.get("https://chinavisamap.com/country/us/transit?lang=" + lang));
         }
-        assertEquals("2026-11-01", metadata.lastVerified());
+        assertEquals("2026-12-05", metadata.lastVerified());
     }
 
     @Test void malformedRequiredJsonFailsInsteadOfRenderingAnEmptySite() throws Exception {

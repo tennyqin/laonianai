@@ -26,7 +26,7 @@
     "homeCustomFaqsEn": [
       {
         "q": "Do South Korean passport holders need a visa to visit China?",
-        "a": "Eligible ordinary-passport holders may use the recorded unilateral route for covered short-term visits of up to 30 days. Check the actual purpose and travel date; the current record runs through December 31, 2026."
+        "a": "Eligible ordinary-passport holders may use the recorded unilateral route for covered short-term visits of up to 30 days. Check the actual purpose and travel date; the current record runs through December 31, 2028."
       },
       {
         "q": "How do I count the 30-day stay?",
@@ -48,7 +48,7 @@
     "homeCustomFaqsZh": [
       {
         "q": "韩国护照持有人去中国需要签证吗？",
-        "a": "符合条件的普通护照持有人可按现有单方面免签政策从事规定的短期访问，最长停留30天。须核对实际事由和入境日期，当前政策记录执行至2026年12月31日。"
+        "a": "符合条件的普通护照持有人可按现有单方面免签政策从事规定的短期访问，最长停留30天。须核对实际事由和入境日期，当前政策记录执行至2028年12月31日。"
       },
       {
         "q": "来华免签30天从哪天开始算？",
@@ -769,15 +769,15 @@
     "tier": "A",
     "routeCode": "ca",
     "homeSeoTitleEn": "Do Canadians Need a Visa for China? | 30-Day Rules 2026",
-    "homeSeoDescEn": "Canadian ordinary-passport holders: check China’s 30-day visa-free conditions, covered purposes and December 31, 2026 policy expiry. Check your trip dates and compare transit routes.",
+    "homeSeoDescEn": "Canadian ordinary-passport holders: check China’s 30-day visa-free conditions, covered purposes and December 31, 2028 policy expiry. Check your trip dates and compare transit routes.",
     "homeSeoTitleZh": "加拿大护照去中国免签吗？2026年30天条件与期限",
-    "homeSeoDescZh": "加拿大普通护照符合条件可免签来华最长30天，现行政策至2026年12月31日。核对旅游、商务、探亲等事由、出行日期及材料，区分直接免签与过境路线。",
+    "homeSeoDescZh": "加拿大普通护照符合条件可免签来华最长30天，现行政策至2028年12月31日。核对旅游、商务、探亲等事由、出行日期及材料，区分直接免签与过境路线。",
     "homeHeroQuestionEn": "Do Canadian citizens need a visa for China?",
     "homeHeroQuestionZh": "加拿大公民去中国需要签证吗？",
     "homeHeroAnswerEn": "Eligible Canadian ordinary-passport holders may use the current 30-day visa-free route and may also qualify for 240-hour transit when all transit conditions are met.",
     "homeHeroAnswerZh": "符合条件的加拿大普通护照持有人可适用当前30天免签，也可能在满足全部过境条件时适用240小时过境。",
-    "homeIntroEn": "For a China-destination trip, first check the 30-day unilateral route, currently stated through December 31, 2026. Work and formal study need the appropriate visa. Use 240-hour transit only for a qualifying onward trip to a third country or region.",
-    "homeIntroZh": "以中国为目的地时，先核对30天单方面免签，现行政策至2026年12月31日。工作、正式学习等活动应办理相应签证；经中国前往第三国或地区时，再单独判断240小时过境。",
+    "homeIntroEn": "For a China-destination trip, first check the 30-day unilateral route, currently stated through December 31, 2028. Work and formal study need the appropriate visa. Use 240-hour transit only for a qualifying onward trip to a third country or region.",
+    "homeIntroZh": "以中国为目的地时，先核对30天单方面免签，现行政策至2028年12月31日。工作、正式学习等活动应办理相应签证；经中国前往第三国或地区时，再单独判断240小时过境。",
     "homeImportantNotesEn": [
       "Direct entry and transit are separate routes.",
       "Transit requires a qualifying onward itinerary.",

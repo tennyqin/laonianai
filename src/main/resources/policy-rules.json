@@ -1,6 +1,6 @@
 {
-  "version": "2026-11-01",
-  "verifiedAsOf": "2026-11-01",
+  "version": "2026-12-05",
+  "verifiedAsOf": "2026-12-05",
   "defaults": {
     "unilateral": {
       "purposes": [
@@ -18,7 +18,7 @@
       "noPublishedExpiry": false,
       "limitsVerified": true,
       "source": "https://cs.mfa.gov.cn/lh/lhqz_149493/cjwd/",
-      "verifiedAsOf": "2026-11-01"
+      "verifiedAsOf": "2026-12-05"
     },
     "mutual": {
       "purposes": [],

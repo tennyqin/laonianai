@@ -26,6 +26,9 @@ public class PolicyRuleEngine {
     }
     public String today() { return LocalDate.now(ZoneId.of("Asia/Shanghai")).toString(); }
     public String version() { return text(data.get("version")); }
+    public String verifiedAsOf(String type) {
+        return text(map(map(data.get("defaults")).get(type)).getOrDefault("verifiedAsOf", data.get("verifiedAsOf")));
+    }
     public boolean countryExists(String code) { String k=resolver.policyKey(code); return policies.values().stream().anyMatch(m->m.containsKey(k)); }
     public Map<String,Object> rule(CountryDetail p) {
         Map<String,Object> r=new LinkedHashMap<>(map(map(data.get("defaults")).get(p.getPolicyType())));

@@ -25,7 +25,7 @@ public class TransitCheckController {
         }
         places.sort(Comparator.comparing(p->p.get("name")));
         model.addAttribute("places",places);model.addAttribute("lang",lang);model.addAttribute("todayChina",rules.today());
-        model.addAttribute("lastVerified",rules.version());
+        model.addAttribute("lastVerified",rules.verifiedAsOf("transit"));
         model.addAttribute("canonicalUrl",seo.canonical("/transit-check",lang));model.addAttribute("hreflang",seo.hreflang("/transit-check"));
         return "transit-check";
     }

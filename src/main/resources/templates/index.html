@@ -97,7 +97,11 @@
     </section>
     <div th:if="${!searched}">
         <div class="intro-block"><p th:text="${lang == 'en' ? introPara1 : introPara1Zh}"></p><p th:text="${lang == 'en' ? introPara2 : introPara2Zh}"></p></div>
-        <div class="alert-block expiry-block"><strong th:text="${lang == 'en' ? '⚠️ Policy Expiry Reminder' : '⚠️ 政策到期提醒'}"></strong><p th:text="${lang == 'en' ? expiryNote : expiryNoteZh}"></p></div>
+        <div class="alert-block expiry-block">
+            <strong th:text="${lang == 'en' ? '⚠️ Policy Expiry Reminder' : '⚠️ 政策到期提醒'}"></strong>
+            <p th:text="${lang == 'en' ? expiryNote : expiryNoteZh}"></p>
+            <a th:href="${expiryNoticeUrl}" th:text="${lang == 'en' ? 'Official extension notice' : '官方延期公告'}"></a>
+        </div>
         <div class="section compare-section"><h2 class="title" th:text="${lang == 'en' ? compareTableTitle : compareTableTitleZh}"></h2><div class="table-wrap"><table class="policy-table"><tbody><tr th:each="row : ${compareRows}"><td th:text="${lang == 'en' ? row.label : row.labelZh}"></td><td th:text="${lang == 'en' ? row.col1 : row.col1Zh}"></td><td th:text="${lang == 'en' ? row.col2 : row.col2Zh}"></td><td th:text="${lang == 'en' ? row.col3 : row.col3Zh}"></td></tr></tbody></table></div></div>
         <div class="section faq-section"><h2 class="title" th:text="${lang == 'en' ? 'Frequently Asked Questions' : '常见问题'}"></h2><div class="faq-items"><details class="faq-item" th:each="item : ${faqs}"><summary class="faq-q"><span th:text="${lang == 'en' ? item.q : item.qZh}"></span><span class="faq-toggle" aria-hidden="true">+</span></summary><div class="faq-a"><div th:text="${lang == 'en' ? item.a : item.aZh}"></div></div></details></div></div>
     </div>

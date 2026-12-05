@@ -72,7 +72,7 @@ class PolicyRuleIntegrationTest {
         t.put("days",7);t.put("passportValid",false);assertEquals("passport_validity",call("korea",t,false).get("reason"));
         t.put("passportValid",true);t.put("purpose","study");assertEquals("visa_purpose",call("korea",t,false).get("reason"));
         t.put("purpose","study_tour");assertEquals("eligible",call("korea",t,false).get("status"));
-        t.put("entryDate","2027-01-01");assertEquals("policy_date_unconfirmed",call("korea",t,false).get("reason"));
+        t.put("entryDate","2029-01-01");assertEquals("policy_date_unconfirmed",call("korea",t,false).get("reason"));
         t=trip("transit240");t.put("origin","KR");t.put("destination","KR");
         assertEquals("not_third_country",call("korea",t,false).get("reason"));
         t.put("destination","JP");assertEquals("port_area_unverified",call("korea",t,false).get("reason"));
@@ -246,18 +246,23 @@ class PolicyRuleIntegrationTest {
         assertEquals("ineligible",call("au",t,false).get("status"));
         t.put("days",7);t.put("purpose","medical");assertEquals("pending",call("au",t,false).get("status"));
     }
-    @Test void entryDatesDoNotAssumeExtensions()throws Exception{
-        Map<String,Object> t=trip("direct");t.put("entryDate","2027-01-01");
-        assertEquals("policy_date_unconfirmed",call("au",t,false).get("reason"));
-        assertEquals("eligible",call("russia",t,false).get("status"));
-        t.put("entryDate","2028-01-01");assertEquals("pending",call("russia",t,false).get("status"));
+    @Test void entryDatesRespectPublishedUnilateralExtension()throws Exception{
+        Map<String,Object> t=trip("direct");t.put("entryDate","2028-12-31");
+        for (String code : Arrays.asList("au", "russia", "gb", "jp", "ca")) {
+            assertEquals("eligible", call(code, t, false).get("status"), code);
+        }
+        t.put("entryDate","2029-01-01");
+        for (String code : Arrays.asList("au", "russia", "gb", "jp", "ca")) {
+            assertEquals("policy_date_unconfirmed", call(code, t, false).get("reason"), code);
+        }
+        assertEquals("eligible", call("brunei", t, false).get("status"));
         t.put("entryDate","2026-09-01");assertEquals("pending",call("au",t,false).get("status"));
         t.put("entryDate","2026-02-30");assertEquals("invalid",call("au",t,false).get("status"));
     }
     @Test void calculatorHandlesEndOfYearAndLeapDay()throws Exception{
-        Map<String,Object> t=trip("direct");t.put("entryDate","2026-12-31");t.put("days",30);
+        Map<String,Object> t=trip("direct");t.put("entryDate","2028-12-31");t.put("days",30);
         Map<String,Object> out=call("au",t,true);
-        assertEquals("2027-01-01",out.get("countingStart"));assertEquals("2027-01-30",out.get("latestDeparture"));
+        assertEquals("2029-01-01",out.get("countingStart"));assertEquals("2029-01-30",out.get("latestDeparture"));
         t.put("entryDate","2028-02-28");out=call("brunei",t,true);
         assertEquals("2028-02-29",out.get("countingStart"));assertEquals("2028-03-29",out.get("latestDeparture"));
         t.put("entryDate","2026-10-20");assertEquals("pending",call("my",t,true).get("status"));
