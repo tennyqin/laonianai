@@ -184,7 +184,9 @@ class PolicyRuleIntegrationTest {
         for(int i=0;i<urls.getLength();i++){
             org.w3c.dom.Element url=(org.w3c.dom.Element)urls.item(i);
             String loc=url.getElementsByTagNameNS("http://www.sitemaps.org/schemas/sitemap/0.9","loc").item(0).getTextContent();
-            assertTrue(locations.add(loc),loc);assertEquals(3,url.getElementsByTagNameNS("http://www.w3.org/1999/xhtml","link").getLength());
+            boolean hasLocalGuide = loc.matches("https://chinavisamap.com/(ja/china-visa/japan|ko/china-visa/korea|th/china-visa/thailand|country/(jp|korea|thailand)\\?lang=(en|zh))");
+            assertTrue(locations.add(loc), loc);
+            assertEquals(hasLocalGuide ? 4 : 3, url.getElementsByTagNameNS("http://www.w3.org/1999/xhtml", "link").getLength());
             assertFalse(loc.contains("entryMode"));
         }
         List<Map<String,Object>> articles=mapper.readValue(new org.springframework.core.io.ClassPathResource("articles.json").getInputStream(),List.class);
@@ -408,6 +410,19 @@ class PolicyRuleIntegrationTest {
             assertEquals("pending",out.get("status"));assertEquals(30,out.get("perEntryDays"));
             assertEquals(90,out.get("cumulativeDays"));assertEquals(180,out.get("cumulativeWindowDays"));
         }
+    }
+    @Test void bilateralListDoesNotSupplyUnverifiedPerEntryLimits() throws Exception {
+        Map<String, Object> result = call("al", trip("direct"), false);
+        assertEquals("agreement_verification", result.get("reason"));
+        assertFalse(result.containsKey("perEntryDays"));
+        assertFalse(engine.countryRule("al", "mutual").containsKey("perEntryDays"));
+    }
+    @Test void surinameUsesTheOrdinaryPassportEffectiveDate() throws Exception {
+        Map<String, Object> input = trip("direct");
+        input.put("entryDate", "2021-04-30");
+        assertEquals("policy_date_unconfirmed", call("suriname", input, false).get("reason"));
+        input.put("entryDate", "2021-05-01");
+        assertEquals("agreement_verification", call("suriname", input, false).get("reason"));
     }
     @Test void hainanIsNeverGeneralMainlandApproval()throws Exception{
         Map<String,Object> t=trip("hainan");assertEquals("pending",call("vietnam",t,false).get("status"));

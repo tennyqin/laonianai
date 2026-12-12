@@ -8,9 +8,7 @@
 <meta name="robots" content="index,follow">
 <script type="application/ld+json" th:utext="${structuredData}"></script>
 <link rel="canonical" th:href="${canonicalUrl}">
-<link rel="alternate" hreflang="en" th:href="${hreflang['en']}">
-<link rel="alternate" hreflang="zh" th:href="${hreflang['zh']}">
-<link rel="alternate" hreflang="x-default" th:href="${hreflang['x-default']}">
+<link rel="alternate" th:each="link : ${hreflang}" th:hreflang="${link.key}" th:href="${link.value}">
 <link rel="stylesheet" href="/css/index.css?20261107-review">
 <link rel="stylesheet" href="/css/country-detail.css?20260906">
 <link rel="stylesheet" href="/css/footer.css?20260906">
@@ -30,6 +28,10 @@
 <div class="breadcrumb-wrap"><div class="breadcrumb"><a th:href="@{/(lang=${lang})}" th:text="${lang=='en'?'Home':'首页'}"></a><span class="sep">/</span><span class="current" th:text="${lang=='en'?detailCountry.name:detailCountry.nameZh}"></span></div></div>
 <section class="hero"><div class="country-heading"><span class="country-flag" aria-hidden="true" th:text="${countryFlag}">🌐</span><div><div class="eyebrow" th:text="${lang=='en'?'Visa-free & entry options':'免签及入境政策'}"></div><h1 th:text="${lang=='en'?countryIntent['homeHeroQuestionEn']:countryIntent['homeHeroQuestionZh']}"></h1></div></div><div class="decision-badge" th:classappend="${directDecisionYes?' yes':' no'}" th:text="${directDecisionYes?(lang=='en'?'Direct route listed':'列有直接路径'):(lang=='en'?'Check other routes / dates':'核对其他路径或日期')}"></div><p class="decision-answer" th:text="${countryDecisionAnswer}"></p><p class="decision-note" th:text="${countryDecisionText}"></p><p><a class="check-btn" href="#eligibility-checker" data-action="country_checker_open" style="display:inline-block;width:auto;text-decoration:none" th:text="${lang=='en'?'Check my dates and trip →':'核对我的日期和行程 →'}"></a></p><div class="route-answer"><strong th:text="${routeCountText}"></strong><div class="route-check-list"><a class="route-check" th:each="r:${routeChecks}" th:href="${r['url']}" th:text="${'✓ '+r['label']}"></a></div><a class="route-jump" href="#routes" th:text="${lang=='en'?'View entry routes ↓':'查看入境路径 ↓'}"></a></div><div class="stats"><a class="stat stat-link" href="#routes"><b th:text="${lang=='en'?'Entry routes':'入境路径'}"></b><span th:text="${availableTypes.size()}"></span></a><div class="stat"><b th:text="${lang=='en'?'Last verified':'最近核验'}"></b><span th:text="${lastVerified}">2026-09-13</span></div></div></section>
 <section class="box" id="eligibility-checker">
+    <p class="help" th:if="${localGuide != null}">
+        <a th:href="@{${localGuide.path}}" th:lang="${localGuide.language}" th:hreflang="${localGuide.language}"
+           th:text="${localGuide.labels.heading}"></a>
+    </p>
     <h2 th:text="${lang=='en'?'Check my trip to China':'检查我的来华行程'}"></h2>
     <p class="intro" th:text="${lang=='en'?'Check the basic requirements for your trip. Immigration authorities make the final entry decision.':'核对你的行程是否符合入境基础条件。最终入境以边检决定为准。'}"></p>
     <p class="help">
@@ -164,6 +166,6 @@
 <section class="box"><p class="source"><strong th:text="${lang=='en'?'Official verification':'官方核验'}"></strong><br><a href="https://en.nia.gov.cn/" rel="noopener noreferrer" target="_blank">China National Immigration Administration (NIA)</a><br><span th:text="${lang=='en'?'Policy information can change. Recheck the official source before travel. Check the dated source for each route.':'政策可能变化，出行前请再次核对官方信息。各路径请查阅对应核验日期和来源。'}"></span></p></section>
 </div><div th:replace="~{common/footer :: footer}"></div>
 <script th:inline="javascript">window.ChinaVisaPage={code:/*[[${code}]]*/"",lang:/*[[${lang}]]*/"en",selectedEntryMode:/*[[${selectedEntryMode}]]*/"",longTransitListed:/*[[${availableTypes.contains('transit')}]]*/false};</script>
-<script th:src="@{/js/eligibility.js(v='20261205-policy-check')}"></script>
+<script th:src="@{/js/eligibility.js(v='20261212-policy-check')}"></script>
 </body>
 </html>

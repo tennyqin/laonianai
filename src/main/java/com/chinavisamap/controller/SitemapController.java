@@ -2,6 +2,8 @@ package com.chinavisamap.controller;
 
 import com.chinavisamap.entity.CountryDetail;
 import com.chinavisamap.service.CountryCodeResolver;
+import com.chinavisamap.service.CountryGuideService;
+import com.chinavisamap.service.SeoService;
 import com.chinavisamap.service.SiteMetadataService;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -18,8 +20,6 @@ import java.util.*;
 @RestController
 public class SitemapController {
 
-    private static final String BASE_URL = "https://chinavisamap.com";
-
     private final Map<String, CountryDetail> unilateralMap;
     private final Map<String, CountryDetail> mutualMap;
     private final Map<String, CountryDetail> transitMap;
@@ -27,10 +27,15 @@ public class SitemapController {
     private final List<Map<String, Object>> articles;
     private final CountryCodeResolver resolver;
     private final SiteMetadataService siteMetadataService;
+    private final CountryGuideService guides;
+    private final SeoService seo;
 
-    public SitemapController(ObjectMapper objectMapper, CountryCodeResolver resolver, SiteMetadataService siteMetadataService) {
+    public SitemapController(ObjectMapper objectMapper, CountryCodeResolver resolver, SiteMetadataService siteMetadataService,
+                             CountryGuideService guides, SeoService seo) {
         this.resolver = resolver;
         this.siteMetadataService = siteMetadataService;
+        this.guides = guides;
+        this.seo = seo;
         unilateralMap = loadCountryMap(objectMapper, "unilateral.json");
         mutualMap = loadCountryMap(objectMapper, "mutual.json");
         transitMap = loadCountryMap(objectMapper, "transit.json");
@@ -55,6 +60,10 @@ public class SitemapController {
         addCanonicalCodes(countryCodes, hainanMap.keySet());
         for (String code : countryCodes) {
             addMultilingualUrl(xml, emittedUrls, "/country/" + code, "country", siteMetadataService.pageLastModified("/country/" + code));
+        }
+        for (CountryGuideService.Guide guide : guides.all()) {
+            Map<String, String> alternates = seo.hreflang(guides.legacyPath(guide));
+            addUrl(xml, emittedUrls, alternates.get(guide.getLanguage()), alternates, guide.getPageModified());
         }
 
         addCountryTypeUrls(xml, emittedUrls, countryCodes, unilateralMap, "unilateral");
@@ -96,22 +105,20 @@ public class SitemapController {
     }
 
     private void addMultilingualUrl(StringBuilder xml, Set<String> emittedUrls, String path, String type, String lastmod) {
-        String en = BASE_URL + path + "?lang=en";
-        String zh = BASE_URL + path + "?lang=zh";
-        addUrl(xml, emittedUrls, en, "en", zh, lastmod);
-        addUrl(xml, emittedUrls, zh, "zh", en, lastmod);
+        Map<String, String> alternates = seo.hreflang(path);
+        addUrl(xml, emittedUrls, alternates.get("en"), alternates, lastmod);
+        addUrl(xml, emittedUrls, alternates.get("zh"), alternates, lastmod);
     }
 
-    private void addUrl(StringBuilder xml, Set<String> emittedUrls, String loc, String lang, String alternate, String lastmod) {
+    private void addUrl(StringBuilder xml, Set<String> emittedUrls, String loc, Map<String, String> alternates, String lastmod) {
         if (!emittedUrls.add(loc)) return;
         xml.append("<url>");
         xml.append("<loc>").append(xmlEscape(loc)).append("</loc>");
         if (lastmod != null && !lastmod.trim().isEmpty()) {
             xml.append("<lastmod>").append(xmlEscape(lastmod.trim())).append("</lastmod>");
         }
-        xml.append("<xhtml:link rel=\"alternate\" hreflang=\"").append(lang).append("\" href=\"").append(xmlEscape(loc)).append("\"/>");
-        xml.append("<xhtml:link rel=\"alternate\" hreflang=\"").append("zh".equals(lang) ? "en" : "zh").append("\" href=\"").append(xmlEscape(alternate)).append("\"/>");
-        xml.append("<xhtml:link rel=\"alternate\" hreflang=\"x-default\" href=\"").append(xmlEscape("en".equals(lang) ? loc : alternate)).append("\"/>");
+        alternates.forEach((language, url) -> xml.append("<xhtml:link rel=\"alternate\" hreflang=\"")
+                .append(language).append("\" href=\"").append(xmlEscape(url)).append("\"/>"));
         xml.append("</url>");
     }
 

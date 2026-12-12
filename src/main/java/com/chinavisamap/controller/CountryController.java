@@ -151,6 +151,7 @@ public class CountryController {
         model.addAttribute("transit24CheckerUrl", "/country/" + pageCode + "?lang=" + normalizedLang + "&purpose=transit&entryMode=transit24#eligibility-checker");
         model.addAttribute("canonicalUrl", canonical);
         model.addAttribute("hreflang", seoService.hreflang(path));
+        model.addAttribute("localGuide", seoService.localizedGuide(path).orElse(null));
         Map<String,Object> schemaExtra = new LinkedHashMap<>(); if(countryContent!=null) schemaExtra.putAll(countryContent);
         schemaExtra.put(normalizedLang.equals("en")?"homeCustomFaqsEn":"homeCustomFaqsZh", countryIntent.get(normalizedLang.equals("en")?"faqEn":"faqZh"));
         schemaExtra.put("lastVerified", latestVerified(code, types, countryContent));

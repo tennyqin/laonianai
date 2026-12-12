@@ -6,11 +6,17 @@ import org.springframework.web.util.UriComponentsBuilder;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.Optional;
 
 @Service
 public class SeoService {
 
     private static final String BASE_URL = "https://chinavisamap.com";
+    private final CountryGuideService guides;
+
+    public SeoService(CountryGuideService guides) {
+        this.guides = guides;
+    }
 
     /**
      * 标准化语言，只允许 en / zh
@@ -55,11 +61,16 @@ public class SeoService {
 
         result.put("en", buildUrl(path, "en"));
         result.put("zh", buildUrl(path, "zh"));
+        localizedGuide(path).ifPresent(guide -> result.put(guide.getLanguage(), BASE_URL + guide.getPath()));
 
         // 默认使用英文版本
         result.put("x-default", buildUrl(path, "en"));
 
         return result;
+    }
+
+    public Optional<CountryGuideService.Guide> localizedGuide(String countryPath) {
+        return guides.findByCountryPath(countryPath);
     }
 
     /**

@@ -119,11 +119,11 @@ class TrafficOptimizationIntegrationTest {
     }
 
     @Test void verificationDateAndScopeFollowReviewedRulesRatherThanStaleExtras() throws Exception {
-        assertEquals("2026-12-05", rules.version());
+        assertEquals("2026-12-12", rules.version());
         for (String route : Arrays.asList("canada/unilateral", "thailand/mutual", "sg/mutual", "us/transit", "philippines/hainan")) {
             Map<String,Object> m = model("/country/" + route, "en");
             CountryPolicy policy = (CountryPolicy)m.get("policy");
-            assertEquals(route.endsWith("/unilateral") ? "2026-12-05" : "2026-11-01", policy.getLastVerified());
+            assertEquals("2026-12-12", policy.getLastVerified());
             JsonNode graph = mapper.readTree(String.valueOf(m.get("structuredData"))).get("@graph");
             assertEquals(metadata.pageLastModified("/country/" + route), graph.get(0).path("dateModified").asText());
             if (route.equals("thailand/mutual")) {

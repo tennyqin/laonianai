@@ -78,13 +78,32 @@ class SiteAuditIntegrationTest {
             dates.put(url.getElementsByTagName("loc").item(0).getTextContent(), url.getElementsByTagName("lastmod").item(0).getTextContent());
         }
         for (String lang : new String[]{"en", "zh"}) {
-            assertEquals("2026-12-05", dates.get("https://chinavisamap.com/?lang=" + lang));
+            assertEquals("2026-12-12", dates.get("https://chinavisamap.com/?lang=" + lang));
+            assertEquals("2026-12-12", dates.get("https://chinavisamap.com/transit-check?lang=" + lang));
             assertEquals("2026-12-05", dates.get("https://chinavisamap.com/country/au?lang=" + lang));
             assertEquals("2026-12-05", dates.get("https://chinavisamap.com/country/au/unilateral?lang=" + lang));
             assertEquals("2026-11-07", dates.get("https://chinavisamap.com/country/thailand?lang=" + lang));
             assertEquals(metadata.sitemapBaselineLastModified(), dates.get("https://chinavisamap.com/country/us/transit?lang=" + lang));
         }
-        assertEquals("2026-12-05", metadata.lastVerified());
+        assertEquals("2026-12-12", metadata.lastVerified());
+    }
+
+    @Test void regionalGuidesAndTransitPortTableAreReachableInBothLanguages() throws Exception {
+        for (String lang : Arrays.asList("en", "zh")) {
+            String home = mvc.perform(get("/").param("lang", lang)).andExpect(status().isOk())
+                    .andReturn().getResponse().getContentAsString(StandardCharsets.UTF_8);
+            assertTrue(home.contains("/articles/asean-guilin-six-day-group-visa-free?lang=" + lang));
+            assertTrue(home.contains("/transit-check?lang=" + lang + "#transit-ports"));
+
+            String transit = mvc.perform(get("/transit-check").param("lang", lang)).andExpect(status().isOk())
+                    .andReturn().getResponse().getContentAsString(StandardCharsets.UTF_8);
+            assertTrue(transit.contains("id=\"transit-ports\""));
+            assertEquals(24, transit.split("scope=\"row\"", -1).length - 1);
+            assertTrue(transit.contains(lang.equals("zh") ? "中山港口岸中山港区客运码头" : "Zhongshan Passenger Terminal"));
+
+            mvc.perform(get("/country/us/transit").param("lang", lang)).andExpect(status().isOk())
+                    .andExpect(content().string(org.hamcrest.Matchers.containsString("/transit-check?lang=" + lang + "#transit-ports")));
+        }
     }
 
     @Test void malformedRequiredJsonFailsInsteadOfRenderingAnEmptySite() throws Exception {

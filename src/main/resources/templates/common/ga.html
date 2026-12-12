@@ -19,7 +19,7 @@
         try {
             var allowed=['country_code','route','language','result_status','result_reason','action','content_id','page_kind','tool_task','faq_index'];
             var body=document.body ? document.body.dataset : {};
-            var safe={measurement_version:'20261107',language:document.documentElement.lang==='zh'?'zh':'en'};
+            var safe={measurement_version:'20261107',language:document.documentElement.lang||'en'};
             // Preserve the immediately preceding site page in tool events, without
             // changing GA attribution or collecting a referrer query/form dates.
             if(document.referrer){

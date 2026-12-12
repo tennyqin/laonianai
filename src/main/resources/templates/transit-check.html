@@ -25,6 +25,25 @@
 <noscript><p th:text="${lang=='en'?'Enable JavaScript to use the checker, or read the official policy below.':'使用检查器需启用JavaScript，也可阅读下方官方政策。'}"></p></noscript></section>
 <p><a href="https://www.nia.gov.cn/n741440/n741577/c1731205/content.html" th:text="${lang=='en'?'Official NIA transit policy':'国家移民管理局过境政策原文'}"></a> · <span th:text="${lang=='en'?'Rules last checked: '+lastVerified+'. Screening does not guarantee entry or a temporary entry permit.':'规则最近核对：'+lastVerified+'。筛查不保证入境或取得临时入境许可。'}"></span></p>
 <p><a th:href="@{/articles/leave-airport-china-24-hour-transit(lang=${lang})}" th:text="${lang=='en'?'Can I leave the airport?':'可以离开机场吗？'}"></a> · <a th:href="@{/articles/separate-tickets-china-transit-visa-free(lang=${lang})}" th:text="${lang=='en'?'What if I booked separate tickets?':'分开买机票如何核对？'}"></a></p>
+<section id="transit-ports" style="margin-top:36px;scroll-margin-top:84px" aria-labelledby="transit-ports-title">
+    <h2 id="transit-ports-title" th:text="${lang=='en'?'240-hour transit ports and permitted areas':'240小时过境适用口岸和活动区域'}"></h2>
+    <p th:text="${lang=='en'?'Use the listed ports for entry. In Guangdong, departure is allowed through any port open to foreign travelers. Cross-province travel is allowed within the permitted areas below.':'请从下列适用口岸入境。广东省可从全省所有对外开放口岸出境。可在下列允许停留活动的区域内跨省活动。'}"></p>
+    <div class="table-wrap" tabindex="0" role="region" aria-labelledby="transit-ports-title">
+        <table class="policy-table">
+            <thead><tr>
+                <th scope="col" th:text="${lang=='en'?'Province, autonomous region or municipality':'省（区、市）'}"></th>
+                <th scope="col" th:text="${lang=='en'?'Eligible entry ports':'适用入境口岸'}"></th>
+                <th scope="col" th:text="${lang=='en'?'Permitted stay areas':'允许停留活动区域'}"></th>
+            </tr></thead>
+            <tbody><tr th:each="row : ${transitPorts}">
+                <th scope="row" th:text="${lang=='en'?row.provinceEn:row.provinceZh}"></th>
+                <td th:text="${lang=='en'?row.portsEn:row.portsZh}"></td>
+                <td th:text="${lang=='en'?row.areaEn:row.areaZh}"></td>
+            </tr></tbody>
+        </table>
+    </div>
+    <p><a th:href="${lang=='en'?'https://en.nia.gov.cn/n147418/n147463/c183412/content.html':'https://www.nia.gov.cn/n741440/n741577/c1731205/content.html'}" th:text="${lang=='en'?'Published NIA port list':'国家移民管理局公布的口岸及活动区域表'}"></a></p>
+</section>
 </main><div th:replace="~{common/footer :: footer}"></div>
-<script th:inline="javascript">window.ChinaVisaPage={code:'',lang:/*[[${lang}]]*/'en',selectedEntryMode:'transit24',generalTransit:true};</script><script src="/js/eligibility.js?v=20261205-policy-check"></script>
+<script th:inline="javascript">window.ChinaVisaPage={code:'',lang:/*[[${lang}]]*/'en',selectedEntryMode:'transit24',generalTransit:true};</script><script src="/js/eligibility.js?v=20261212-policy-check"></script>
 </body></html>

@@ -1,0 +1,185 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${guide.language}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="${copy.title}">ChinaVisaMap</title>
+  <meta name="description" th:content="${copy.description}">
+  <link rel="canonical" th:href="${canonical}">
+  <link rel="alternate" th:each="link : ${alternates}" th:hreflang="${link.key}" th:href="${link.value}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" th:content="${copy.title}">
+  <meta property="og:description" th:content="${copy.description}">
+  <meta property="og:url" th:content="${canonical}">
+  <link rel="stylesheet" th:href="@{/css/country-guide.css(v='20261205-details')}">
+  <th:block th:replace="~{common/ga :: google-analytics}"></th:block>
+  <script defer th:src="@{/js/country-guide.js(v='20261205-details')}"></script>
+</head>
+<body data-page-kind="country_guide" th:attr="data-country-code=${guide.code}">
+  <header class="guide-header">
+    <div class="guide-width header-row">
+      <a class="guide-brand" href="/">ChinaVisaMap</a>
+      <nav th:aria-label="${copy.nav}" class="header-links">
+        <a href="#checker" data-action="country_guide_checker_open" th:text="${copy.jump}"></a>
+        <a href="#official-sources" th:text="${copy.sourcesJump}"></a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="guide-hero">
+      <div class="guide-width">
+        <p class="passport-label" th:text="${copy.ordinary}"></p>
+        <h1 th:text="${copy.heading}"></h1>
+        <p class="guide-answer" th:text="${policyCurrent ? copy.summary : copy.policyUnknown}"></p>
+        <p class="guide-term" th:if="${policyCurrent}" th:text="${copy.policyTerm}"></p>
+        <p class="guide-verified"><span th:text="${copy.verified}"></span> <span th:text="${verifiedDate}"></span></p>
+      </div>
+    </section>
+    <div class="guide-width guide-content">
+      <section id="checker" class="guide-card guide-checker">
+        <h2 th:text="${copy.toolTitle}"></h2>
+        <p class="helper" th:text="${copy.toolIntro}"></p>
+        <noscript><p th:text="${copy.noScript}"></p></noscript>
+        <form id="country-guide-form" hidden th:attr="data-check-url=${guide.path + '/check'},data-retry=${copy.retry},data-loading=${copy.loading}">
+          <div class="field-grid">
+            <label class="field"><span th:text="${copy.passport}"></span>
+              <select name="passport">
+                <option value="ordinary" th:text="${copy.ordinary}"></option>
+                <option value="other" th:text="${copy.otherPassport}"></option>
+              </select>
+            </label>
+            <label class="field"><span th:text="${copy.tripType}"></span>
+              <select name="mode">
+                <option value="visit" th:text="${copy.visit}"></option>
+                <option value="transit" th:text="${copy.transit}"></option>
+                <option value="hainan" th:if="${hainanSource != null}" th:text="${copy.hainan}"></option>
+              </select>
+            </label>
+          </div>
+
+          <fieldset id="visit-fields">
+            <div class="field-grid">
+              <label class="field full-field"><span th:text="${copy.purpose}"></span>
+                <select name="purpose" data-required>
+                  <option value="" th:text="${copy.select}"></option>
+                  <option th:each="purpose : ${guide.purposes}" th:value="${purpose.key}" th:text="${purpose.value}"></option>
+                </select>
+              </label>
+              <label class="field"><span th:text="${copy.entry}"></span><input type="date" name="entryDate" data-required></label>
+              <label class="field"><span th:text="${copy.departure}"></span><input type="date" name="departureDate" data-required></label>
+            </div>
+            <label class="choice" id="passport-confirm"><input type="checkbox" name="passportValid"><span th:text="${copy.passportValid}"></span></label>
+            <label class="choice" id="hainan-confirm" hidden><input type="checkbox" name="hainanOnly"><span th:text="${copy.hainanOnly}"></span></label>
+          </fieldset>
+
+          <fieldset id="transit-fields" hidden disabled>
+            <div class="field-grid">
+              <label class="field"><span th:text="${copy.arrivalTime}"></span><input type="datetime-local" name="transitArrival" data-required></label>
+              <label class="field"><span th:text="${copy.departureTime}"></span><input type="datetime-local" name="transitDeparture" data-required></label>
+              <label class="field"><span th:text="${copy.origin}"></span>
+                <select name="origin" data-required>
+                  <option value="" th:text="${copy.select}"></option>
+                  <option th:each="region : ${regions}" th:value="${region.value}" th:text="${region.key}"></option>
+                </select>
+              </label>
+              <label class="field"><span th:text="${copy.destination}"></span>
+                <select name="destination" data-required>
+                  <option value="" th:text="${copy.select}"></option>
+                  <option th:each="region : ${regions}" th:value="${region.value}" th:text="${region.key}"></option>
+                </select>
+              </label>
+            </div>
+            <label class="choice"><input type="checkbox" name="onward"><span th:text="${copy.onward}"></span></label>
+          </fieldset>
+
+          <fieldset id="thai-history" th:if="${guide.bilateral}" class="history-panel">
+            <legend th:text="${copy.historyTitle}"></legend>
+            <div class="history-choices">
+              <label class="choice"><input type="radio" name="history" value="none" data-required><span th:text="${copy.historyNone}"></span></label>
+              <label class="choice"><input type="radio" name="history" value="yes"><span th:text="${copy.historyYes}"></span></label>
+              <label class="choice"><input type="radio" name="history" value="unknown"><span th:text="${copy.historyUnknown}"></span></label>
+            </div>
+            <div id="stay-fields" hidden>
+              <p class="helper" th:text="${copy.historyHelp}"></p>
+              <div id="stay-list"></div>
+              <button class="secondary-button" type="button" id="add-stay" th:text="${copy.addStay}"></button>
+              <template id="stay-template">
+                <div class="stay">
+                  <div class="field-grid">
+                    <label class="field"><span th:text="${copy.historyEntry}"></span><input type="date" data-stay="entryDate" required></label>
+                    <label class="field"><span th:text="${copy.historyDeparture}"></span><input type="date" data-stay="departureDate" required></label>
+                  </div>
+                  <button class="secondary-button remove-stay" type="button" th:text="${copy.removeStay}"></button>
+                </div>
+              </template>
+            </div>
+          </fieldset>
+          <button class="guide-submit" type="submit" th:text="${copy.submit}"></button>
+        </form>
+
+        <section id="guide-result" class="guide-result" hidden tabindex="-1" aria-labelledby="result-heading" aria-live="polite">
+          <h3 id="result-heading" th:attr="data-eligible=${copy.statusEligible},data-pending=${copy.statusPending},data-ineligible=${copy.statusIneligible},data-invalid=${copy.statusInvalid}"></h3>
+          <p id="result-route" class="helper" hidden
+             th:attr="data-direct=${copy.routeDirect},data-transit24=${copy.routeTransit24},data-transit240=${copy.routeTransit240},data-hainan=${copy.routeHainan}"></p>
+          <p id="result-message"></p>
+          <dl id="result-dates" hidden>
+            <div><dt th:text="${copy.countingStart}"></dt><dd id="result-start"></dd></div>
+            <div><dt th:text="${copy.deadline}"></dt><dd id="result-deadline"></dd></div>
+          </dl>
+          <div id="result-estimate" th:if="${guide.bilateral}" hidden>
+            <p><strong th:text="${copy.estimate}"></strong> <span id="estimate-days"></span> <span th:text="${copy.estimateUnit}"></span></p>
+            <p class="helper" th:text="${copy.estimateMethod}"></p>
+          </div>
+          <p id="result-note" class="helper" th:text="${copy.disclaimer}"></p>
+          <div class="result-links">
+            <a href="#preparation" data-action="country_guide_next_step" id="next-prepare" th:text="${copy.prepareLink}" hidden></a>
+            <a th:href="${guide.visaUrl}" data-action="country_guide_visa_open" id="next-visa" th:text="${copy.visaLink}" hidden></a>
+            <button type="button" class="secondary-button" id="next-direct" th:text="${copy.directLink}" hidden></button>
+            <a id="result-source" rel="noopener" th:text="${copy.resultSource}"></a>
+            <a id="result-counting" rel="noopener" th:text="${copy.countingSource}" hidden></a>
+            <a id="result-cumulative" rel="noopener" th:text="${copy.cumulativeSource}" hidden></a>
+          </div>
+        </section>
+      </section>
+      <section class="guide-card" id="preparation">
+        <h2 th:text="${copy.prepareTitle}"></h2>
+        <ul class="preparation-list">
+          <li th:text="${copy.preparePassport}"></li>
+          <li th:text="${copy.prepareEvidence}"></li>
+          <li><span th:text="${copy.prepareArrival}"></span>
+            <a href="https://s.nia.gov.cn/ArrivalCardFillingPC/" th:text="${copy.arrivalLink}"></a>
+          </li>
+          <li><span th:text="${copy.prepareAccommodation}"></span>
+            <a href="https://www.nia.gov.cn/n741440/n741542/c1806111/content.html" th:text="${copy.accommodationLink}"></a>
+          </li>
+        </ul>
+        <p class="visa-next"><span th:text="${copy.visaHelp}"></span>
+          <a th:href="${guide.visaUrl}" data-action="country_guide_visa_open" th:text="${copy.visaLink}"></a>
+        </p>
+      </section>
+      <section class="guide-card" id="faq">
+        <h2 th:text="${copy.faq}"></h2>
+        <details class="guide-faq" th:each="item : ${faq}">
+          <summary th:text="${item.question}"></summary>
+          <p th:text="${item.answer}"></p>
+        </details>
+      </section>
+      <section class="guide-card" id="official-sources">
+        <h2 th:text="${copy.sources}"></h2>
+        <ul class="source-links">
+          <li><a th:href="${officialSource}" th:text="${copy.directSource}"></a></li>
+          <li><a th:href="${transitSource}" th:text="${copy.transitSource}"></a></li>
+          <li th:if="${hainanSource != null}"><a th:href="${hainanSource}" th:text="${copy.hainanSource}"></a></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+  <footer class="guide-footer">
+    <nav class="guide-width language-links" th:aria-label="${copy.languageNav}">
+      <span th:text="${copy.languageNav}"></span>
+      <a th:href="@{${legacyPath}(lang='en')}" lang="en" hreflang="en">English</a>
+      <a th:href="@{${legacyPath}(lang='zh')}" lang="zh" hreflang="zh">中文</a>
+    </nav>
+  </footer>
+</body>
+</html>

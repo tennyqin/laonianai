@@ -39,13 +39,17 @@ public class PolicyRuleEngine {
         r.putIfAbsent("verifiedAsOf",data.get("verifiedAsOf"));
         r.put("knownFrom",empty(p.getValidFrom())?data.getOrDefault("knownFrom",data.get("verifiedAsOf")):p.getValidFrom());
         r.put("policyExpiry",text(p.getPolicyExpiry()));
-        if(!r.containsKey("perEntryDays")) r.put("perEntryDays",positive(p.getStayDays()));
         return r;
     }
     public boolean policyAvailableToday(String code, String type) {
         Map<String,CountryDetail> group=policies.get(type);
         CountryDetail p=group==null?null:group.get(resolver.policyKey(code));
         return p!=null && available(rule(p),LocalDate.parse(today()));
+    }
+
+    public Map<String, Object> countryRule(String code, String type) {
+        CountryDetail policy = policies.getOrDefault(type, Collections.emptyMap()).get(resolver.policyKey(code));
+        return policy == null ? Collections.emptyMap() : Collections.unmodifiableMap(rule(policy));
     }
     public boolean currentDirectRoute(String code) {
         for(String type:Arrays.asList("unilateral","mutual")) {
@@ -149,9 +153,11 @@ public class PolicyRuleEngine {
                 if(!purposes(r).isEmpty()&&!purposes(r).contains(purpose))return result("pending","purpose_not_verified","Check whether the bilateral agreement covers your actual activity.","请核对双边协定是否覆盖你的实际活动。",r);
                 if(Boolean.TRUE.equals(r.get("limitsVerified"))&&number(r.get("perEntryDays"))>0&&days>number(r.get("perEntryDays")))return result("ineligible","duration_exceeded","The stated stay exceeds the verified per-entry limit.","所填停留超过已核实的单次上限。",r);
                 Map<String,Object> out=result("pending","agreement_verification","A bilateral waiver is listed for this nationality. Confirm the agreement’s document, purpose, counting and stay conditions before travel.","该国籍列有双边互免。请按具体协定核对证件、事由、计时和停留条件。",r);
-                out.put("perEntryDays", r.get("perEntryDays"));
-                out.put("cumulativeDays", r.get("cumulativeDays"));
-                out.put("cumulativeWindowDays", r.get("cumulativeWindowDays"));
+                if (r.containsKey("perEntryDays")) out.put("perEntryDays", r.get("perEntryDays"));
+                if (r.containsKey("cumulativeDays")) {
+                    out.put("cumulativeDays", r.get("cumulativeDays"));
+                    out.put("cumulativeWindowDays", r.get("cumulativeWindowDays"));
+                }
                 out.put("missingChecks", Arrays.asList("agreement_conditions", "previous_stays", "travel_documents"));
                 if (number(r.get("cumulativeDays")) > 0) out.put("cumulativeSource", MUTUAL_STAY_SOURCE);
                 return out;
@@ -327,6 +333,5 @@ public class PolicyRuleEngine {
     @SuppressWarnings("unchecked") private List<String> purposes(Map<String,Object> r) { return r.get("purposes") instanceof List?(List<String>)r.get("purposes"):Collections.emptyList(); }
     private boolean empty(String s){return s==null||s.trim().isEmpty();}
     private String text(Object o){return o==null?"":String.valueOf(o).trim();}
-    private Integer positive(String s){try{int n=Integer.parseInt(s);return n>0?n:null;}catch(Exception e){return null;}}
     private int number(Object o){try{return Integer.parseInt(text(o));}catch(Exception e){return 0;}}
 }

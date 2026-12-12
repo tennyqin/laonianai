@@ -46,10 +46,10 @@
             <div class="pd-stat"><small th:text="${lang=='en'?'Last verified':'最近核验'}"></small><b th:text="${policy.lastVerified}"></b></div>
         </div></section>
     <nav class="pd-nav"><a th:href="${countryOverviewUrl}" th:text="${lang=='en'?'Country overview':'国家概览'}"></a><a th:each="item : ${policyNavItems}" th:classappend="${item['type'] == type ? 'active' : ''}" th:href="${item['url']}" th:text="${item['label']}"></a></nav>
-    <section class="pd-section" th:if="${hasPolicyExplain}">
+    <section class="pd-section" th:if="${hasPolicyExplain or type=='transit'}">
         <h2 th:text="${lang=='en'?'Check your itinerary':'核对你的行程'}"></h2>
-        <p th:text="${policyExplainText}"></p>
-        <a th:href="${policy.officialSource}" th:text="${lang=='en'?'Check the official policy and port list':'核对官方政策及口岸名单'}"></a>
+        <p th:if="${hasPolicyExplain}" th:text="${policyExplainText}"></p>
+        <a th:if="${type=='transit'}" th:href="@{/transit-check(lang=${lang})} + '#transit-ports'" th:text="${lang=='en'?'Look up ports and permitted areas':'查询适用口岸和活动区域'}"></a>
     </section>
     <section class="pd-section"><h2 th:text="${lang=='en'?'Policy summary':'政策摘要'}"></h2><div class="pd-list"><div class="pd-item"><strong th:text="${lang=='en'?'Permitted purposes':'允许的出行目的'}"></strong><span th:text="${lang=='en'?policy.permittedPurposesEn:policy.permittedPurposesZh}"></span></div><div class="pd-item"><strong th:text="${lang=='en'?'Passport':'护照'}"></strong><span th:text="${lang=='en'?policy.passportTypeEn:policy.passportTypeZh}"></span></div><div class="pd-item"><strong th:text="${lang=='en'?'Passport validity':'护照要求'}"></strong><span th:text="${lang=='en'?policy.passportValidityEn:policy.passportValidityZh}"></span></div><div class="pd-item"><strong th:text="${lang=='en'?'Entry conditions':'入境条件'}"></strong><span th:text="${lang=='en'?policy.entryCountEn:policy.entryCountZh}"></span></div></div></section>
     <section class="pd-section"><h2 th:text="${lang=='en'?'Detailed rules':'详细规则'}"></h2><p th:text="${detailRuleText}"></p><p th:if="${hasDetailNotes}" th:text="${detailNotesText}"></p><p th:if="${hasDetailPorts}"><strong th:text="${lang=='en'?'Entry ports: ':'入境口岸：'}"></strong><span th:text="${detailPortsText}"></span></p></section>

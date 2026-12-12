@@ -1,6 +1,6 @@
 {
-  "version": "2026-12-05",
-  "verifiedAsOf": "2026-12-05",
+  "version": "2026-12-12",
+  "verifiedAsOf": "2026-12-12",
   "defaults": {
     "unilateral": {
       "purposes": [
@@ -18,7 +18,7 @@
       "noPublishedExpiry": false,
       "limitsVerified": true,
       "source": "https://cs.mfa.gov.cn/lh/lhqz_149493/cjwd/",
-      "verifiedAsOf": "2026-12-05"
+      "verifiedAsOf": "2026-12-12"
     },
     "mutual": {
       "purposes": [],
@@ -26,7 +26,7 @@
       "limitsVerified": false,
       "noPublishedExpiry": true,
       "source": "https://cs.mfa.gov.cn/lh/lhqz_149493/list/202607/t20260713_11981384.html",
-      "verifiedAsOf": "2026-11-01"
+      "verifiedAsOf": "2026-12-12"
     },
     "transit": {
       "purposes": [
@@ -37,12 +37,12 @@
         "visit"
       ],
       "perEntryDays": 10,
-      "countingMethod": "unverified",
+      "countingMethod": "next_day_calendar",
       "limitsVerified": true,
       "noPublishedExpiry": true,
       "portDatasetVerified": false,
       "source": "https://www.nia.gov.cn/n741440/n741577/c1731205/content.html",
-      "verifiedAsOf": "2026-11-01"
+      "verifiedAsOf": "2026-12-12"
     },
     "hainan": {
       "purposes": [
@@ -60,7 +60,7 @@
       "limitsVerified": true,
       "noPublishedExpiry": true,
       "source": "https://www.nia.gov.cn/n741440/n741577/c1699641/content.html",
-      "verifiedAsOf": "2026-11-01"
+      "verifiedAsOf": "2026-12-12"
     }
   },
   "countries": {
@@ -83,7 +83,7 @@
         "cumulativeWindowDays": 180,
         "limitsVerified": true,
         "source": "https://www.mfa.gov.cn/wjbzwfwpt/kzx/tzgg/202401/t20240129_11234802.html",
-        "verifiedAsOf": "2026-11-01"
+        "verifiedAsOf": "2026-12-12"
       }
     },
     "malaysia": {
@@ -102,7 +102,8 @@
         "cumulativeWindowDays": 180,
         "limitsVerified": true,
         "source": "https://my.china-embassy.gov.cn/eng/fwzc/lsyw/qz/202508/t20250801_11681401.htm",
-        "verifiedAsOf": "2026-11-01",
+        "verifiedAsOf": "2026-12-12",
+        "countingMethod": "next_day_calendar",
         "minimumPassportMonths": 6
       }
     }
@@ -110,7 +111,7 @@
   "ports": {
     "verified": false,
     "entries": [],
-    "note": "A complete officially verified port/area dataset is not yet included. Transit screenings must remain pending."
+    "note": "Travelers must check their ports and itinerary against the published reference table."
   },
   "knownFrom": "2026-10-11"
 }

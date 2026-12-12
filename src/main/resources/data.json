@@ -4,10 +4,10 @@
   "siteTitleZh": "中国免签查询2026｜按护照国籍查30天免签与240小时过境",
   "siteDesc": "Check China visa-free entry by passport nationality. Compare 30-day visits, bilateral agreements, 240-hour transit and Hainan, with stay limits and official sources.",
   "siteDescZh": "按外国护照国籍查询来中国大陆的免签条件，对比30天单方面免签、双边互免、240小时过境与海南免签，核对停留天数、政策期限和官方依据。",
-  "lastUpdate": "Checked December 5, 2026 against the published MFA and NIA policy lists and the unilateral visa-free extension.",
-  "lastUpdateZh": "2026年12月5日核对外交部、国家移民管理局公布的政策名单及单方面免签延期公告。",
-  "siteDataLastVerified": "2026-12-05",
-  "siteContentLastModified": "2026-12-05",
+  "lastUpdate": "Checked December 12, 2026 against the published MFA and NIA policy lists, the unilateral visa-free extension and the 240-hour transit port list.",
+  "lastUpdateZh": "2026年12月12日核对外交部、国家移民管理局公布的政策名单、单方面免签延期公告及240小时过境口岸表。",
+  "siteDataLastVerified": "2026-12-12",
+  "siteContentLastModified": "2026-12-12",
   "siteSitemapBaselineLastModified": "2026-11-01",
   "heroTitle": "Check China visa-free entry by passport",
   "heroTitleZh": "按护照国籍查询中国免签条件",
@@ -924,7 +924,7 @@
   "disclaimerZh": "免责声明：本站为独立资讯指南，并非政府网站。信息依据外交部、国家移民管理局公开来源整理，出发前请核验实际旅行日期与行程适用的政策。",
   "expiryNote": "China extended the unilateral visa waiver for 49 countries through the end of December 31, 2028, China time. Brunei has no published expiry date.",
   "expiryNoteZh": "49国单方面免签政策延长至北京时间2028年12月31日24时。文莱未设截止日期。",
-  "expiryNoticeUrl": "https://www.nia.gov.cn/n741440/n741577/c1829757/content.html",
+  "expiryNoticeUrl": "https://www.mfa.gov.cn/wjbzwfwpt/kzx/tzgg/202612/t20261201_12070696.html",
   "compareTableTitle": "Overview of Three China Visa-Free Schemes",
   "compareTableTitleZh": "三类中国免签制度对比总览",
   "compareRows": [
@@ -943,8 +943,8 @@
       "labelZh": "最长停留",
       "col1": "Up to 30 days",
       "col1Zh": "最长30天",
-      "col2": "30-90 days (varies by country)",
-      "col2Zh": "30-90天（各国不同）",
+      "col2": "Per-entry and cumulative limits follow the agreement",
+      "col2Zh": "单次与累计停留期限按具体协定执行",
       "col3": "Up to 10 days (transit only)",
       "col3Zh": "最长10天（仅限过境）"
     },
@@ -1009,6 +1009,13 @@
   "hainanTitleZh": "海南30天入境免签",
   "hainanDesc": "Nationals of 61 countries with ordinary passports may enter Hainan through its open ports and stay within Hainan Province for up to 30 days for covered short-term purposes. Work and study are excluded.",
   "hainanDescZh": "61国普通护照持有人可从海南对外开放口岸免签入境，在海南省行政区域内停留不超过30天，适用于规定短期事由；工作、学习不适用。",
+  "regionalGroupPolicies": [
+    {"article": "china-cruise-tour-group-15-day-visa-free", "en": "Cruise tour groups · up to 15 days", "zh": "外国邮轮旅游团 · 最长15天"},
+    {"article": "asean-xishuangbanna-six-day-group-visa-free", "en": "ASEAN tour groups to Xishuangbanna · up to 6 days", "zh": "东盟旅游团入境西双版纳 · 最长6天"},
+    {"article": "asean-guilin-six-day-group-visa-free", "en": "ASEAN tour groups to Guilin · up to 6 days", "zh": "东盟旅游团入境桂林 · 最长6天"},
+    {"article": "hong-kong-macao-guangdong-six-day-tour-group", "en": "Tour groups from Hong Kong or Macao to Guangdong · up to 6 days", "zh": "港澳地区外国旅游团入境广东 · 最长6天"},
+    {"article": "hong-kong-macao-hainan-six-day-tour-group", "en": "Tour groups from Hong Kong or Macao to Hainan · up to 6 days", "zh": "港澳地区外国旅游团入境海南 · 最长6天"}
+  ],
   "hainanContinents": [
     {
       "name": "Europe",
@@ -1434,11 +1441,12 @@
     "france"
   ],
   "pageContentLastModified": {
-    "/": "2026-12-05",
+    "/": "2026-12-12",
     "/country/thailand": "2026-11-07",
     "/country/my": "2026-11-07",
-    "/transit-check": "2026-11-07",
-    "/about": "2026-12-05",
+    "/transit-check": "2026-12-12",
+    "/about": "2026-12-12",
+    "/country/suriname/mutual": "2026-12-12",
     "/country/france": "2026-12-05",
     "/country/france/unilateral": "2026-12-05",
     "/country/de": "2026-12-05",

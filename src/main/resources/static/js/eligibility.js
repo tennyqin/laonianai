@@ -122,7 +122,7 @@
         addText(target, 'p', zh ? reply.messageZh : reply.messageEn);
         if (reply.recommendedRoute && routeLabels[route]) addText(target, 'p', tr('Route checked: ', '本次核对路径：') + routeLabels[route]);
         var checks = {
-            entry_exit_ports: tr('Confirm both ports against the official 240-hour list.', '按240小时政策的官方名单核对入境和出境口岸。'),
+            entry_exit_ports: tr('Check the designated entry and exit ports. In Guangdong, departure is allowed through any open port.', '核对适用入出境口岸。广东省可从全省所有对外开放口岸出境。'),
             open_transit_ports: tr('Confirm that your ports are open to foreign travelers.', '核对行程口岸是否对外开放。'),
             permitted_areas: tr('Check each city you plan to visit against the permitted areas.', '逐一核对计划到访的城市是否位于允许区域。'),
             travel_documents: tr('Verify your travel document and its required validity.', '核对旅行证件类型及所需有效期。'),
@@ -185,7 +185,10 @@
         addLink(links, page.generalTransit ? '/visa-guide?lang=' + page.lang : '/country/' + encodeURIComponent(page.code) + (policy ? '/' + policy : '') + '?lang=' + page.lang, page.generalTransit ? tr('Visa options if this connection does not fit', '不符合时查看签证路径') : tr('Review country rules', '查看国家规则'), 'next_step_click');
         if(['pending', 'ineligible'].includes(reply.status) && !page.generalTransit)addLink(links,'/visa-guide?lang='+page.lang,tr('Check visa options','查看签证路径'),'next_step_click');
         if(route === 'transit24')addLink(links,'/articles/leave-airport-china-24-hour-transit?lang='+page.lang,tr('Can I leave the airport?','可以离开机场吗？'),'next_step_click');
-        if(policy === 'transit')addLink(links,'/articles/multi-city-travel-240-hour-china-transit?lang='+page.lang,tr('Check travel between cities','核对多城市活动范围'),'next_step_click');
+        if (policy === 'transit') {
+            addLink(links, '/transit-check?lang=' + page.lang + '#transit-ports', tr('Look up ports and permitted areas', '查询适用口岸和活动区域'), 'next_step_click');
+            addLink(links, '/articles/multi-city-travel-240-hour-china-transit?lang=' + page.lang, tr('Check travel between cities', '核对多城市活动范围'), 'next_step_click');
+        }
         if (reply.status === 'calculated') addLink(links, '#eligibility-checker', tr('Check your trip against the policy', '继续核对行程资格'), 'next_step_click');
         if (reply.status === 'eligible') {
             addLink(links, '/articles/return-onward-ticket-china-visafree?lang=' + page.lang, tr('Ticket preparation', '客票准备'), 'next_step_click');
