@@ -846,6 +846,15 @@
       }
     }
   },
+  "italy": {
+    "policySeo": {
+      "unilateral": {
+        "titleEn": "China 30-Day Visa-Free Entry for Italian Passport Holders",
+        "headingEn": "China’s 30-day visa-free entry for Italian passport holders",
+        "descriptionEn": "Italian ordinary passport holders can visit China visa-free for up to 30 days for eligible trips. Check covered purposes and calculate your departure date."
+      }
+    }
+  },
   "indonesia": {
     "policySeo": {
       "transit": {

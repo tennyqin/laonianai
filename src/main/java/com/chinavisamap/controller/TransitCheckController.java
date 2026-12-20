@@ -41,8 +41,18 @@ public class TransitCheckController {
         places.sort(Comparator.comparing(p->p.get("name")));
         model.addAttribute("places",places);model.addAttribute("lang",lang);model.addAttribute("todayChina",rules.today());
         model.addAttribute("lastVerified",rules.verifiedAsOf("transit"));
-        model.addAttribute("transitPorts", transitPorts);
         model.addAttribute("canonicalUrl",seo.canonical("/transit-check",lang));model.addAttribute("hreflang",seo.hreflang("/transit-check"));
         return "transit-check";
+    }
+
+    @GetMapping("/transit-ports")
+    public String ports(@RequestParam(defaultValue = "en") String lang, Model model) {
+        String language = seo.normalizeLang(lang);
+        model.addAttribute("lang", language);
+        model.addAttribute("canonicalUrl", seo.canonical("/transit-ports", language));
+        model.addAttribute("hreflang", seo.hreflang("/transit-ports"));
+        model.addAttribute("lastVerified", rules.verifiedAsOf("transit"));
+        model.addAttribute("transitPorts", transitPorts);
+        return "transit-ports";
     }
 }

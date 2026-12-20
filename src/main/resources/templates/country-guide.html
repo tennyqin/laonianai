@@ -13,7 +13,7 @@
   <meta property="og:url" th:content="${canonical}">
   <link rel="stylesheet" th:href="@{/css/country-guide.css(v='20261205-details')}">
   <th:block th:replace="~{common/ga :: google-analytics}"></th:block>
-  <script defer th:src="@{/js/country-guide.js(v='20261205-details')}"></script>
+  <script defer th:src="@{/js/country-guide.js(v='20261220-hainan')}"></script>
 </head>
 <body data-page-kind="country_guide" th:attr="data-country-code=${guide.code}">
   <header class="guide-header">
@@ -69,6 +69,15 @@
               <label class="field"><span th:text="${copy.departure}"></span><input type="date" name="departureDate" data-required></label>
             </div>
             <label class="choice" id="passport-confirm"><input type="checkbox" name="passportValid"><span th:text="${copy.passportValid}"></span></label>
+            <label id="baiyun-field" hidden>
+                <span th:text="${copy.baiyun}"></span>
+                <select name="baiyunTransfer">
+                    <option value="none" th:text="${copy.noTransfer}"></option>
+                    <option value="inbound" th:text="${copy.arrivalTransfer}"></option>
+                    <option value="outbound" th:text="${copy.departureTransfer}"></option>
+                    <option value="both" th:text="${copy.returnTransfer}"></option>
+                </select>
+            </label>
             <label class="choice" id="hainan-confirm" hidden><input type="checkbox" name="hainanOnly"><span th:text="${copy.hainanOnly}"></span></label>
           </fieldset>
 

@@ -32,22 +32,18 @@ public class CountryFlagService {
         add("ecuador","EC"); add("fiji","FJ"); add("grenada","GD"); add("mauritius","MU"); add("samoa","WS");
         add("seychelles","SC"); add("solomon","SB"); add("solomonislands","SB"); add("suriname","SR"); add("tonga","TO");
         add("guyana","GY"); add("jamaica","JM");
-
-        String[][] aliases = {
-            {"ad","AD"},{"al","AL"},{"ar","AR"},{"am","AM"},{"au","AU"},{"at","AT"},{"az","AZ"},{"by","BY"},{"be","BE"},{"ba","BA"},{"br","BR"},
-            {"bn","BN"},{"bg","BG"},{"ca","CA"},{"cl","CL"},{"hr","HR"},{"cy","CY"},{"cz","CZ"},{"dk","DK"},{"ee","EE"},{"fi","FI"},
-            {"fr","FR"},{"ge","GE"},{"de","DE"},{"gr","GR"},{"hu","HU"},{"is","IS"},{"id","ID"},{"ie","IE"},{"it","IT"},{"jp","JP"},
-            {"kz","KZ"},{"kr","KR"},{"kg","KG"},{"kw","KW"},{"lv","LV"},{"li","LI"},{"lt","LT"},{"lu","LU"},{"my","MY"},{"mv","MV"},
-            {"mt","MT"},{"mx","MX"},{"mc","MC"},{"me","ME"},{"nl","NL"},{"nz","NZ"},{"mk","MK"},{"no","NO"},{"om","OM"},{"pe","PE"},
-            {"ph","PH"},{"pl","PL"},{"pt","PT"},{"qa","QA"},{"ro","RO"},{"ru","RU"},{"sa","SA"},{"sm","SM"},{"rs","RS"},{"sg","SG"},
-            {"sk","SK"},{"si","SI"},{"es","ES"},{"se","SE"},{"ch","CH"},{"th","TH"},{"gb","GB"},{"ua","UA"},{"ae","AE"},{"us","US"},
-            {"uy","UY"},{"uz","UZ"},{"vn","VN"},{"bh","BH"},{"ag","AG"},{"bb","BB"},{"bs","BS"},{"dm","DM"},{"ec","EC"},{"fj","FJ"},
-            {"gd","GD"},{"mu","MU"},{"ws","WS"},{"sc","SC"},{"sb","SB"},{"sr","SR"},{"to","TO"},{"gy","GY"},{"jm","JM"}
-        };
-        for(String[] a:aliases)add(a[0],a[1]);
+        add("moldova","MD"); add("laos","LA"); add("timorleste","TL");
+        add("nepal","NP"); add("jordan","JO"); add("papuanewguinea","PG");
+        add("cookislands","CK"); add("micronesia","FM"); add("vanuatu","VU");
+        add("niue","NU"); add("nauru","NR"); add("kiribati","KI");
+        add("trinidadandtobago","TT"); add("nicaragua","NI"); add("bolivia","BO");
+        add("tunisia","TN"); add("tanzania","TZ"); add("zambia","ZM");
     }
 
-    private void add(String key,String value){iso2.put(key,value);}
+    private void add(String key, String value) {
+        iso2.put(key, value);
+        iso2.put(value.toLowerCase(Locale.ROOT), value);
+    }
 
     public String iso2Code(String code){
         if(code==null||code.trim().isEmpty())return "xx";

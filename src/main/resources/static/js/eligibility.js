@@ -55,6 +55,7 @@
         setFields('document-fields', stay || (transit && page.longTransitListed && routeHint() === 'transit240'));
         setFields('passport-confirmation', stay && value('passport') === 'ordinary' && !checkHainan);
         setFields('hainan-fields', stay && checkHainan);
+        setFields('hainan-direct', stay && checkHainan && value('baiyunTransfer') === 'none');
         var shortTransit = transit && checkLongTransit && connectionLength() > 0 && connectionLength() <= 86400000;
         byId('return-to-short-transit').hidden = !shortTransit;
         byId('duration-toggle').textContent = useDepartureDate
@@ -78,6 +79,7 @@
         }
         return {
             entryMode: 'guided', tripType: 'stay', checkHainan: checkHainan, hainanOnly: checked('hainanOnly'),
+            baiyunTransfer: checkHainan ? value('baiyunTransfer') : 'none',
             passport: value('passport'), passportValid: checked('passportValid'), purpose: value('purpose'),
             entryDate: value('entryDate'), days: useDepartureDate ? '' : value('days'),
             departureDate: useDepartureDate ? value('departureDate') : ''
@@ -129,6 +131,7 @@
             admitted_timing: tr('The 240-hour period starts at 00:00 the day after entry. Follow the actual deadline granted by border inspection.', '240小时自入境次日零时起算，实际离境截止时间以边检准许为准。'),
             transit_activities: tr('Tourism, business, visits and family visits may be permitted in the approved area. Work, study and news reporting require the appropriate visa.', '在获准区域内可从事旅游、商务、访问、探亲等活动。工作、学习、新闻采访报道应事先办妥相应签证。'),
             temporary_entry_permission: tr('Stay inside the port’s restricted area unless border inspection grants a temporary entry permit.', '请留在口岸限定区域内。确需离开时，须先取得边检签发的临时入境许可。'),
+            baiyun_times: tr('Verify the flight times for each connection. The checker cannot determine the transfer duration from dates alone.', '请按实际航班时间核实每次中转时长，仅凭日期无法判断。'),
             hainan_ports: tr('Confirm arrival and departure through open Hainan ports.', '确认通过海南对外开放口岸入出境。'),
             hainan_only: tr('Keep all activities within Hainan Province.', '所有活动须限于海南省内。'),
             agreement_conditions: tr('Check the purposes and stay calculation in the applicable agreement.', '请核对该协定覆盖的事由及停留计时规则。'),
@@ -143,12 +146,12 @@
             });
         }
         if (reply.canCheckHainan) {
-            addAction(target, tr('Check a Hainan-only trip', '核对仅在海南停留的行程'), function () {
+            addAction(target, tr('Check Hainan regional entry', '核对海南区域免签'), function () {
                 checkHainan = true;
                 byId('hainanOnly').checked = false;
                 invalidate('check');
                 showFields();
-                byId('hainanOnly').focus();
+                byId('baiyunTransfer').focus();
             });
         }
         if (reply.canCheckLongTransit) {
@@ -179,14 +182,14 @@
         }
         var links = document.createElement('div'); links.className = 'links'; target.appendChild(links);
         if (reply.officialSource) addLink(links, reply.officialSource, tr('Verify the official source', '核对官方来源'), 'official_source_click');
-        if (reply.countingSource) addLink(links, reply.countingSource, tr('Official transit timing explanation', '官方过境计时说明（英文）'), 'official_source_click');
+        if (reply.countingSource) addLink(links, reply.countingSource, route === 'hainan' ? tr('NIA stay calculation', '移民局停留计时规定') : tr('Official transit timing explanation', '官方过境计时说明（英文）'), 'official_source_click');
         if (reply.cumulativeSource) addLink(links, reply.cumulativeSource, tr('Official cumulative-stay explanation (Chinese)', '官方累计停留计时说明'), 'official_source_click');
         var policy = route === 'transit240' && page.longTransitListed ? 'transit' : route === 'hainan' && reply.officialSource ? 'hainan' : null;
         addLink(links, page.generalTransit ? '/visa-guide?lang=' + page.lang : '/country/' + encodeURIComponent(page.code) + (policy ? '/' + policy : '') + '?lang=' + page.lang, page.generalTransit ? tr('Visa options if this connection does not fit', '不符合时查看签证路径') : tr('Review country rules', '查看国家规则'), 'next_step_click');
         if(['pending', 'ineligible'].includes(reply.status) && !page.generalTransit)addLink(links,'/visa-guide?lang='+page.lang,tr('Check visa options','查看签证路径'),'next_step_click');
         if(route === 'transit24')addLink(links,'/articles/leave-airport-china-24-hour-transit?lang='+page.lang,tr('Can I leave the airport?','可以离开机场吗？'),'next_step_click');
         if (policy === 'transit') {
-            addLink(links, '/transit-check?lang=' + page.lang + '#transit-ports', tr('Look up ports and permitted areas', '查询适用口岸和活动区域'), 'next_step_click');
+            addLink(links, '/transit-ports?lang=' + page.lang, tr('Look up ports and permitted areas', '查询适用口岸和活动区域'), 'next_step_click');
             addLink(links, '/articles/multi-city-travel-240-hour-china-transit?lang=' + page.lang, tr('Check travel between cities', '核对多城市活动范围'), 'next_step_click');
         }
         if (reply.status === 'calculated') addLink(links, '#eligibility-checker', tr('Check your trip against the policy', '继续核对行程资格'), 'next_step_click');
@@ -291,6 +294,7 @@
         byId('return-to-general').addEventListener('click', function () {
             checkHainan = false;
             byId('hainanOnly').checked = false;
+            byId('baiyunTransfer').value = 'none';
             invalidate('check');
             showFields();
             checkButton.focus();

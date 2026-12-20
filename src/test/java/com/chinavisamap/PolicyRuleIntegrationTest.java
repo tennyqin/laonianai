@@ -190,7 +190,8 @@ class PolicyRuleIntegrationTest {
             assertFalse(loc.contains("entryMode"));
         }
         List<Map<String,Object>> articles=mapper.readValue(new org.springframework.core.io.ClassPathResource("articles.json").getInputStream(),List.class);
-        assertEquals(92,articles.size());
+        assertEquals(93,articles.size());
+        assertTrue(locations.contains("https://chinavisamap.com/articles/hainan-visa-free-30-days-guangzhou-transfer?lang=zh"));
         for(Map<String,Object> a:articles)for(String lang:Arrays.asList("en","zh"))assertTrue(locations.contains("https://chinavisamap.com/articles/"+a.get("id")+"?lang="+lang));
         for(String lang:Arrays.asList("en","zh")){
             assertTrue(locations.contains("https://chinavisamap.com/transit-check?lang="+lang));
@@ -424,6 +425,69 @@ class PolicyRuleIntegrationTest {
         input.put("entryDate", "2021-05-01");
         assertEquals("agreement_verification", call("suriname", input, false).get("reason"));
     }
+    @Test void expandedHainanListMatchesCountryChoicesAndDoesNotExpandNationalEntry() throws Exception {
+        Map<String, Object> home = mvc.perform(get("/")).andReturn().getModelAndView().getModel();
+        List<Map<String, Object>> countries = (List<Map<String, Object>>) home.get("checkerCountries");
+        assertEquals(108, countries.size());
+        Set<String> listed = new HashSet<>();
+        for (Map<String, Object> country : countries) {
+            if (((List<?>) country.get("routeTypes")).contains("hainan")) listed.add((String) country.get("code"));
+        }
+        assertEquals(81, listed.size());
+        String sitemap = mvc.perform(get("/sitemap.xml")).andReturn().getResponse().getContentAsString();
+        for (String iso : "md la tl np jo pg ck fm vu nu nr ki tt ni bo gy jm tn tz zm".split(" ")) {
+            String code = resolver.routeCode(resolver.policyKey(iso));
+            assertTrue(listed.contains(code), iso);
+            assertTrue(sitemap.contains("/country/" + code + "/hainan?lang=zh"), code);
+            assertEquals("2026-12-18", engine.countryRule(code, "hainan").get("knownFrom"));
+            Map<String, Object> trip = trip("hainan");
+            trip.put("entryDate", "2026-12-17");
+            assertEquals("policy_date_unconfirmed", engine.evaluate(iso, trip, false).get("reason"), iso);
+            trip.put("entryDate", "2026-12-18");
+            Map<String, Object> result = engine.evaluate(iso, trip, false);
+            assertEquals("hainan_conditions", result.get("reason"), iso);
+            assertTrue(result.get("officialSource").toString().contains("c1832135"));
+            trip.put("entryMode", "direct");
+            assertEquals("no_direct_rule", engine.evaluate(iso, trip, false).get("reason"), iso);
+            trip.put("entryMode", "transit240");
+            assertEquals("transit_not_listed", engine.evaluate(iso, trip, false).get("reason"), iso);
+        }
+    }
+
+    @Test void hainanLimitsAndBaiyunTransfersUseSeparateEffectiveDates() throws Exception {
+        Map<String, Object> input = trip("guided");
+        input.put("tripType", "stay");
+        input.put("checkHainan", true);
+        input.put("entryDate", "2026-12-18");
+        input.put("days", 30);
+        input.put("purpose", "medical");
+        assertEquals("hainan_scope_required", call("laos", input, false).get("reason"));
+        input.put("hainanOnly", true);
+        assertEquals("2027-01-17", call("laos", input, false).get("indicativeLatestDeparture"));
+        input.put("days", 31);
+        assertEquals("duration_exceeded", call("laos", input, false).get("reason"));
+        input.put("days", 1);
+        input.put("entryDate", "2027-01-31");
+        input.put("hainanOnly", false);
+        for (String direction : Arrays.asList("inbound", "both")) {
+            input.put("baiyunTransfer", direction);
+            assertEquals("baiyun_not_effective", call("laos", input, false).get("reason"));
+        }
+        input.put("baiyunTransfer", "outbound");
+        assertEquals("baiyun_transfer_check", call("laos", input, false).get("reason"));
+        input.put("entryDate", "2027-02-01");
+        input.put("baiyunTransfer", "both");
+        Map<String, Object> result = call("laos", input, false);
+        assertEquals("pending", result.get("status"));
+        assertEquals("baiyun_transfer_check", result.get("reason"));
+        assertFalse(result.containsKey("indicativeLatestDeparture"));
+        input.put("days", 33);
+        assertEquals("duration_exceeded", call("laos", input, false).get("reason"));
+        input.put("days", 1);
+        input.put("purpose", "journalism");
+        assertEquals("visa_purpose", call("laos", input, false).get("reason"));
+    }
+
     @Test void hainanIsNeverGeneralMainlandApproval()throws Exception{
         Map<String,Object> t=trip("hainan");assertEquals("pending",call("vietnam",t,false).get("status"));
         t.put("days",31);assertEquals("ineligible",call("vietnam",t,false).get("status"));

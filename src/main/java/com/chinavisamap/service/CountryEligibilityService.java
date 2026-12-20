@@ -39,7 +39,11 @@ public class CountryEligibilityService {
 
         CountryDetail hainanDetail = hainanMap.get(normalized);
         Map<String, Object> hainan = new LinkedHashMap<>();
-        boolean hainanEnabled = hainanDetail != null;
+        boolean hainanEnabled = hainanDetail != null && ruleEngine.policyAvailableToday(normalized, "hainan");
+        if (hainanDetail != null) {
+            hainan.put("validFrom", hainanDetail.getValidFrom());
+            hainan.put("baiyunTransferFrom", ruleEngine.rule(hainanDetail).get("baiyunTransferFrom"));
+        }
         hainan.put("enabled", hainanEnabled);
         hainan.put("maxStayDays", hainanEnabled ? 30 : null);
         hainan.put("purposes", hainanEnabled ? ruleEngine.rule(hainanDetail).get("purposes") : Collections.emptyList());

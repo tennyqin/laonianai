@@ -26,7 +26,10 @@ public class CountryCodeResolver {
                 "newzealand","northmacedonia","norway","oman","peru","philippines","portugal","qatar","romania","russia",
                 "saudi","sanmarino","serbia","slovakia","slovenia","spain","sweden","switzerland","thailand","ukraine",
                 "uae","uruguay","uzbekistan","vietnam","bahrain","antigua","barbados","bahamas","dominica","ecuador",
-                "fiji","grenada","mauritius","samoa","seychelles","solomon","suriname","tonga","guyana","jamaica","czechia"
+                "fiji","grenada","mauritius","samoa","seychelles","solomon","suriname","tonga","guyana","jamaica","czechia",
+                "moldova","laos","timorleste","nepal","jordan","papuanewguinea",
+                "cookislands","micronesia","vanuatu","niue","nauru","kiribati",
+                "trinidadandtobago","nicaragua","bolivia","tunisia","tanzania","zambia"
         };
         for (String policy : canonicalPolicies) canonicalRoutes.putIfAbsent(policy, policy);
 
@@ -59,6 +62,16 @@ public class CountryCodeResolver {
         add("mu", "mauritius"); add("ws", "samoa"); add("sc", "seychelles");
         add("sb", "solomon"); add("sr", "suriname"); add("to", "tonga");
         add("gy", "guyana"); add("jm", "jamaica");
+        add("md", "moldova"); add("la", "laos"); add("tl", "timorleste");
+        add("np", "nepal"); add("jo", "jordan"); add("pg", "papuanewguinea");
+        add("ck", "cookislands"); add("fm", "micronesia"); add("vu", "vanuatu");
+        add("nu", "niue"); add("nr", "nauru"); add("ki", "kiribati");
+        add("tt", "trinidadandtobago"); add("ni", "nicaragua"); add("bo", "bolivia");
+        add("tn", "tunisia"); add("tz", "tanzania"); add("zm", "zambia");
+        aliases.put("timor-leste", "timorleste");
+        aliases.put("papua-new-guinea", "papuanewguinea");
+        aliases.put("cook-islands", "cookislands");
+        aliases.put("trinidad-and-tobago", "trinidadandtobago");
     }
 
     private void add(String route, String policyKey) {

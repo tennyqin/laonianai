@@ -96,24 +96,13 @@ public class CountryPolicyCorrectionInterceptor implements HandlerInterceptor {
             return;
         }
         if ("hainan".equals(detail.getPolicyType())) {
-            detail.setStayDays("30");
-            // The list publication date is not every nationality's effective date.
-            detail.setPolicyTypeZh("海南30天入境免签");
-            detail.setPurpose("Tourism, business, visits, family visits, medical treatment, conferences and exhibitions, sports competitions and other short-term activities");
-            detail.setPurposeZh("旅游、商贸、访问、探亲、就医、会展、体育竞技等短期活动");
-            detail.setRule("Ordinary passport holders may enter Hainan through its open ports and stay within Hainan Province for no more than 30 days for covered short-term purposes. Work and study are excluded.");
-            detail.setRuleZh("持普通护照可从海南省对外开放口岸免签入境，在海南省行政区域内停留不超过30天，适用于规定短期事由；工作、学习不适用。");
-            detail.setNotes("This is a regional Hainan policy. It does not provide visa-free entry to mainland China outside Hainan.");
-            detail.setNotesZh("这是海南区域性免签政策，不等于可免签前往海南以外的中国大陆地区。");
-            detail.setPorts("All open ports of entry in Hainan Province");
-            detail.setPortsZh("海南省所有对外开放口岸");
             if (policy != null) {
                 policy.setPassportTypeEn("Valid ordinary passport of an eligible country");
                 policy.setPassportTypeZh("适用国家的有效普通护照");
                 policy.setPassportValidityEn("Use a valid ordinary passport and meet the current Hainan policy requirements.");
                 policy.setPassportValidityZh("须持有效普通护照并符合当前海南区域免签政策要求。");
-                policy.setEntryCountEn("Stay is limited to the administrative region of Hainan Province for no more than 30 days.");
-                policy.setEntryCountZh("仅可在海南省行政区域内免签停留不超过30天。");
+                policy.setEntryCountEn("Stay in Hainan for up to 30 days. Separate rules apply to Guangzhou Baiyun transfers from February 1, 2027.");
+                policy.setEntryCountZh("在海南省内免签停留不超过30天。自2027年2月1日起，广州白云机场中转另有规定。");
                 policy.setOnwardTicketEn("No third-country transit itinerary is required for this Hainan regional route; keep itinerary and purpose evidence available if requested.");
                 policy.setOnwardTicketZh("该海南区域免签路径不要求第三国过境行程；如被查验，请准备与行程和事由相符的材料。");
             }

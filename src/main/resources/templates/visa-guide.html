@@ -20,6 +20,9 @@
     <p th:text="${lang=='en'?'Start with your passport nationality, then check the purpose, dates and route. If no visa-free route fits, use the application steps below.':'先选择护照国籍，再核对事由、日期和路线；没有适用免签路径时，再按下方流程申请签证。'}"></p>
     <div th:replace="~{common/nationality-picker :: picker('visa-country-form', 'visa-passport-country', 'country', 'visa_guide_tool_open')}"></div>
     <p><a th:href="@{/transit-check(lang=${lang})}" data-action="transit_checker_open" th:text="${lang=='en'?'Only connecting for up to 24 hours? Check the transit conditions →':'只是中转不超过24小时？核对过境条件 →'}"></a></p>
+    <p><a th:href="@{/articles/hainan-visa-free-30-days-guangzhou-transfer(lang=${lang})}" th:text="${lang=='en'?'Hainan trips for 81 nationalities and Guangzhou Baiyun transfer conditions':'海南81国免签与广州白云机场中转条件'}"></a></p>
+    <p th:text="${lang=='en'?'From November 1, 2026, eligible APEC Business Travel Card holders can stay in China for up to 90 days. Check that your card authorizes travel to China. The passport checker does not assess cards.':'自2026年11月1日起，符合条件的APEC商务旅行卡持卡人在华最长停留期为90天。请核对旅行卡是否适用于中国，本站护照查询不核验旅行卡资格。'}"></p>
+    <p><a href="https://www.mfa.gov.cn/wjbzwfwpt/kzx/tzgg/202610/t20261030_12049768.html" th:text="${lang=='en'?'MFA notice on APEC Business Travel Cards':'外交部关于延长APEC商务旅行卡停留期的通知'}"></a></p>
     <a href="#visa-application" th:text="${lang=='en'?'I need to apply for a visa — see the steps ↓':'我需要申请签证，查看办理步骤 ↓'}"></a>
 </section>
 <div class="section"><h2 class="title" th:text="${lang == 'en' ? vg.visaTypesTitleEn : vg.visaTypesTitleZh}"></h2><div class="grid"><div class="card" th:each="vt : ${vg.visaTypes}"><div><strong th:text="${lang == 'en' ? vt.titleEn : vt.titleZh}"></strong><p style="font-size:13px;color:#4b5563;margin-top:4px;" th:text="${lang == 'en' ? vt.descEn : vt.descZh}"></p></div></div></div></div>

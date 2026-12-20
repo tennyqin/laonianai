@@ -52,6 +52,7 @@ public class SitemapController {
 
         addMultilingualUrl(xml, emittedUrls, "/", "homepage", siteMetadataService.pageLastModified("/"));
         addMultilingualUrl(xml, emittedUrls, "/transit-check", "transit-check", siteMetadataService.pageLastModified("/transit-check"));
+        addMultilingualUrl(xml, emittedUrls, "/transit-ports", "transit-ports", siteMetadataService.pageLastModified("/transit-ports"));
 
         Set<String> countryCodes = new TreeSet<>();
         addCanonicalCodes(countryCodes, unilateralMap.keySet());

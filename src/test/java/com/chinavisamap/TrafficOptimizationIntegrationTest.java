@@ -119,11 +119,11 @@ class TrafficOptimizationIntegrationTest {
     }
 
     @Test void verificationDateAndScopeFollowReviewedRulesRatherThanStaleExtras() throws Exception {
-        assertEquals("2026-12-12", rules.version());
+        assertEquals("2026-12-20", rules.version());
         for (String route : Arrays.asList("canada/unilateral", "thailand/mutual", "sg/mutual", "us/transit", "philippines/hainan")) {
             Map<String,Object> m = model("/country/" + route, "en");
             CountryPolicy policy = (CountryPolicy)m.get("policy");
-            assertEquals("2026-12-12", policy.getLastVerified());
+            assertEquals("2026-12-20", policy.getLastVerified());
             JsonNode graph = mapper.readTree(String.valueOf(m.get("structuredData"))).get("@graph");
             assertEquals(metadata.pageLastModified("/country/" + route), graph.get(0).path("dateModified").asText());
             if (route.equals("thailand/mutual")) {
@@ -174,6 +174,36 @@ class TrafficOptimizationIntegrationTest {
             assertTrue(html.substring(leadStart, toolStart).contains(publishedDeadline));
             assertEquals("/country/gb?lang=" + lang + "&entryMode=direct#eligibility-checker",
                     result.getModelAndView().getModel().get("articleCheckerUrl"));
+        }
+    }
+
+    @Test void searchLandingPagesRenderMatchingTitlesAndAnswers() throws Exception {
+        Map<String, String> pages = new LinkedHashMap<>();
+        pages.put("/country/pl", "Do Polish Citizens Need a Visa for China? | 30-Day Rules");
+        pages.put("/country/italy/unilateral", "China 30-Day Visa-Free Entry for Italian Passport Holders");
+        for (Map.Entry<String, String> page : pages.entrySet()) {
+            MvcResult result = mvc.perform(get(page.getKey()).param("lang", "en"))
+                    .andExpect(status().isOk()).andReturn();
+            Map<String, Object> model = result.getModelAndView().getModel();
+            String html = result.getResponse().getContentAsString(java.nio.charset.StandardCharsets.UTF_8);
+            JsonNode schema = mapper.readTree(String.valueOf(model.get("structuredData"))).path("@graph").get(0);
+            assertTrue(html.contains("<title>" + page.getValue() + "</title>"));
+            assertEquals(page.getValue(), schema.path("name").asText());
+            assertTrue(html.contains(page.getKey().endsWith("/pl") ? "Polish ordinary passport holders can visit China visa-free"
+                    : "30-day visa-free entry for Italian passport holders"));
+        }
+    }
+
+    @Test void countingExampleLinksToTheRenderedNationalityPicker() throws Exception {
+        for (String lang : Arrays.asList("en", "zh")) {
+            String html = mvc.perform(get("/articles/calculate-visafree-stay-days-china").param("lang", lang))
+                    .andExpect(status().isOk()).andReturn().getResponse()
+                    .getContentAsString(java.nio.charset.StandardCharsets.UTF_8);
+            int lead = html.indexOf("class=\"article-lead\"");
+            int tool = html.indexOf("id=\"article-trip-tool\"");
+            assertTrue(lead >= 0 && tool > lead);
+            assertTrue(html.contains("id=\"article-passport-country\""));
+            assertTrue(html.contains("href=\"#article-trip-tool\" data-action=\"article_calculator_jump\""));
         }
     }
 

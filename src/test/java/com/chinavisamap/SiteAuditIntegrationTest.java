@@ -78,14 +78,18 @@ class SiteAuditIntegrationTest {
             dates.put(url.getElementsByTagName("loc").item(0).getTextContent(), url.getElementsByTagName("lastmod").item(0).getTextContent());
         }
         for (String lang : new String[]{"en", "zh"}) {
-            assertEquals("2026-12-12", dates.get("https://chinavisamap.com/?lang=" + lang));
-            assertEquals("2026-12-12", dates.get("https://chinavisamap.com/transit-check?lang=" + lang));
+            assertEquals("2026-12-20", dates.get("https://chinavisamap.com/?lang=" + lang));
+            assertEquals("2026-12-13", dates.get("https://chinavisamap.com/transit-check?lang=" + lang));
+            assertEquals("2026-12-13", dates.get("https://chinavisamap.com/transit-ports?lang=" + lang));
+            assertEquals("2026-12-13", dates.get("https://chinavisamap.com/country/pl?lang=" + lang));
+            assertEquals("2026-12-13", dates.get("https://chinavisamap.com/country/italy/unilateral?lang=" + lang));
+            assertEquals("2026-12-13", dates.get("https://chinavisamap.com/articles/calculate-visafree-stay-days-china?lang=" + lang));
             assertEquals("2026-12-05", dates.get("https://chinavisamap.com/country/au?lang=" + lang));
             assertEquals("2026-12-05", dates.get("https://chinavisamap.com/country/au/unilateral?lang=" + lang));
             assertEquals("2026-11-07", dates.get("https://chinavisamap.com/country/thailand?lang=" + lang));
             assertEquals(metadata.sitemapBaselineLastModified(), dates.get("https://chinavisamap.com/country/us/transit?lang=" + lang));
         }
-        assertEquals("2026-12-12", metadata.lastVerified());
+        assertEquals("2026-12-20", metadata.lastVerified());
     }
 
     @Test void regionalGuidesAndTransitPortTableAreReachableInBothLanguages() throws Exception {
@@ -93,16 +97,25 @@ class SiteAuditIntegrationTest {
             String home = mvc.perform(get("/").param("lang", lang)).andExpect(status().isOk())
                     .andReturn().getResponse().getContentAsString(StandardCharsets.UTF_8);
             assertTrue(home.contains("/articles/asean-guilin-six-day-group-visa-free?lang=" + lang));
-            assertTrue(home.contains("/transit-check?lang=" + lang + "#transit-ports"));
+            assertTrue(home.contains("/transit-ports?lang=" + lang));
 
             String transit = mvc.perform(get("/transit-check").param("lang", lang)).andExpect(status().isOk())
                     .andReturn().getResponse().getContentAsString(StandardCharsets.UTF_8);
             assertTrue(transit.contains("id=\"transit-ports\""));
-            assertEquals(24, transit.split("scope=\"row\"", -1).length - 1);
-            assertTrue(transit.contains(lang.equals("zh") ? "中山港口岸中山港区客运码头" : "Zhongshan Passenger Terminal"));
+            assertTrue(transit.contains("/transit-ports?lang=" + lang));
+            assertFalse(transit.contains("scope=\"row\""));
+
+            String ports = mvc.perform(get("/transit-ports").param("lang", lang)).andExpect(status().isOk())
+                    .andExpect(model().attribute("canonicalUrl", "https://chinavisamap.com/transit-ports?lang=" + lang))
+                    .andReturn().getResponse().getContentAsString(StandardCharsets.UTF_8);
+            assertTrue(ports.contains("hreflang=\"en\" href=\"https://chinavisamap.com/transit-ports?lang=en\""));
+            assertTrue(ports.contains("hreflang=\"zh\" href=\"https://chinavisamap.com/transit-ports?lang=zh\""));
+            assertTrue(ports.contains(lang.equals("zh") ? "65个适用口岸" : "65 Eligible Ports"));
+            assertEquals(24, ports.split("scope=\"row\"", -1).length - 1);
+            assertTrue(ports.contains(lang.equals("zh") ? "中山港口岸中山港区客运码头" : "Zhongshan Passenger Terminal"));
 
             mvc.perform(get("/country/us/transit").param("lang", lang)).andExpect(status().isOk())
-                    .andExpect(content().string(org.hamcrest.Matchers.containsString("/transit-check?lang=" + lang + "#transit-ports")));
+                    .andExpect(content().string(org.hamcrest.Matchers.containsString("/transit-ports?lang=" + lang)));
         }
     }
 

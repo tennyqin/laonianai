@@ -92,6 +92,20 @@ class CountryGuideIntegrationTest {
                 .andExpect(jsonPath("$.reason").value("thai_history_invalid"));
     }
 
+    @Test
+    void localizedGuidesShowBaiyunTransferDatesAndConditions() throws Exception {
+        String extra = ",\"checkHainan\":true,\"baiyunTransfer\":\"inbound\"";
+        for (String guide : new String[]{"ja/japan", "ko/korea", "th/thailand"}) {
+            check(guide, visit("2027-01-31", "2027-02-03", true, extra))
+                    .andExpect(jsonPath("$.reason").value("baiyun_not_effective"))
+                    .andExpect(jsonPath("$.message", containsString("2027")));
+            check(guide, visit("2027-02-01", "2027-02-03", true, extra))
+                    .andExpect(jsonPath("$.reason").value("baiyun_transfer_check"))
+                    .andExpect(jsonPath("$.message", containsString("24")))
+                    .andExpect(jsonPath("$.officialSource", containsString("c1832135")));
+        }
+    }
+
     private ResultActions check(String route, String input) throws Exception {
         String[] segments = route.split("/");
         return mvc.perform(post("/" + segments[0] + "/china-visa/" + segments[1] + "/check")

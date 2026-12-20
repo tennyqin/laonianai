@@ -4,10 +4,10 @@
   "siteTitleZh": "中国免签查询2026｜按护照国籍查30天免签与240小时过境",
   "siteDesc": "Check China visa-free entry by passport nationality. Compare 30-day visits, bilateral agreements, 240-hour transit and Hainan, with stay limits and official sources.",
   "siteDescZh": "按外国护照国籍查询来中国大陆的免签条件，对比30天单方面免签、双边互免、240小时过境与海南免签，核对停留天数、政策期限和官方依据。",
-  "lastUpdate": "Checked December 12, 2026 against the published MFA and NIA policy lists, the unilateral visa-free extension and the 240-hour transit port list.",
-  "lastUpdateZh": "2026年12月12日核对外交部、国家移民管理局公布的政策名单、单方面免签延期公告及240小时过境口岸表。",
-  "siteDataLastVerified": "2026-12-12",
-  "siteContentLastModified": "2026-12-12",
+  "lastUpdate": "Checked December 20, 2026 against the MFA and NIA lists, including the December 18 expansion of Hainan visa-free entry.",
+  "lastUpdateZh": "2026年12月20日核对外交部和国家移民管理局名单，已纳入12月18日生效的海南免签扩围。",
+  "siteDataLastVerified": "2026-12-20",
+  "siteContentLastModified": "2026-12-20",
   "siteSitemapBaselineLastModified": "2026-11-01",
   "heroTitle": "Check China visa-free entry by passport",
   "heroTitleZh": "按护照国籍查询中国免签条件",
@@ -925,8 +925,8 @@
   "expiryNote": "China extended the unilateral visa waiver for 49 countries through the end of December 31, 2028, China time. Brunei has no published expiry date.",
   "expiryNoteZh": "49国单方面免签政策延长至北京时间2028年12月31日24时。文莱未设截止日期。",
   "expiryNoticeUrl": "https://www.mfa.gov.cn/wjbzwfwpt/kzx/tzgg/202612/t20261201_12070696.html",
-  "compareTableTitle": "Overview of Three China Visa-Free Schemes",
-  "compareTableTitleZh": "三类中国免签制度对比总览",
+  "compareTableTitle": "Compare four visa-free routes to China",
+  "compareTableTitleZh": "四类来华免签政策对比",
   "compareRows": [
     {
       "label": "Policy Type",
@@ -936,7 +936,9 @@
       "col2": "Mutual Visa Exemption",
       "col2Zh": "互免签证协定",
       "col3": "240-Hour Transit Visa-Free",
-      "col3Zh": "240小时过境免签"
+      "col3Zh": "240小时过境免签",
+      "col4": "Hainan regional entry",
+      "col4Zh": "海南区域免签"
     },
     {
       "label": "Max Stay",
@@ -946,7 +948,9 @@
       "col2": "Per-entry and cumulative limits follow the agreement",
       "col2Zh": "单次与累计停留期限按具体协定执行",
       "col3": "Up to 10 days (transit only)",
-      "col3Zh": "最长10天（仅限过境）"
+      "col3Zh": "最长10天（仅限过境）",
+      "col4": "Up to 30 days in Hainan",
+      "col4Zh": "海南省内最长30天"
     },
     {
       "label": "Applicable Purpose",
@@ -956,7 +960,9 @@
       "col2": "Purposes covered by the applicable agreement",
       "col2Zh": "以适用双边协定覆盖事由为准",
       "col3": "Transit to a third country/region only",
-      "col3Zh": "仅限过境前往第三国/地区"
+      "col3Zh": "仅限过境前往第三国/地区",
+      "col4": "Tourism, business, visits, family, medical care, exhibitions and sports",
+      "col4Zh": "旅游、商贸、访问、探亲、医疗、会展、体育竞技等"
     },
     {
       "label": "Policy Nature",
@@ -966,7 +972,9 @@
       "col2": "Bilateral government agreement",
       "col2Zh": "双边政府协定",
       "col3": "Transit-specific entry facilitation",
-      "col3Zh": "专门过境便利政策"
+      "col3Zh": "专门过境便利政策",
+      "col4": "Regional exemption for 81 countries",
+      "col4Zh": "适用81国的区域免签"
     }
   ],
   "faqs": [
@@ -1005,10 +1013,10 @@
   "navFaqZh": "常见问题",
   "navVisaGuide": "Apply for Visa",
   "navVisaGuideZh": "签证申请指南",
-  "hainanTitle": "30-Day Hainan Visa-Free Entry",
-  "hainanTitleZh": "海南30天入境免签",
-  "hainanDesc": "Nationals of 61 countries with ordinary passports may enter Hainan through its open ports and stay within Hainan Province for up to 30 days for covered short-term purposes. Work and study are excluded.",
-  "hainanDescZh": "61国普通护照持有人可从海南对外开放口岸免签入境，在海南省行政区域内停留不超过30天，适用于规定短期事由；工作、学习不适用。",
+  "hainanTitle": "Hainan 30-day visa-free entry (81 countries)",
+  "hainanTitleZh": "海南30天区域免签（81国）",
+  "hainanDesc": "Since December 18, 2026, ordinary passport holders from 81 countries can visit Hainan for up to 30 days for eligible purposes including tourism, business and medical care. Use open Hainan ports and stay within the province. Work, study and news reporting require visas.",
+  "hainanDescZh": "自2026年12月18日起，81国普通护照持有人因旅游、商贸、就医等规定短期事由，可从海南对外开放口岸进出，在海南省内免签停留不超过30天。工作、学习、新闻采访等须提前办妥签证。",
   "regionalGroupPolicies": [
     {"article": "china-cruise-tour-group-15-day-visa-free", "en": "Cruise tour groups · up to 15 days", "zh": "外国邮轮旅游团 · 最长15天"},
     {"article": "asean-xishuangbanna-six-day-group-visa-free", "en": "ASEAN tour groups to Xishuangbanna · up to 6 days", "zh": "东盟旅游团入境西双版纳 · 最长6天"},
@@ -1260,6 +1268,12 @@
           "name": "United Kingdom",
           "nameZh": "英国",
           "days": "30"
+        },
+        {
+          "code": "moldova",
+          "name": "Moldova",
+          "nameZh": "摩尔多瓦",
+          "days": "30"
         }
       ]
     },
@@ -1302,6 +1316,36 @@
           "name": "United States",
           "nameZh": "美国",
           "days": "30"
+        },
+        {
+          "code": "trinidadandtobago",
+          "name": "Trinidad and Tobago",
+          "nameZh": "特立尼达和多巴哥",
+          "days": "30"
+        },
+        {
+          "code": "nicaragua",
+          "name": "Nicaragua",
+          "nameZh": "尼加拉瓜",
+          "days": "30"
+        },
+        {
+          "code": "bolivia",
+          "name": "Bolivia",
+          "nameZh": "玻利维亚",
+          "days": "30"
+        },
+        {
+          "code": "guyana",
+          "name": "Guyana",
+          "nameZh": "圭亚那",
+          "days": "30"
+        },
+        {
+          "code": "jamaica",
+          "name": "Jamaica",
+          "nameZh": "牙买加",
+          "days": "30"
         }
       ]
     },
@@ -1319,6 +1363,48 @@
           "code": "newzealand",
           "name": "New Zealand",
           "nameZh": "新西兰",
+          "days": "30"
+        },
+        {
+          "code": "papuanewguinea",
+          "name": "Papua New Guinea",
+          "nameZh": "巴布亚新几内亚",
+          "days": "30"
+        },
+        {
+          "code": "cookislands",
+          "name": "Cook Islands",
+          "nameZh": "库克群岛",
+          "days": "30"
+        },
+        {
+          "code": "micronesia",
+          "name": "Micronesia",
+          "nameZh": "密克罗尼西亚",
+          "days": "30"
+        },
+        {
+          "code": "vanuatu",
+          "name": "Vanuatu",
+          "nameZh": "瓦努阿图",
+          "days": "30"
+        },
+        {
+          "code": "niue",
+          "name": "Niue",
+          "nameZh": "纽埃",
+          "days": "30"
+        },
+        {
+          "code": "nauru",
+          "name": "Nauru",
+          "nameZh": "瑙鲁",
+          "days": "30"
+        },
+        {
+          "code": "kiribati",
+          "name": "Kiribati",
+          "nameZh": "基里巴斯",
           "days": "30"
         }
       ]
@@ -1404,6 +1490,54 @@
           "name": "Vietnam",
           "nameZh": "越南",
           "days": "30"
+        },
+        {
+          "code": "laos",
+          "name": "Laos",
+          "nameZh": "老挝",
+          "days": "30"
+        },
+        {
+          "code": "timorleste",
+          "name": "Timor-Leste",
+          "nameZh": "东帝汶",
+          "days": "30"
+        },
+        {
+          "code": "nepal",
+          "name": "Nepal",
+          "nameZh": "尼泊尔",
+          "days": "30"
+        },
+        {
+          "code": "jordan",
+          "name": "Jordan",
+          "nameZh": "约旦",
+          "days": "30"
+        }
+      ]
+    },
+    {
+      "name": "Africa",
+      "nameZh": "非洲",
+      "countries": [
+        {
+          "code": "tunisia",
+          "name": "Tunisia",
+          "nameZh": "突尼斯",
+          "days": "30"
+        },
+        {
+          "code": "tanzania",
+          "name": "Tanzania",
+          "nameZh": "坦桑尼亚",
+          "days": "30"
+        },
+        {
+          "code": "zambia",
+          "name": "Zambia",
+          "nameZh": "赞比亚",
+          "days": "30"
         }
       ]
     }
@@ -1441,18 +1575,19 @@
     "france"
   ],
   "pageContentLastModified": {
-    "/": "2026-12-12",
+    "/": "2026-12-20",
     "/country/thailand": "2026-11-07",
     "/country/my": "2026-11-07",
-    "/transit-check": "2026-12-12",
-    "/about": "2026-12-12",
+    "/transit-check": "2026-12-13",
+    "/transit-ports": "2026-12-13",
+    "/about": "2026-12-20",
     "/country/suriname/mutual": "2026-12-12",
     "/country/france": "2026-12-05",
     "/country/france/unilateral": "2026-12-05",
     "/country/de": "2026-12-05",
     "/country/de/unilateral": "2026-12-05",
     "/country/italy": "2026-12-05",
-    "/country/italy/unilateral": "2026-12-05",
+    "/country/italy/unilateral": "2026-12-13",
     "/country/netherlands": "2026-12-05",
     "/country/netherlands/unilateral": "2026-12-05",
     "/country/spain": "2026-12-05",
@@ -1469,7 +1604,7 @@
     "/country/belgium/unilateral": "2026-12-05",
     "/country/luxembourg": "2026-12-05",
     "/country/luxembourg/unilateral": "2026-12-05",
-    "/country/pl": "2026-12-05",
+    "/country/pl": "2026-12-13",
     "/country/pl/unilateral": "2026-12-05",
     "/country/slovenia": "2026-12-05",
     "/country/slovenia/unilateral": "2026-12-05",
@@ -1547,6 +1682,109 @@
     "/country/au/unilateral": "2026-12-05",
     "/country/newzealand": "2026-12-05",
     "/country/newzealand/unilateral": "2026-12-05",
-    "/country/indonesia/transit": "2026-12-05"
-  }
+    "/country/indonesia/transit": "2026-12-05",
+    "/country/al/hainan": "2026-12-20",
+    "/country/argentina/hainan": "2026-12-20",
+    "/country/au/hainan": "2026-12-20",
+    "/country/austria/hainan": "2026-12-20",
+    "/country/belarus/hainan": "2026-12-20",
+    "/country/belgium/hainan": "2026-12-20",
+    "/country/bosnia/hainan": "2026-12-20",
+    "/country/brazil/hainan": "2026-12-20",
+    "/country/brunei/hainan": "2026-12-20",
+    "/country/bulgaria/hainan": "2026-12-20",
+    "/country/canada/hainan": "2026-12-20",
+    "/country/chile/hainan": "2026-12-20",
+    "/country/croatia/hainan": "2026-12-20",
+    "/country/cyprus/hainan": "2026-12-20",
+    "/country/cz/hainan": "2026-12-20",
+    "/country/denmark/hainan": "2026-12-20",
+    "/country/estonia/hainan": "2026-12-20",
+    "/country/finland/hainan": "2026-12-20",
+    "/country/france/hainan": "2026-12-20",
+    "/country/de/hainan": "2026-12-20",
+    "/country/greece/hainan": "2026-12-20",
+    "/country/hungary/hainan": "2026-12-20",
+    "/country/iceland/hainan": "2026-12-20",
+    "/country/indonesia/hainan": "2026-12-20",
+    "/country/ireland/hainan": "2026-12-20",
+    "/country/italy/hainan": "2026-12-20",
+    "/country/jp/hainan": "2026-12-20",
+    "/country/kazakhstan/hainan": "2026-12-20",
+    "/country/kyrgyzstan/hainan": "2026-12-20",
+    "/country/latvia/hainan": "2026-12-20",
+    "/country/lithuania/hainan": "2026-12-20",
+    "/country/luxembourg/hainan": "2026-12-20",
+    "/country/my/hainan": "2026-12-20",
+    "/country/malta/hainan": "2026-12-20",
+    "/country/mexico/hainan": "2026-12-20",
+    "/country/monaco/hainan": "2026-12-20",
+    "/country/montenegro/hainan": "2026-12-20",
+    "/country/netherlands/hainan": "2026-12-20",
+    "/country/newzealand/hainan": "2026-12-20",
+    "/country/northmacedonia/hainan": "2026-12-20",
+    "/country/norway/hainan": "2026-12-20",
+    "/country/philippines/hainan": "2026-12-20",
+    "/country/pl/hainan": "2026-12-20",
+    "/country/portugal/hainan": "2026-12-20",
+    "/country/qatar/hainan": "2026-12-20",
+    "/country/korea/hainan": "2026-12-20",
+    "/country/romania/hainan": "2026-12-20",
+    "/country/russia/hainan": "2026-12-20",
+    "/country/serbia/hainan": "2026-12-20",
+    "/country/sg/hainan": "2026-12-20",
+    "/country/slovakia/hainan": "2026-12-20",
+    "/country/slovenia/hainan": "2026-12-20",
+    "/country/spain/hainan": "2026-12-20",
+    "/country/sweden/hainan": "2026-12-20",
+    "/country/switzerland/hainan": "2026-12-20",
+    "/country/thailand/hainan": "2026-12-20",
+    "/country/uae/hainan": "2026-12-20",
+    "/country/gb/hainan": "2026-12-20",
+    "/country/ukraine/hainan": "2026-12-20",
+    "/country/us/hainan": "2026-12-20",
+    "/country/vietnam/hainan": "2026-12-20",
+    "/country/moldova/hainan": "2026-12-20",
+    "/country/moldova": "2026-12-20",
+    "/country/laos/hainan": "2026-12-20",
+    "/country/laos": "2026-12-20",
+    "/country/timorleste/hainan": "2026-12-20",
+    "/country/timorleste": "2026-12-20",
+    "/country/nepal/hainan": "2026-12-20",
+    "/country/nepal": "2026-12-20",
+    "/country/jordan/hainan": "2026-12-20",
+    "/country/jordan": "2026-12-20",
+    "/country/papuanewguinea/hainan": "2026-12-20",
+    "/country/papuanewguinea": "2026-12-20",
+    "/country/cookislands/hainan": "2026-12-20",
+    "/country/cookislands": "2026-12-20",
+    "/country/micronesia/hainan": "2026-12-20",
+    "/country/micronesia": "2026-12-20",
+    "/country/vanuatu/hainan": "2026-12-20",
+    "/country/vanuatu": "2026-12-20",
+    "/country/niue/hainan": "2026-12-20",
+    "/country/niue": "2026-12-20",
+    "/country/nauru/hainan": "2026-12-20",
+    "/country/nauru": "2026-12-20",
+    "/country/kiribati/hainan": "2026-12-20",
+    "/country/kiribati": "2026-12-20",
+    "/country/trinidadandtobago/hainan": "2026-12-20",
+    "/country/trinidadandtobago": "2026-12-20",
+    "/country/nicaragua/hainan": "2026-12-20",
+    "/country/nicaragua": "2026-12-20",
+    "/country/bolivia/hainan": "2026-12-20",
+    "/country/bolivia": "2026-12-20",
+    "/country/guyana/hainan": "2026-12-20",
+    "/country/guyana": "2026-12-20",
+    "/country/jamaica/hainan": "2026-12-20",
+    "/country/jamaica": "2026-12-20",
+    "/country/tunisia/hainan": "2026-12-20",
+    "/country/tunisia": "2026-12-20",
+    "/country/tanzania/hainan": "2026-12-20",
+    "/country/tanzania": "2026-12-20",
+    "/country/zambia/hainan": "2026-12-20",
+    "/country/zambia": "2026-12-20",
+    "/visa-guide": "2026-12-20"
+  },
+  "hainanNoticeUrl": "https://www.nia.gov.cn/n741440/n741542/c1832135/content.html"
 }

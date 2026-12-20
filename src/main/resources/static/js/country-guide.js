@@ -32,7 +32,8 @@
         showFieldset('visit-fields', mode !== 'transit');
         showFieldset('transit-fields', mode === 'transit');
         byId('passport-confirm').hidden = !ordinary || mode === 'hainan';
-        byId('hainan-confirm').hidden = mode !== 'hainan';
+        byId('baiyun-field').hidden = mode !== 'hainan';
+        byId('hainan-confirm').hidden = mode !== 'hainan' || get('baiyunTransfer').value !== 'none';
         get('departureDate').min = get('entryDate').value;
         if (history) {
             const visible = mode === 'visit' && ordinary;
@@ -57,7 +58,8 @@
         }
         Object.assign(input, {
             purpose: get('purpose').value, entryDate: get('entryDate').value, departureDate: get('departureDate').value,
-            passportValid: get('passportValid').checked, checkHainan: mode === 'hainan', hainanOnly: get('hainanOnly').checked
+            passportValid: get('passportValid').checked, checkHainan: mode === 'hainan', hainanOnly: get('hainanOnly').checked,
+            baiyunTransfer: mode === 'hainan' ? get('baiyunTransfer').value : 'none'
         });
         if (history && !history.disabled) {
             const selection = get('history').value;

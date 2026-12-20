@@ -129,9 +129,12 @@ public class CountryController {
         model.addAttribute("countryDecisionTitle", buildCountryDecisionTitle(detailCountry, types, normalizedLang));
         model.addAttribute("countryDecisionText", buildCountryDecisionNote(types, normalizedLang));
         boolean currentUnilateral=ruleEngine.policyAvailableToday(pageCode,"unilateral");
-        model.addAttribute("countryDecisionAnswer", currentUnilateral
-                ? (normalizedLang.equals("en")?"Eligible ordinary-passport holders can visit for up to 30 days under the current unilateral policy. Check your travel date and purpose below.":"符合条件的普通护照持有人可按当前单方面政策免签来华最长30天。请在下方按实际出行日期和目的检查。")
-                : buildCountryDecisionText(detailCountry,types,normalizedLang));
+        String unilateralAnswer = normalizedLang.equals("en")
+                ? firstNonBlank(string(countryIntent, "homeUnilateralAnswerEn"),
+                        "Eligible ordinary-passport holders can visit for up to 30 days under the current unilateral policy. Check your travel date and purpose below.")
+                : "符合条件的普通护照持有人可按当前单方面政策免签来华最长30天。请在下方按实际出行日期和目的检查。";
+        model.addAttribute("countryDecisionAnswer", currentUnilateral ? unilateralAnswer
+                : buildCountryDecisionText(detailCountry, types, normalizedLang));
         model.addAttribute("countryNames", buildCountryNames());
         Map<String,String> translatedNames=new LinkedHashMap<>();
         for(String nameCode:buildCountryNames().keySet()){CountryDetail named=getAnyCountryDetail(nameCode);translatedNames.put(nameCode,"zh".equals(normalizedLang)?named.getNameZh():named.getName());}
@@ -292,8 +295,8 @@ public class CountryController {
                     : "Check the onward itinerary to a third country or region, eligible ports and permitted travel areas.";
         }
         if (types.contains("hainan")) {
-            return zh ? "海南路径的活动范围限海南省内；前往海南以外的中国大陆地区须另行核对入境资格。"
-                    : "The Hainan route is limited to Hainan Province. Check separate entry requirements for mainland destinations outside Hainan.";
+            return zh ? "海南免签经广州白云机场中转自2027年2月1日起实施，每次限24小时，期间限在广州市内活动。"
+                    : "From February 1, 2027, transfers at Guangzhou Baiyun Airport are allowed for up to 24 hours each, within Guangzhou city.";
         }
         return zh ? "请核对官方最新规定，或查看签证申请指南。"
                 : "Check current official requirements or the visa application guide.";
@@ -303,6 +306,11 @@ public class CountryController {
         int count = types.size();
         String n = "en".equals(lang) ? country.getName() : country.getNameZh();
         boolean direct = hasDirectVisaFreeRoute(types, country.getCode());
+        if (types.equals(Collections.singletonList("hainan"))) {
+            return "en".equals(lang)
+                    ? "Ordinary passport holders from " + n + " may visit Hainan visa-free for up to 30 days. For travel elsewhere in mainland China, check whether you need a visa."
+                    : n + "普通护照持有人符合条件时可在海南免签停留最长30天。前往中国大陆其他地区，请另行核对签证要求。";
+        }
         if ("en".equals(lang)) {
             if (direct) return "A direct visa-free route is currently listed for " + n + ". Other entry routes are shown below where available.";
             if (types.contains("transit") || types.contains("hainan")) {
@@ -503,8 +511,10 @@ public class CountryController {
         m.put("intentSummaryEn", firstNonBlank(string(m,"intentSummaryEn"), "For "+enName+" passport holders, the main question is which China entry route matches the actual itinerary. "+routeEn));
         m.put("intentSummaryZh", firstNonBlank(string(m,"intentSummaryZh"), "对于"+zhName+"护照持有人，最重要的是先判断实际行程对应哪一条中国入境路径。"+routeZh));
         m.put("direct", direct); m.put("transit", transit); m.put("hainan", hainan);
-        m.put("homeHeroQuestionEn", firstNonBlank(string(m,"homeHeroQuestionEn"), enName + " passport: can I enter China without a visa?"));
-        m.put("homeHeroQuestionZh", firstNonBlank(string(m,"homeHeroQuestionZh"), zhName + "护照来中国免签吗？"));
+        m.put("homeHeroQuestionEn", firstNonBlank(string(m, "homeHeroQuestionEn"),
+                firstNonBlank(string(extra, "homeHeroQuestionEn"), enName + " passport: can I enter China without a visa?")));
+        m.put("homeHeroQuestionZh", firstNonBlank(string(m, "homeHeroQuestionZh"),
+                firstNonBlank(string(extra, "homeHeroQuestionZh"), zhName + "护照来中国免签吗？")));
         // Keep curated country-intent answers when they exist. The generated answer is
         // only a fallback, so high-value country copy is not silently discarded.
         m.put("homeHeroAnswerEn", firstNonBlank(string(m, "homeHeroAnswerEn"), buildHomeDecisionAnswer(enName, types, false)));
@@ -792,10 +802,14 @@ public class CountryController {
         // Policy-detail FAQs must answer route-specific implementation questions.
         // The country-home page already answers the high-level "do I need a visa?" intent.
         if ("hainan".equals(type)) {
+            addIfMissing(en, "Can I connect through Guangzhou on the Hainan exemption?",
+                    "From February 1, 2027, you can clear immigration at Guangzhou Baiyun International Airport and take a domestic flight to Hainan within 24 hours. On departure, leave directly from Hainan or exit through Baiyun within 24 hours of the transfer. Stay within Guangzhou during each connection.");
+            addIfMissing(zh, "可以使用海南免签经广州中转吗？",
+                    "自2027年2月1日起，可在广州白云国际机场办理入境手续，24小时内搭乘国内航班前往海南。离境时可从海南直接出境，或经广州白云国际机场中转并在24小时内出境。中转期间活动范围限广州市。");
             addIfMissing(en, "What purposes are allowed under the 30-day Hainan visa-free route?",
-                    "Check the permitted purposes recorded for this route and the current Hainan regional rules before departure.");
+                    "Tourism, business, visits, family visits, medical care, exhibitions and sports competitions are covered. Obtain a visa in advance for work, study or news reporting.");
             addIfMissing(zh, "海南30天免签可以用于哪些出行目的？",
-                    "请按本页面记录的允许事由以及出行当日有效的海南区域规定核对，工作、学习等长期目的不能直接按普通旅游免签理解。");
+                    "适用于旅游、商贸、访问、探亲、会展、医疗、体育竞技等短期事由。工作、学习、新闻采访等须事先批准的活动应提前办妥签证。");
         } else if ("transit".equals(type)) {
             addIfMissing(en, "What onward itinerary is required for this transit route?",
                     "You must meet the qualifying transit itinerary to a third country or region, together with the applicable passport, port and stay conditions.");

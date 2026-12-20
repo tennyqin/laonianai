@@ -124,7 +124,17 @@
             </label>
         </div>
         <div id="hainan-fields" class="checker-follow-up" hidden>
-            <label class="checker-confirm"><input id="hainanOnly" type="checkbox">
+            <div class="field">
+                <label for="baiyunTransfer" th:text="${lang=='en'?'Guangzhou Baiyun transfer (from February 1, 2027)':'广州白云机场中转（2027年2月1日起）'}"></label>
+                <select id="baiyunTransfer">
+                    <option value="none" th:text="${lang=='en'?'No transfer in Guangzhou':'不经广州中转'}"></option>
+                    <option value="inbound" th:text="${lang=='en'?'On arrival':'仅入境中转'}"></option>
+                    <option value="outbound" th:text="${lang=='en'?'On departure':'仅出境中转'}"></option>
+                    <option value="both" th:text="${lang=='en'?'Both ways':'往返均中转'}"></option>
+                </select>
+                <small class="help" th:text="${lang=='en'?'Use mainland entry and exit dates. Each Baiyun transfer must take at most 24 hours and stay within Guangzhou.':'请填写中国大陆入出境日期。每次中转限24小时，期间限在广州市内活动。'}"></small>
+            </div>
+            <label class="checker-confirm" id="hainan-direct"><input id="hainanOnly" type="checkbox">
                 <span th:text="${lang=='en'?'I will enter and exit through open Hainan ports and stay within Hainan for my entire visit to mainland China.':'我会从海南开放口岸进出，且在中国大陆期间全程只在海南省内活动。'}"></span></label>
             <button id="return-to-general" type="button" class="checker-link" th:text="${lang=='en'?'Check general entry instead':'返回一般入境核对'}"></button>
         </div>
@@ -166,6 +176,6 @@
 <section class="box"><p class="source"><strong th:text="${lang=='en'?'Official verification':'官方核验'}"></strong><br><a href="https://en.nia.gov.cn/" rel="noopener noreferrer" target="_blank">China National Immigration Administration (NIA)</a><br><span th:text="${lang=='en'?'Policy information can change. Recheck the official source before travel. Check the dated source for each route.':'政策可能变化，出行前请再次核对官方信息。各路径请查阅对应核验日期和来源。'}"></span></p></section>
 </div><div th:replace="~{common/footer :: footer}"></div>
 <script th:inline="javascript">window.ChinaVisaPage={code:/*[[${code}]]*/"",lang:/*[[${lang}]]*/"en",selectedEntryMode:/*[[${selectedEntryMode}]]*/"",longTransitListed:/*[[${availableTypes.contains('transit')}]]*/false};</script>
-<script th:src="@{/js/eligibility.js(v='20261212-policy-check')}"></script>
+<script th:src="@{/js/eligibility.js(v='20261220-hainan')}"></script>
 </body>
 </html>

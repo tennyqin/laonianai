@@ -136,12 +136,7 @@ public class PolicyRuleEngine {
             CountryDetail p=policies.get("hainan").get(key);
             if(p==null)return result("pending","hainan_not_listed","This nationality is not in the site's Hainan list; verify current official eligibility.","本站海南名单未列该国籍，请核对官方现行资格。",null);
             Map<String,Object> r=rule(p); if(!available(r,entry))return datePending(r);
-            if(days>30)return result("ineligible","duration_exceeded","The stated stay exceeds the listed Hainan 30-day limit.","所填停留超过海南30天上限。",r);
-            if(!purposes(r).contains(purpose))return result("pending","purpose_not_verified","Check whether the Hainan policy covers your actual activity.","请核对海南免签是否覆盖你的实际活动。",r);
-            Map<String,Object> out=result("pending","hainan_conditions","The basic nationality, purpose and duration match the listed Hainan route. Verify the open Hainan port, passport and admitted stay period; activities must remain within Hainan Province.","国籍、事由和时长符合记录的海南基础条件；仍须核对海南开放口岸、护照及获准期限，活动范围限海南省内。",r);
-            out.put("missingChecks",Arrays.asList("hainan_ports","hainan_only","travel_documents"));
-            if("next_day_calendar".equals(r.get("countingMethod")))out.put("indicativeLatestDeparture",entry.plusDays(30).toString());
-            return out;
+            return evaluateHainan(input, r, purpose, entry, (int) days);
         }
         Map<String,Object> deferred=null;
         for(String type:Arrays.asList("unilateral","mutual")) {
@@ -175,6 +170,60 @@ public class PolicyRuleEngine {
         return deferred!=null?deferred:result("pending","no_direct_rule","No verified general direct route is available in this dataset for the trip. Check other routes or the visa guide.","当前数据未确认该行程的一般直接免签路径，请核对其他路径或签证指南。",null);
     }
 
+    private Map<String, Object> evaluateHainan(Map<String, Object> input, Map<String, Object> rule,
+                                               String purpose, LocalDate entry, int days) {
+        if (!purposes(rule).contains(purpose)) {
+            return result("pending", "purpose_not_verified", "Check whether the Hainan policy covers your activity.",
+                    "请核对海南免签是否覆盖你的实际活动。", rule);
+        }
+        String transfer = text(input.get("baiyunTransfer"));
+        int limit = number(rule.get("perEntryDays"));
+        if (!transfer.isEmpty() && !"none".equals(transfer)) {
+            if (!Arrays.asList("inbound", "outbound", "both").contains(transfer)) {
+                return result("invalid", "invalid_transfer", "Choose when you will connect at Guangzhou Baiyun.",
+                        "请选择经广州白云机场中转的行程方向。", rule);
+            }
+            LocalDate effective = LocalDate.parse(text(rule.get("baiyunTransferFrom")));
+            LocalDate firstConnection = "outbound".equals(transfer) ? entry.plusDays(days) : entry;
+            if (firstConnection.isBefore(effective)) {
+                return result("ineligible", "baiyun_not_effective",
+                        "The Hainan exemption allows transfers at Guangzhou Baiyun only from February 1, 2027. Check a direct route through open Hainan ports.",
+                        "海南免签经广州白云机场中转自2027年2月1日起实施。请核对从海南开放口岸直接进出的行程。", rule);
+            }
+            // Even allowing a full 24 hours per transfer, the remainder must fit the Hainan stay.
+            int connections = "both".equals(transfer) ? 2 : 1;
+            if (days > limit + connections) {
+                return result("ineligible", "duration_exceeded",
+                        "The itinerary exceeds 30 days in Hainan even after allowing for the selected connections.",
+                        "即使扣除所选中转时间，行程仍超过海南免签30天上限。", rule);
+            }
+            // Mainland dates alone cannot establish the duration of each connection or the stay in Hainan.
+            Map<String, Object> out = result("pending", "baiyun_transfer_check",
+                    "Confirm the exact times with border inspection. If entering via Guangzhou Baiyun, take a domestic flight to Hainan within 24 hours. If returning via Baiyun, leave China within 24 hours of the transfer. Stay in Guangzhou during each connection and in Hainan for at most 30 days.",
+                    "请向边检核实具体时间。如经广州白云机场入境，须在24小时内搭乘国内航班前往海南。回程如经白云机场中转，须在24小时内出境。每次中转期间限在广州市内活动，海南免签停留不超过30天。", rule);
+            out.put("missingChecks", Arrays.asList("baiyun_times", "travel_documents"));
+            return out;
+        }
+        if (days > limit) {
+            return result("ineligible", "duration_exceeded", "The stated stay exceeds the Hainan 30-day limit.",
+                    "所填停留超过海南30天上限。", rule);
+        }
+        if (Boolean.TRUE.equals(input.get("checkHainan")) && !Boolean.TRUE.equals(input.get("hainanOnly"))) {
+            return result("pending", "hainan_scope_required",
+                    "Confirm entry and exit through open Hainan ports and a stay within Hainan, or select a Guangzhou Baiyun transfer.",
+                    "请确认经海南开放口岸进出且全程在海南省内活动，或选择广州白云机场中转。", rule);
+        }
+        Map<String, Object> out = result("pending", "hainan_conditions",
+                "Your nationality, purpose and duration match the basic Hainan conditions. Check your passport, ports and permitted stay with border inspection.",
+                "国籍、事由和时长符合海南免签基础条件。仍须向边检核对护照、口岸及获准停留期限。", rule);
+        out.put("missingChecks", Arrays.asList("hainan_ports", "hainan_only", "travel_documents"));
+        if ("next_day_calendar".equals(rule.get("countingMethod"))) {
+            out.put("indicativeLatestDeparture", entry.plusDays(limit).toString());
+            out.put("countingSource", rule.get("countingSource"));
+        }
+        return out;
+    }
+
     private Map<String, Object> evaluateGuided(String code, Map<String, Object> input) {
         String tripType = text(input.get("tripType"));
         if ("transit".equals(tripType)) return evaluateConnection(code, input);
@@ -190,12 +239,6 @@ public class PolicyRuleEngine {
         }
         Map<String, Object> answer = evaluate(code, trip, false);
         if (checkHainan) {
-            if ("hainan_conditions".equals(answer.get("reason")) && !Boolean.TRUE.equals(input.get("hainanOnly"))) {
-                Map<String, Object> hainanRule = rule(policies.get("hainan").get(resolver.policyKey(code)));
-                answer = result("pending", "hainan_scope_required",
-                        "Confirm that you will enter and leave through open Hainan ports and stay within Hainan Province.",
-                        "请确认从海南开放口岸进出，且在中国大陆期间全程只在海南省内活动。", hainanRule);
-            }
             answer.put("recommendedRoute", "hainan");
             return answer;
         }
@@ -203,6 +246,7 @@ public class PolicyRuleEngine {
         if (Arrays.asList("no_direct_rule", "policy_date_unconfirmed", "purpose_not_verified", "agreement_verification")
                 .contains(answer.get("reason")) && policies.get("hainan").containsKey(resolver.policyKey(code))) {
             trip.put("entryMode", "hainan");
+            trip.remove("baiyunTransfer");
             if ("hainan_conditions".equals(evaluate(code, trip, false).get("reason"))) {
                 answer.put("canCheckHainan", true);
             }
