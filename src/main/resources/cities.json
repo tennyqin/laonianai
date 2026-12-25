@@ -1,0 +1,1052 @@
+[
+  {
+    "slug": "shanghai",
+    "name": "Shanghai",
+    "nameZh": "上海",
+    "province": "上海",
+    "airports": "PVG · SHA",
+    "days": 3,
+    "budget": "180–350",
+    "source": "https://english.shanghai.gov.cn/en-Latest-WhatsNew/20261124/4aca2228b08a463c8dd110794cb5fb0d.html",
+    "next": "hangzhou",
+    "modified": "2026-12-25",
+    "stops": [
+      {
+        "name": "The Bund",
+        "nameZh": "外滩",
+        "en": "The promenade is free. Yuyuan Road (愚园路) is in the west of the city. Yu Garden (豫园), on tomorrow’s route, is in the Old City. Check the characters in your map app.",
+        "zh": "外滩公共步道免费。愚园路在市区西部，明天去的豫园在老城厢，用地图搜索时要看清汉字。",
+        "planEn": "Start in the lanes around Yuyuan Road in the morning, then take the metro to East Nanjing Road for the Bund at dusk.",
+        "planZh": "上午先逛愚园路街巷，下午乘地铁到南京东路，傍晚抵达外滩。"
+      },
+      {
+        "name": "Yu Garden",
+        "nameZh": "豫园",
+        "en": "The shopping lanes and the ticketed garden have separate entrances. Check the garden’s opening day before heading over.",
+        "zh": "商城街区和收费园林入口不同，出发前先看园林当天是否开放。",
+        "planEn": "Pair the garden with the Old City lanes and an early lunch. Spend the afternoon browsing the small shops around Xintiandi.",
+        "planZh": "逛完园林走走老城厢，早点吃午饭。下午到新天地附近逛小店。"
+      },
+      {
+        "name": "Lujiazui",
+        "nameZh": "陆家嘴",
+        "en": "Exit the metro for the circular footbridge. You can see the towers up close without paying for an observation deck.",
+        "zh": "出地铁上环形天桥，近看摩天大楼不用买观景台门票。",
+        "planEn": "Use the morning for the riverside path. Choose one tower if the sky is clear, or the Shanghai Ocean Aquarium if it rains.",
+        "planZh": "上午走浦东滨江步道。天晴可选一座高楼登高，下雨则可改去上海海洋水族馆。"
+      }
+    ],
+    "en": {
+      "theme": "The Bund after dark",
+      "intro": "Watch the lights come on across the Huangpu. Start among the old bank buildings, cross by ferry and look back from Pudong.",
+      "note": "Metro fares changed on December 1, 2026. The ¥3 base fare now covers the first 4 km. Check the price by station in the Shanghai Metro app.",
+      "sourceName": "Shanghai city transport update",
+      "season": "March–May or October–November",
+      "arrival": "PVG is Pudong and SHA is Hongqiao. For a train to Hangzhou, check whether it leaves from Shanghai Hongqiao railway station. A flight into PVG requires a cross-city transfer.",
+      "question": "Can I take the train to Hangzhou on Shanghai’s 240-hour transit policy?",
+      "answer": "Shanghai, Jiangsu and Zhejiang are in the permitted area. Tokyo → Shanghai → Hangzhou → Seoul is an example to check. Flying straight back to Tokyo fails the third-destination test.",
+      "experienceTitle": "An afternoon on both banks",
+      "experience": "Start at the old post office beside Sichuan Road Bridge. Follow Suzhou Creek to Waibaidu Bridge, then turn south along the Bund. If the ferry is running, cross at Jinling East Road and look back at the clock tower from Dongchang Road. Allow 3–4 hours on foot and by ferry.",
+      "dish": "Shengjian pan-fried soup buns",
+      "food": "Look for a breakfast shop frying buns in a wide iron pan. The crust is underneath and the hot broth is inside. Take a small bite near the top and let the steam escape. The classic filling is pork.",
+      "stay": "People’s Square for short stays, or the leafy streets near Hengshan Road for small cafés and a slower start.",
+      "visitorQuestion": "Where can I photograph the skyline without an observation ticket?",
+      "visitorAnswer": "The waterfront near the Bund’s historic Customs House faces the Pudong towers. Arrive before sunset and stay through blue hour. For a quieter angle on the old buildings, try the riverside in Pudong.",
+      "seoTitle": "Shanghai Visa Requirements by Passport | PVG & SHA Transit",
+      "entryIntro": "Flying into Pudong (PVG) or Hongqiao (SHA)? Check your passport and onward route before adding a train to Hangzhou."
+    },
+    "zh": {
+      "theme": "外滩入夜",
+      "intro": "从外滩老银行建筑群走到江边，坐轮渡去浦东，等黄浦江两岸亮灯。",
+      "note": "2026年12月1日起，上海地铁3元起步价覆盖前4公里。可在上海地铁应用中按站名查票价。",
+      "sourceName": "上海市交通资讯",
+      "season": "3至5月或10至11月",
+      "arrival": "浦东机场是PVG，虹桥机场是SHA。去杭州前看清车票是否从上海虹桥站出发，从浦东机场过去要预留跨城转乘时间。",
+      "question": "上海过境免签可以坐高铁去杭州吗？",
+      "answer": "上海、江苏和浙江均在允许范围内。可核对东京→上海→杭州→首尔这样的路线。若从杭州直接飞回东京，前后同属日本，便不符合第三地要求。",
+      "experienceTitle": "一下午看遍浦江两岸",
+      "experience": "从四川路桥旁的邮政大楼出发，沿苏州河走到外白渡桥，再向南逛外滩。轮渡运营时可在金陵东路渡口过江，从东昌路回看海关大钟。步行加轮渡约需3至4小时。",
+      "dish": "生煎馒头",
+      "food": "找一家用大铁锅煎包子的早餐店。底部焦脆，里面有热汤。先在上面咬个小口散热，经典馅料是猪肉。",
+      "stay": "短住选人民广场，想在梧桐树下喝咖啡、慢慢散步可住衡山路附近。",
+      "visitorQuestion": "哪里能免费拍天际线？",
+      "visitorAnswer": "外滩海关大楼附近的江边正对浦东高楼。日落前到，等到华灯初上。在浦东滨江步道还可拍到对岸的历史建筑。",
+      "seoTitle": "上海入境需要签证吗？浦东、虹桥过境与杭州联程",
+      "entryIntro": "从浦东（PVG）或虹桥（SHA）入境，还要坐高铁去杭州？先核对护照和离境路线。"
+    },
+    "cover": {
+      "author": "yizhan08more",
+      "source": "https://www.needpix.com/photo/721637/shanghai-the-bund-pearl-of-the-orient-huangpu-river-blue-sky-white-cloud-summer-the-scenery",
+      "en": "Pudong skyline and Oriental Pearl Tower from the Bund",
+      "zh": "从外滩望向东方明珠和浦东天际线"
+    },
+    "scene": {
+      "author": "godfukuoka",
+      "source": "https://www.needpix.com/photo/961536/night-view-shanghai-shanghai-tower-china",
+      "en": "Lights reflected on the Huangpu River at night",
+      "zh": "夜幕下的黄浦江与灯光倒影"
+    },
+    "interests": "skyline food culture",
+    "phrase": "四个生煎，堂吃，谢谢。",
+    "phraseEn": "Four pan-fried buns to eat here, please.",
+    "waypoints": [
+      {
+        "name": "General Post Office",
+        "nameZh": "上海邮政总局大楼"
+      },
+      {
+        "name": "Waibaidu Bridge",
+        "nameZh": "外白渡桥"
+      },
+      {
+        "name": "Jinling East Road Ferry",
+        "nameZh": "金陵东路渡口"
+      }
+    ]
+  },
+  {
+    "slug": "beijing",
+    "name": "Beijing",
+    "nameZh": "北京",
+    "province": "北京",
+    "airports": "PEK · PKX",
+    "days": 3,
+    "budget": "160–320",
+    "source": "https://intl.dpm.org.cn/visit.html",
+    "next": "xian",
+    "modified": "2026-12-25",
+    "stops": [
+      {
+        "name": "Palace Museum",
+        "nameZh": "故宫博物院",
+        "en": "Enter at the Meridian Gate (午门). If you plan to cross Tian’anmen Square, check its separate access requirements.",
+        "zh": "从午门进入。若经天安门广场前往，须另查广场预约和通行规定。",
+        "planEn": "Visit the courtyards in the morning. Exit at the north end, cross to Jingshan Park and finish the day around Shichahai.",
+        "planZh": "上午逛宫殿院落，从北侧出宫，过街到景山。傍晚到什刹海一带散步。"
+      },
+      {
+        "name": "Summer Palace",
+        "nameZh": "颐和园",
+        "en": "Take Line 4 to Beigongmen. Walk the Long Corridor, then try zhajiangmian in the city. Some garden attractions charge separately.",
+        "zh": "坐4号线到北宫门，沿长廊漫步，回城吃炸酱面。部分园中园另收费。",
+        "planEn": "Start at the north gate, cross Longevity Hill if stairs suit you, then follow the lakeshore toward the east gate.",
+        "planZh": "从北宫门出发，体力允许可翻越万寿山，再沿昆明湖走向东宫门。"
+      },
+      {
+        "name": "Mutianyu Great Wall",
+        "nameZh": "慕田峪长城",
+        "en": "Book a return bus or car before leaving town. Check whether your ticket includes the shuttle and cable car.",
+        "zh": "出发前先定回程车，核实门票是否含摆渡车和缆车。",
+        "planEn": "Leave early for the Wall. Pick one section, keep the afternoon flexible for the drive back and book a duck dinner near your hotel.",
+        "planZh": "早起去长城，只选一个区段，下午留足返程时间，晚上在酒店附近吃烤鸭。"
+      }
+    ],
+    "en": {
+      "theme": "The Forbidden City, hutongs and the Great Wall",
+      "intro": "Follow the old imperial axis from the palace gates to a hilltop view of golden roofs. Save a full day for the Great Wall.",
+      "note": "The Palace Museum has no same-day ticket sales. Book with your passport and bring the original. It normally closes on Mondays, with holiday exceptions.",
+      "sourceName": "Palace Museum admission & tickets",
+      "season": "April–May or September–October",
+      "arrival": "PEK and PKX have separate airport express lines. Check your airport code before buying a ticket. For an early start on the central axis, stay near a metro station inside the Second Ring Road.",
+      "question": "Can I visit the Great Wall on a Beijing layover?",
+      "answer": "Mutianyu is in Beijing. You need permission to enter before leaving the airport. With a short connection, allow for immigration, road traffic and check-in. A 24-hour transit ticket alone does not let you leave the restricted area.",
+      "experienceTitle": "See the Forbidden City from above",
+      "experience": "With only half a day, walk through Jingshan Park to Wanchun Pavilion for a view down the imperial axis. Leave by the west side for Beihai Park and its lakeside paths. Both parks have their own admissions. You can do this walk even if palace tickets are sold out.",
+      "dish": "Peking duck",
+      "food": "Ask whether the restaurant serves half a duck for two. Spread a little sweet bean sauce on a thin pancake, add a slice of skin and meat, scallions and cucumber, then roll it up. Check if pancakes are included.",
+      "stay": "Choose Dongsi for hutongs, breakfast stalls and metro access. Stay around Wangfujing if a central hotel near the palace is your priority.",
+      "visitorQuestion": "Which part of the Great Wall is best for a first visit?",
+      "visitorAnswer": "Mutianyu has wooded ridges and lift options that save some climbing. Badaling has a high-speed rail station. Compare return connections before choosing. Both sections still involve steep steps and uneven surfaces.",
+      "seoTitle": "Beijing Layover Visa Rules | PEK, PKX & Great Wall Trips",
+      "entryIntro": "Leaving PEK or PKX to see the Great Wall? On 24-hour transit you need a temporary entry permit to leave the restricted area."
+    },
+    "zh": {
+      "theme": "故宫、胡同与长城",
+      "intro": "沿中轴线从宫门走上景山，俯瞰金色屋顶。另留一天给长城。",
+      "note": "故宫博物院不售当日票，须提前使用护照预约并携带原件。通常周一闭馆，节假日安排请看公告。",
+      "sourceName": "故宫博物院参观与订票",
+      "season": "4至5月或9至10月",
+      "arrival": "首都和大兴机场分别有机场快轨，购票前看清机场代码。想早起游中轴线，可住在二环内地铁站附近。",
+      "question": "北京转机时能去长城吗？",
+      "answer": "慕田峪在北京市内。离开机场前须有入境许可，还要预留边检、往返路程和值机时间。仅持24小时内的联程票不能自行离开口岸限定区域。",
+      "experienceTitle": "登高看故宫全景",
+      "experience": "只有半天，可从景山公园上万春亭，俯瞰中轴线和故宫。由西侧出园，接着去北海公园沿湖散步。两座公园分别购票，故宫门票售罄也能走这条线。",
+      "dish": "北京烤鸭",
+      "food": "两个人可以问能否点半只。薄饼上抹少量甜面酱，放上带皮鸭肉、葱丝、黄瓜条后卷起来。先问清饼和配料是否另收钱。",
+      "stay": "想逛胡同、吃早点、坐地铁可住东四。重视离故宫近、酒店选择多，可住王府井一带。",
+      "visitorQuestion": "第一次去长城选哪一段？",
+      "visitorAnswer": "慕田峪山林景色好，可用缆车节省部分体力。八达岭有高铁站。先比较回程交通，两段长城都有陡阶和不平整路面。",
+      "seoTitle": "北京转机能去长城吗？首都、大兴机场过境免签指南",
+      "entryIntro": "首都（PEK）或大兴（PKX）转机想去长城？使用24小时过境免签离开口岸限定区域须先获临时入境许可。"
+    },
+    "cover": {
+      "author": "Jack78",
+      "source": "https://www.needpix.com/photo/584513/china-pekin-forbidden-city-beijing-beijing-forbidden-city-architecture",
+      "en": "Vermilion walls and golden roofs in the Forbidden City",
+      "zh": "北京故宫的红墙与金色琉璃瓦"
+    },
+    "scene": {
+      "author": "zhu810529",
+      "source": "https://www.needpix.com/photo/750454/the-great-wall-the-great-wall-at-mutianyu-china-if-you-are-the-one-blue-sky-and-white-clouds-summer-mutianyu-beijing-easy-outdoor-net",
+      "en": "The Great Wall following the ridgeline at Mutianyu",
+      "zh": "沿慕田峪山脊蜿蜒的长城"
+    },
+    "interests": "culture outdoors food",
+    "phrase": "可以点半只烤鸭吗？饼另收费吗？",
+    "phraseEn": "Can we order half a duck? Are pancakes extra?",
+    "waypoints": [
+      {
+        "name": "Jingshan Park South Gate",
+        "nameZh": "景山公园南门"
+      },
+      {
+        "name": "Wanchun Pavilion",
+        "nameZh": "万春亭"
+      },
+      {
+        "name": "Beihai Park East Gate",
+        "nameZh": "北海公园东门"
+      }
+    ]
+  },
+  {
+    "slug": "chongqing",
+    "name": "Chongqing",
+    "nameZh": "重庆",
+    "province": "重庆",
+    "airports": "CKG",
+    "days": 3,
+    "budget": "120–260",
+    "source": "https://www.ichongqing.info/tourism/",
+    "next": "chengdu",
+    "modified": "2026-12-25",
+    "stops": [
+      {
+        "name": "Hongya Cave",
+        "nameZh": "洪崖洞",
+        "en": "Hongya Cave is a hillside complex of shops and restaurants. Look for the wooden balconies and stilt-like supports that echo traditional riverside homes.",
+        "zh": "洪崖洞是依山而建的商业街区，可以看看木质阳台和架空的立柱，感受传统江边吊脚楼的样式。",
+        "planEn": "Start with a bowl of xiaomian, explore the old lanes at Shibati and finish across the river for the evening lights.",
+        "planZh": "早餐吃小面，白天逛十八梯，傍晚到对岸看夜景。"
+      },
+      {
+        "name": "Liziba viewing platform",
+        "nameZh": "李子坝观景平台",
+        "en": "At Liziba, follow signs down to the viewing platform and wait for the next train. Use a wide lens to fit in the tracks and the apartment block.",
+        "zh": "从李子坝站按指引下到观景平台，等下一班车进站。用广角镜头能同时拍到轨道和居民楼。",
+        "planEn": "Ride the monorail, then explore the hillside lanes of Eling Second Factory. Save an evening for hotpot near your hotel.",
+        "planZh": "体验单轨穿楼，接着逛山坡上的鹅岭二厂。晚上回酒店附近吃火锅。"
+      },
+      {
+        "name": "Ciqikou",
+        "nameZh": "磁器口古镇",
+        "en": "Go early on Line 1 for quiet lanes and spicy noodles. Return before dinner to try a split pot with mild broth on one side.",
+        "zh": "早乘1号线逛小巷、吃小面。晚饭试试鸳鸯锅，一边可以选清汤。",
+        "planEn": "Spend the morning by the old wharves. Head back to the centre for a walk along the waterfront at Chaotianmen.",
+        "planZh": "上午逛古镇码头，下午回市区沿朝天门江岸散步。"
+      }
+    ],
+    "en": {
+      "theme": "Two rivers, one vertical city",
+      "intro": "Ride a monorail through a building, find the river ten floors below a street and finish with a bubbling hotpot.",
+      "note": "Check the street level as well as the map pin at Hongya Cave. The upper entrance is on Cangbai Road and the riverfront is on Jiabin Road. Choose one before calling a car.",
+      "sourceName": "iChongqing travel guide",
+      "season": "March–May or October–November",
+      "arrival": "Metro Line 10 connects Jiangbei Airport with the city. For a hotel near Jiefangbei, check the walking route from the metro exit. A short distance can hide several flights of stairs.",
+      "question": "Can I combine Chongqing and Chengdu on one transit stay?",
+      "answer": "Both cities are covered. Check the entire train route and your onward ticket. Crossing into Sichuan does not restart the 240 hours, and only 11 Sichuan cities are listed.",
+      "experienceTitle": "Ride through a building, then climb a city",
+      "experience": "Start at Liziba and ride Line 2 east towards Jiaochangkou. Get off at Linjiangmen for Jiefangbei, then walk toward the upper entrance of Hongya Cave before sunset. Allow 3–4 hours. Pin the floor where you will meet friends, since two streets can share a spot on the map.",
+      "dish": "Chongqing hotpot",
+      "food": "A split pot lets the table try both clear broth and the red, numbing chili broth. Ask which base contains beef fat. Use separate chopsticks for raw meat and order a sesame oil dip to soften the heat.",
+      "stay": "Jiefangbei puts you within walking distance of the river. Across the water, Jiangbeizui has skyline views. Ask the hotel which metro exit has a lift.",
+      "visitorQuestion": "How do I get the Hongya Cave night photo?",
+      "visitorAnswer": "For a wide view, leave Grand Theatre station and walk to the public riverside path. Use the signed viewpoints and check crowd controls. You can see the lit buildings without joining the queue inside.",
+      "seoTitle": "Chongqing Visa & Transit Rules | CKG to Chengdu by Train",
+      "entryIntro": "Landing at Chongqing Jiangbei (CKG) and taking the train to Chengdu? Check both stops and your international exit port."
+    },
+    "zh": {
+      "theme": "两江之间的立体山城",
+      "intro": "坐单轨穿楼而过，沿山城梯坎下到江边，再围着一锅沸腾的重庆火锅吃晚饭。",
+      "note": "洪崖洞上层入口在沧白路，江边一侧是嘉滨路。叫车前确认自己在哪一层，别只认地图上的定位点。",
+      "sourceName": "重庆国际传播中心旅行指南",
+      "season": "3至5月或10至11月",
+      "arrival": "江北机场可乘轨道交通10号线进城。住解放碑附近，记得看从地铁出口到酒店的实际走法。短短一段路可能要爬好几层楼。",
+      "question": "重庆和成都可以用同一次过境免签吗？",
+      "answer": "两市都在范围内。请核对沿线及后续客票。跨入四川不会重新起算240小时，四川仅限名单内11市。",
+      "experienceTitle": "单轨穿楼，步行爬城",
+      "experience": "从李子坝乘2号线往较场口方向，到临江门下车逛解放碑。日落前步行到洪崖洞上层入口。预留3至4小时。约人时说好楼层，地图上的同一点可能对应两条街。",
+      "dish": "重庆火锅",
+      "food": "鸳鸯锅可以同时尝清汤和麻辣红汤。可先问哪边用牛油，生肉用公筷单独下锅，怕辣可配香油碟。",
+      "stay": "住解放碑步行可到江边。对岸江北嘴适合看天际线。带大件行李记得问酒店哪个地铁出口有电梯。",
+      "visitorQuestion": "怎么拍洪崖洞夜景？",
+      "visitorAnswer": "想拍全景，可从大剧院站走到公共滨江步道，按现场导引选择观景点，留意人流管控。看灯光外景无需排队进楼。",
+      "seoTitle": "重庆江北机场过境免签｜重庆到成都高铁行程",
+      "entryIntro": "从重庆江北机场（CKG）入境，再坐高铁去成都？核对两地活动范围和国际离境口岸。"
+    },
+    "cover": {
+      "author": "Gaffey",
+      "source": "https://www.needpix.com/photo/323369/hongya-cave-night-view-city",
+      "en": "Illuminated tiers of Hongya Cave at night",
+      "zh": "夜晚亮灯的洪崖洞吊脚楼"
+    },
+    "scene": {
+      "author": "run10000",
+      "source": "https://www.needpix.com/photo/569415/chongqing-night-hongya-cave-huang-garden-bridge",
+      "en": "River and bridge seen from Hongya Cave",
+      "zh": "从洪崖洞望向江面与大桥"
+    },
+    "interests": "skyline food",
+    "phrase": "要鸳鸯锅，红汤微辣，清汤不放辣椒。",
+    "phraseEn": "A split pot, please. Mild red broth and no chili in the clear broth.",
+    "waypoints": [
+      {
+        "name": "Liziba Station",
+        "nameZh": "李子坝站"
+      },
+      {
+        "name": "Liberation Monument",
+        "nameZh": "解放碑"
+      },
+      {
+        "name": "Hongya Cave upper level",
+        "nameZh": "洪崖洞沧白路入口"
+      }
+    ]
+  },
+  {
+    "slug": "chengdu",
+    "name": "Chengdu",
+    "nameZh": "成都",
+    "province": "四川",
+    "airports": "TFU · CTU",
+    "days": 3,
+    "budget": "120–260",
+    "source": "https://www.panda.org.cn/en/service/ticket/",
+    "next": "chongqing",
+    "modified": "2026-12-25",
+    "stops": [
+      {
+        "name": "Chengdu Panda Base",
+        "nameZh": "成都大熊猫繁育研究基地",
+        "en": "Check which gate your shuttle serves. Keep your booked slot in mind. The separate Panda Valley site is in Dujiangyan.",
+        "zh": "提前看接驳车到哪个门，按预约时段入园。熊猫谷是位于都江堰的另一个园区。",
+        "planEn": "Reserve the morning for the panda base. Return to the city for a late lunch and a Sichuan opera show with face-changing in the evening.",
+        "planZh": "上午留给熊猫基地，回城吃午饭，晚上选一场有变脸的川剧演出。"
+      },
+      {
+        "name": "People’s Park",
+        "nameZh": "人民公园",
+        "en": "Take Line 2 to People’s Park. Pick a teahouse seat, order jasmine tea and ask about refills.",
+        "zh": "乘2号线到人民公园，找个茶铺坐下，点杯茉莉花茶，问好续水规则。",
+        "planEn": "Start with a local breakfast, linger at the teahouse and explore the Wide and Narrow Alleys on foot.",
+        "planZh": "从街边早点开始，慢慢喝盖碗茶，下午步行去宽窄巷子。"
+      },
+      {
+        "name": "Wuhou Shrine",
+        "nameZh": "武侯祠",
+        "en": "The shrine has its own ticket. Read up on Liu Bei and his strategist Zhuge Liang, two central figures in the Three Kingdoms story, to put the statues in context.",
+        "zh": "武侯祠单独售票。参观前先了解三国故事里的刘备和军师诸葛亮，看塑像和碑刻时更容易理解其中的典故。",
+        "planEn": "Pair the shrine with Jinli in the morning. Head west to Du Fu Thatched Cottage for bamboo paths and gardens.",
+        "planZh": "上午参观武侯祠和锦里，下午去杜甫草堂走竹林小径、看园林。"
+      }
+    ],
+    "en": {
+      "theme": "Pandas in the morning, teahouses in the afternoon",
+      "intro": "Start with bamboo and pandas in the cool of the morning. Spend the afternoon with a lidded cup of tea in People’s Park.",
+      "note": "The panda base lists adult tickets at ¥55 and opens reservations up to 14 days ahead. Choose a morning or afternoon slot. Bring the passport you used to book.",
+      "sourceName": "Chengdu Panda Base tickets",
+      "season": "March–May or September–November",
+      "arrival": "Tianfu (TFU) is farther from central Chengdu than Shuangliu (CTU). Check your airport before booking a train at Chengdu East. Line 18 serves Tianfu Airport.",
+      "question": "Can I visit Jiuzhaigou on a 240-hour Chengdu transit?",
+      "answer": "No. Jiuzhaigou is in Aba Prefecture, outside the 11 permitted Sichuan cities. Leshan is on the list. Check a nationwide exemption or a visa for Jiuzhaigou.",
+      "experienceTitle": "A slow afternoon in a Chengdu teahouse",
+      "experience": "In People’s Park, follow the sound of clinking cups to Heming Teahouse. Order a lidded bowl of jasmine tea and watch the card games. Walk to the Wide and Narrow Alleys for a look at courtyard homes. Allow 2–3 hours. Ask before taking close-up photos of people.",
+      "dish": "Dan dan noodles",
+      "food": "A small bowl often hides a layer of chili oil, preserved greens and minced pork under the noodles. Stir from the bottom. Tell the cook your spice preference before the sauce goes in.",
+      "stay": "Stay near Chunxi Road for metro connections and evening snacks, or near People’s Park for early walks and tea.",
+      "visitorQuestion": "How do I improve my chances of seeing active pandas?",
+      "visitorAnswer": "Choose a cool morning and head to the outdoor enclosures first. In hot weather check the indoor areas. Pandas sleep for hours, so leave time for more than one enclosure. Never tap the glass or use flash.",
+      "seoTitle": "Chengdu Visa-Free Transit | TFU, CTU & Sichuan Travel Limits",
+      "entryIntro": "Flying into TFU or CTU? The 240-hour route covers Chengdu and Leshan. Jiuzhaigou is outside the permitted area."
+    },
+    "zh": {
+      "theme": "早看熊猫，午后喝茶",
+      "intro": "趁清晨凉爽看熊猫吃竹子，午后去人民公园坐下喝一碗盖碗茶。",
+      "note": "熊猫基地公布的成人票为55元，最多可提前14天预约。请选好上午或下午时段，并带上订票时使用的护照原件。",
+      "sourceName": "成都大熊猫繁育研究基地购票",
+      "season": "3至5月或9至11月",
+      "arrival": "天府机场比双流机场离市中心更远。订成都东站的车票前请核对机场，天府机场有地铁18号线。",
+      "question": "成都240小时过境免签能去九寨沟吗？",
+      "answer": "不可以。九寨沟位于阿坝州，超出四川允许活动的11市范围。乐山在名单内。去九寨沟请核对全国性免签或签证。",
+      "experienceTitle": "把一个下午留给茶馆",
+      "experience": "从人民公园走到鹤鸣茶社，点一碗茉莉花茶，看茶客打牌。再步行去宽窄巷子看院落。预留2至3小时，近距离拍人像请先征得同意。",
+      "dish": "担担面",
+      "food": "小碗面下常藏着辣椒油、芽菜和猪肉末，吃之前从碗底拌匀。怕辣记得在调料下碗前说。",
+      "stay": "春熙路附近地铁方便、夜宵多。喜欢晨练和泡茶馆可住人民公园附近。",
+      "visitorQuestion": "怎么看到活动中的熊猫？",
+      "visitorAnswer": "选凉爽的上午，先去室外场地。天热可多看看室内馆。熊猫睡眠时间长，多留几个场馆的时间。请勿敲玻璃或使用闪光灯。",
+      "seoTitle": "成都天府、双流机场过境免签｜四川11市与九寨沟限制",
+      "entryIntro": "天府（TFU）和双流（CTU）均列入过境名单。240小时过境可到成都和乐山，九寨沟不在允许范围内。"
+    },
+    "cover": {
+      "author": "einszweifrei",
+      "source": "https://www.needpix.com/photo/725618/panda-bear-black-white-china-ch-chengdu-endangered-wildlife",
+      "en": "A giant panda among bamboo leaves in Chengdu",
+      "zh": "成都竹叶间的大熊猫"
+    },
+    "scene": {
+      "author": "sharonang",
+      "source": "https://www.needpix.com/photo/298894/noodles-dan-dan-food-traditional-local-yummy-delicious-travel-chengdu",
+      "en": "A bowl of Sichuan dan dan noodles with scallions",
+      "zh": "撒上葱花的四川担担面"
+    },
+    "interests": "wildlife food culture",
+    "phrase": "来一小碗担担面，辣椒油另放。",
+    "phraseEn": "A small bowl of dan dan noodles with the chili oil on the side, please.",
+    "waypoints": [
+      {
+        "name": "People’s Park",
+        "nameZh": "成都市人民公园"
+      },
+      {
+        "name": "Heming Teahouse",
+        "nameZh": "鹤鸣茶社"
+      },
+      {
+        "name": "Wide and Narrow Alleys",
+        "nameZh": "宽窄巷子"
+      }
+    ]
+  },
+  {
+    "slug": "hangzhou",
+    "name": "Hangzhou",
+    "nameZh": "杭州",
+    "province": "浙江",
+    "airports": "HGH",
+    "days": 2,
+    "budget": "140–290",
+    "source": "https://www.ehangzhou.gov.cn/2026-12/02/c_299873.htm",
+    "next": "shanghai",
+    "modified": "2026-12-25",
+    "stops": [
+      {
+        "name": "West Lake",
+        "nameZh": "西湖",
+        "en": "Walk north along the lake to Broken Bridge. Public lakeside paths are free. Boats and individual attractions charge separately.",
+        "zh": "沿湖向北步行到断桥。公共湖滨步道免费，游船和部分景点另收费。",
+        "planEn": "Start before the lakeside crowds, walk Bai Causeway and return to the eastern shore for dinner.",
+        "planZh": "趁人少先到湖边，走白堤和孤山，晚上回东岸吃饭。"
+      },
+      {
+        "name": "Longjing Village",
+        "nameZh": "龙井村",
+        "en": "Take a bus or taxi into the hills. Confirm the price per cup before tasting tea and ask before entering fields.",
+        "zh": "公交或打车上山，品茶前确认每杯价格，进入茶田前先征得同意。",
+        "planEn": "Go to the tea hills before lunch. Leave the afternoon for the nearby China National Tea Museum if it is open.",
+        "planZh": "午饭前去茶山，下午可去附近的中国茶叶博物馆，出发前先确认开放安排。"
+      },
+      {
+        "name": "Grand Canal",
+        "nameZh": "京杭大运河拱宸桥",
+        "en": "Look for the historic workshop buildings on Qiaoxi Street. Stop for pian’erchuan, a noodle soup with pickled greens, bamboo shoots and pork.",
+        "zh": "桥西直街一带保留了许多老厂房。中午可点一碗片儿川，尝尝雪菜、笋片和肉片煮成的鲜汤。",
+        "planEn": "Swap the tea hills for the canal on a wet day. Look for the small museums on the west bank of Gongchen Bridge.",
+        "planZh": "雨天可把茶山换成运河，逛拱宸桥西岸的小型博物馆。"
+      }
+    ],
+    "en": {
+      "theme": "West Lake and Longjing tea hills",
+      "intro": "Walk the causeways before the tour boats leave, then head uphill for a pot of tea among the terraces.",
+      "note": "The south section of Hangzhou Airport T4 opened on December 1, 2026. Domestic flights of China Eastern, Shanghai Airlines and China United moved there. Recheck your terminal when connecting.",
+      "sourceName": "Hangzhou airport transfer update",
+      "season": "March–May or October–November",
+      "arrival": "Longxiangqiao on Metro Line 1 is a convenient starting point for the east shore. Check whether your train uses Hangzhou East or Hangzhou West before booking a hotel.",
+      "question": "Can I enter at Hangzhou and fly out of Shanghai?",
+      "answer": "For a qualifying 240-hour transit, both areas are covered. Keep a confirmed ticket from Shanghai to a different country or region from the one you came from. Check the exact ports.",
+      "experienceTitle": "Walk the lake from Broken Bridge",
+      "experience": "Follow Bai Causeway past the willows to Solitary Hill. Pause for lake views at the west end, then walk to Quyuan Garden for lotus ponds in summer. Give yourself 2–3 hours. On busy days a short walk away from the bridge makes a big difference.",
+      "dish": "Longjing tea and shrimp",
+      "food": "The tea adds a delicate fragrance to river shrimp. For a tea tasting in the hills, ask to see the dry leaves first and confirm whether the quoted price is for a cup, a pot or a packet to take home.",
+      "stay": "Choose Longxiangqiao for the metro and the lake, or the western hills if tea fields and quiet mornings matter more.",
+      "visitorQuestion": "Can I visit Hangzhou as a day trip from Shanghai?",
+      "visitorAnswer": "Yes. Choose an early train and reserve your return. For a relaxed day, pick the north shore of West Lake and one tea stop. Leave the canal and the hills for another visit if your train departs early.",
+      "seoTitle": "Hangzhou Visa & Transit Rules | HGH to Shanghai via West Lake",
+      "entryIntro": "Arriving at Hangzhou Xiaoshan (HGH) for West Lake and flying out of Shanghai? Compare visa-free visits with eligible onward transit."
+    },
+    "zh": {
+      "theme": "西湖烟雨与龙井茶山",
+      "intro": "在游船出发前漫步湖堤，再到茶园梯田间喝一壶龙井。",
+      "note": "杭州机场T4南区于2026年12月1日启用，东航、上航和中联航的国内航班迁入。中转前请再次核实航站楼。",
+      "sourceName": "杭州机场转乘公告",
+      "season": "3至5月或10至11月",
+      "arrival": "地铁1号线龙翔桥站方便到西湖东岸。订酒店前看清火车是停杭州东站还是杭州西站。",
+      "question": "能从杭州入境、从上海出境吗？",
+      "answer": "符合240小时过境条件时，两地均在范围内。请持从上海前往第三国或地区的已确认客票，并核对具体口岸。",
+      "experienceTitle": "从断桥出发走白堤",
+      "experience": "沿白堤穿过柳荫走到孤山，到西端看湖景，夏天可继续步行至曲院风荷赏荷。预留2至3小时。节假日离开断桥一小段，通常就好走许多。",
+      "dish": "龙井虾仁",
+      "food": "龙井茶为河虾仁添上淡淡茶香。上山品茶可以先看干茶，再问清价格按杯、按壶还是按整包计算。",
+      "stay": "龙翔桥方便坐地铁、逛西湖。更喜欢清静的早晨和茶田，可住西湖西面的山里。",
+      "visitorQuestion": "从上海出发一天能玩杭州吗？",
+      "visitorAnswer": "可以。选早班车并订好返程。轻松一点就逛西湖北岸，再选一处喝茶。回程早的话，运河和茶山留到下次。",
+      "seoTitle": "杭州萧山机场过境免签｜西湖游览与上海离境",
+      "entryIntro": "萧山机场（HGH）入境游西湖、再从上海离境？按护照和前后站区分一般免签和过境免签。"
+    },
+    "cover": {
+      "author": "tobbo",
+      "source": "https://www.needpix.com/photo/284378/hangzhou-china-lake",
+      "en": "A lakeside pavilion at sunset in Hangzhou",
+      "zh": "杭州湖边的亭子与落日"
+    },
+    "scene": {
+      "author": "sharonang",
+      "source": "https://www.needpix.com/photo/135120/lake-lakeside-scenery-beautiful-travel-tourist-cold-winter-west-lake",
+      "en": "A small boat seen through weeping willows",
+      "zh": "柳枝掩映下的湖上小船"
+    },
+    "interests": "outdoors culture food",
+    "phrase": "请问龙井茶按杯还是按壶收费？",
+    "phraseEn": "Is the Longjing tea priced by the cup or by the pot?",
+    "waypoints": [
+      {
+        "name": "Broken Bridge",
+        "nameZh": "断桥残雪"
+      },
+      {
+        "name": "Solitary Hill",
+        "nameZh": "孤山"
+      },
+      {
+        "name": "Quyuan Garden",
+        "nameZh": "曲院风荷"
+      }
+    ]
+  },
+  {
+    "slug": "guangzhou",
+    "name": "Guangzhou",
+    "nameZh": "广州",
+    "province": "广东",
+    "airports": "CAN",
+    "days": 3,
+    "budget": "140–300",
+    "source": "https://www.cantonfair.org.cn/en-US",
+    "next": "shenzhen",
+    "modified": "2026-12-25",
+    "stops": [
+      {
+        "name": "Chen Clan Ancestral Hall",
+        "nameZh": "陈家祠",
+        "en": "Look up at the ceramic roof sculptures. Bring your passport to the ticket office. The nearby metro station has the same name.",
+        "zh": "抬头看屋脊陶塑，购票时带好护照。附近有同名地铁站。",
+        "planEn": "After the ancestral hall, compare the carved wooden screens with the shutters on the old houses along Enning Road. Stay in Xiguan for dinner.",
+        "planZh": "逛完陈家祠，去恩宁路看看老宅的满洲窗和趟栊门，与祠堂里的木雕作比较。晚餐留在西关。"
+      },
+      {
+        "name": "Shamian Island",
+        "nameZh": "沙面岛",
+        "en": "Walk the shaded streets in the morning and try a local tea restaurant for har gow and rice rolls.",
+        "zh": "上午沿林荫街散步，去茶楼尝虾饺和肠粉。",
+        "planEn": "Follow Shamian’s central avenue, then cross the bridge for a look at the dried goods shops on Qingping Road.",
+        "planZh": "沿沙面大街慢慢走，过桥后去清平路看看卖干货的店铺。"
+      },
+      {
+        "name": "Canton Tower",
+        "nameZh": "广州塔",
+        "en": "A tower ticket may cover only certain levels. Check the observation deck and ride options before paying, especially if the upper floors are in cloud.",
+        "zh": "不同票种可到达的楼层和包含的项目不同。买票前核对观景台和游乐项目，云层低的时候留意高处能见度。",
+        "planEn": "Visit the Guangdong Museum if you have a reservation. Finish on the river at dusk, or cross to the tower for a view from above on a clear night.",
+        "planZh": "如果约到了广东省博物馆，可以先去看展。傍晚到江边看夜景，天气通透可过江登塔。"
+      }
+    ],
+    "en": {
+      "theme": "Dim sum by the Pearl River",
+      "intro": "Order shrimp dumplings by the steamer, wander the arcades of old Xiguan and see the Canton Tower light up over the river.",
+      "note": "The Canton Fair runs in phases. Match your product category and visit dates to the right phase before booking. A buyer badge is separate from entry permission for China.",
+      "sourceName": "Canton Fair buyer information",
+      "season": "October–December or March",
+      "arrival": "Metro Line 3 serves Baiyun Airport. For the fair, check the exhibition hall first, then choose Xingangdong or Pazhou on Line 8. Allow extra time at peak hours.",
+      "question": "Can I visit Guangzhou using Hainan visa-free entry?",
+      "answer": "Only a specific transfer is allowed from February 1, 2027. Enter via Baiyun and fly domestically to Hainan within 24 hours. On return, exit via Baiyun within 24 hours of transfer. Stay within Guangzhou during each connection. Longer visits require another route.",
+      "experienceTitle": "Morning tea in old Xiguan",
+      "experience": "Start with a pot of tea and two steamers of dim sum near Changshou Lu station. Walk west to the canals at Lychee Bay, then explore the red brick buildings and shaded lanes of Yongqing Fang on Enning Road. Allow 3–4 hours, including time to queue for a table.",
+      "dish": "Har gow and cheung fun",
+      "food": "Look for the translucent wrappers of steamed shrimp dumplings and the soft folds of rice noodle rolls. At many teahouses you choose a tea first and pay a tea charge per person. Tap two fingers on the table to thank someone for pouring.",
+      "stay": "Stay in Liwan for traditional breakfasts and historic streets. For the Canton Fair, compare travel times to your exhibition hall from hotels near Line 8.",
+      "visitorQuestion": "Where can I see Canton Tower without buying a tower ticket?",
+      "visitorAnswer": "Walk south through Huacheng Square between the library and the opera house. The riverfront promenade frames the tower across the water. Arrive before dusk for both the skyline and the reflections after dark.",
+      "seoTitle": "Guangzhou Visa Rules | Canton Fair & Baiyun Airport Transit",
+      "entryIntro": "Visiting the Canton Fair via Baiyun (CAN)? Check business entry first. A Hainan transfer has separate time and location limits."
+    },
+    "zh": {
+      "theme": "珠江两岸的早茶与商都",
+      "intro": "点一笼虾饺，穿过西关骑楼，夜晚到珠江边看广州塔亮灯。",
+      "note": "广交会分期举办。订行程前核实展品类别、展期与采购商证件。入场证和入境资格须分别核对。",
+      "sourceName": "广交会官方信息",
+      "season": "10至12月或3月",
+      "arrival": "白云机场可乘地铁3号线。去广交会请先看展馆，再选8号线新港东或琶洲站，高峰时段留足时间。",
+      "question": "海南免签能到广州游玩吗？",
+      "answer": "2027年2月1日起才适用指定中转安排。经白云机场入境后须在24小时内飞往海南，回程如经白云中转也须在24小时内出境。中转期间限广州市内，长时间游览须另具资格。",
+      "experienceTitle": "到西关喝早茶",
+      "experience": "从长寿路站附近的茶楼开始，点一壶茶、两笼点心。向西走到荔枝湾看水巷，再到恩宁路的永庆坊逛红砖老房和树荫下的巷子。连同等位，预留3至4小时。",
+      "dish": "虾饺与肠粉",
+      "food": "虾饺皮晶莹，肠粉柔软滑嫩。许多茶楼先问喝什么茶，茶位费按人收。别人为你斟茶时，可以用两根手指轻叩桌面致谢。",
+      "stay": "想吃传统早茶、逛老街，可住荔湾。参加广交会可在8号线沿线找酒店，按展馆位置比较通勤时间。",
+      "visitorQuestion": "不买登塔票，哪里看广州塔？",
+      "visitorAnswer": "从广州图书馆和大剧院之间沿花城广场向南走，江边步道正对广州塔。黄昏前到，先看天际线，入夜再看江面倒影。",
+      "seoTitle": "广州广交会入境与白云机场过境免签｜海南中转限制",
+      "entryIntro": "经白云机场（CAN）参加广交会？先核对商务入境条件。前往海南的中转另有时间和地域限制。"
+    },
+    "cover": {
+      "author": "wshant",
+      "source": "https://www.needpix.com/photo/1204278/guangzhou-cbd",
+      "en": "Canton Tower and Guangzhou skyline at blue hour",
+      "zh": "傍晚的广州塔与城市天际线"
+    },
+    "scene": {
+      "author": "chowbins",
+      "source": "https://www.needpix.com/photo/1113142/guangzhou-china-tower-city-asia-architecture-travel-landmark-tourism",
+      "en": "Glazed passenger cabins on Canton Tower",
+      "zh": "广州塔上的观光球舱"
+    },
+    "interests": "food culture skyline",
+    "phrase": "一笼虾饺，一份牛肉肠粉，茶位多少钱一位？",
+    "phraseEn": "One steamer of shrimp dumplings and one beef rice roll, please. How much is tea per person?",
+    "waypoints": [
+      {
+        "name": "Changshou Lu Station",
+        "nameZh": "长寿路站"
+      },
+      {
+        "name": "Lychee Bay",
+        "nameZh": "荔枝湾涌"
+      },
+      {
+        "name": "Yongqing Fang",
+        "nameZh": "永庆坊"
+      }
+    ]
+  },
+  {
+    "slug": "shenzhen",
+    "name": "Shenzhen",
+    "nameZh": "深圳",
+    "province": "广东",
+    "airports": "SZX",
+    "days": 2,
+    "budget": "140–320",
+    "source": "https://www.szmc.net/szmc_en/Tickets_and_Fares/Ticket_Types/",
+    "next": "guangzhou",
+    "modified": "2026-12-25",
+    "stops": [
+      {
+        "name": "Huaqiangbei",
+        "nameZh": "华强北",
+        "en": "Start at Huaqiang North station. Note the building, floor and stall number before comparing prices or leaving a device for repair.",
+        "zh": "从华强北站出发。比价或送修前记下大厦、楼层和柜台号。",
+        "planEn": "Explore one electronics building at a time. Finish with a walk up Lianhuashan Park for a view over the towers of Futian.",
+        "planZh": "一次集中逛一栋电子商城。傍晚去莲花山公园登高看福田的高楼。"
+      },
+      {
+        "name": "Shenzhen Bay Park",
+        "nameZh": "深圳湾公园",
+        "en": "Take Line 9 to Shenzhen Bay Park. Walk the free waterfront in the late afternoon and carry water.",
+        "zh": "乘9号线到深圳湾公园，傍晚沿免费滨海步道散步，记得带水。",
+        "planEn": "Walk part of the coastal path and watch for wintering birds from the shore. Take the metro to Shekou for dinner by the water.",
+        "planZh": "沿海岸走一段，冬季可以在岸边观候鸟。再乘地铁去蛇口吃晚饭。"
+      },
+      {
+        "name": "Nantou Ancient City",
+        "nameZh": "南头古城",
+        "en": "Explore the historic gates and small creative shops. Try a bowl of rice noodle rolls before heading back.",
+        "zh": "逛古城门和创意小店，回程前尝份肠粉。",
+        "planEn": "Trade the electronics markets for a morning in the old walled town. Step off the main street for quiet courtyards and small design studios.",
+        "planZh": "不逛电子市场的话，可以花一上午逛古城。离开主街，找找小院和设计工作室。"
+      }
+    ],
+    "en": {
+      "theme": "Circuit boards and coastal paths",
+      "intro": "Browse small electronics stalls in Huaqiangbei, then swap the city grid for the long waterfront at Shenzhen Bay.",
+      "note": "Shenzhen Metro lists one-day and three-day passes. Their 24 or 72 hours start at first entry. Ask a station service desk about current availability and which trains are covered.",
+      "sourceName": "Shenzhen Metro ticket guide",
+      "season": "October–December or March–April",
+      "arrival": "Take Metro Line 11 from Bao’an Airport. Check the station on a cross-border rail ticket carefully. Futian and Shenzhen North are different stations.",
+      "question": "Does Hong Kong → Shenzhen → Hong Kong qualify for 240 hours?",
+      "answer": "No. The regions before and after mainland China are the same. For a different onward destination, check the designated mainland entry port. Guangdong’s wider exit rule does not make every border crossing an eligible entry point.",
+      "experienceTitle": "From fishing port to waterfront cafés",
+      "experience": "From Shuiwan station, explore the old fishing port district around Haichang Street. Walk towards the large ship in Sea World Plaza, then follow signs to the waterfront by Sea World Culture and Arts Center. Allow 2–3 hours, with a break for coffee.",
+      "dish": "Cantonese rice noodle rolls",
+      "food": "Watch the cook pour rice batter onto a steaming tray, add egg or beef and pull the thin sheet into folds. Ask for the sweet soy sauce on the side if you want to try the delicate rice flavour first.",
+      "stay": "Choose Futian for central metro connections and trains from Futian station. Stay in Shekou if you prefer waterfront restaurants and evening walks.",
+      "visitorQuestion": "Can I buy just one item at Huaqiangbei?",
+      "visitorAnswer": "Some stalls sell single units and others take wholesale orders. Bring a photo or the exact model number. Confirm the retail price, test compatibility and ask where the warranty applies before you pay.",
+      "seoTitle": "Shenzhen Visa Rules from Hong Kong | 240-Hour Transit & SZX",
+      "entryIntro": "Hong Kong → Shenzhen → Hong Kong fails the third-region rule for 240-hour transit. Check whether your passport allows a regular visit."
+    },
+    "zh": {
+      "theme": "从电子市场到海湾步道",
+      "intro": "走进华强北的电子市场，再换到深圳湾海边长长的步道散步。",
+      "note": "深圳地铁列有一日票、三日票，从首次进站起算24或72小时。请向车站客服中心确认发售情况和适用车次。",
+      "sourceName": "深圳地铁票种指南",
+      "season": "10至12月或3至4月",
+      "arrival": "宝安机场可坐地铁11号线。跨境高铁出发前看清车票，福田站和深圳北站是不同车站。",
+      "question": "香港→深圳→香港能使用240小时过境免签吗？",
+      "answer": "不可以。进出中国大陆前后为同一地区。若前往第三地，仍须核对指定入境口岸。广东出境口岸范围较广，入境仍限名单内口岸。",
+      "experienceTitle": "从渔港走到海边咖啡馆",
+      "experience": "从水湾站出发，先逛蛇口海昌街一带的老渔港街区。向海上世界广场的大船步行，顺着指引走到海上世界文化艺术中心旁的滨海步道。算上喝咖啡，约需2至3小时。",
+      "dish": "广式肠粉",
+      "food": "街边早餐铺把米浆倒进蒸盘，加入鸡蛋或牛肉，蒸好再铲成薄薄几折。想先尝尝米香，可以让店家把甜酱油分开放。",
+      "stay": "住福田方便换乘地铁和从福田站坐高铁。更喜欢海边餐厅和晚间散步，可住蛇口。",
+      "visitorQuestion": "华强北能只买一件吗？",
+      "visitorAnswer": "有的柜台可以零售，有的只做批发。带上照片或准确型号，先问单件价格，付款前试一下是否兼容，并问清保修范围。",
+      "seoTitle": "香港去深圳需要签证吗？往返香港与240小时过境",
+      "entryIntro": "香港→深圳→香港不满足240小时过境的第三地要求。请按护照核对一般入境方式。"
+    },
+    "cover": {
+      "author": "anthonychong",
+      "source": "https://www.needpix.com/photo/1093380/shenzhen-bay-bridge-shenzhen-bridge",
+      "en": "Shenzhen Bay Bridge lit up at night",
+      "zh": "深圳湾大桥夜景"
+    },
+    "scene": {
+      "author": "pinkyhong138",
+      "source": "https://www.needpix.com/photo/704832/night-view-light-twilight-lights-pingshan-shenzhen-guangdong",
+      "en": "Evening lights in Pingshan, eastern Shenzhen",
+      "zh": "深圳东部坪山的暮色与街灯"
+    },
+    "interests": "skyline coast outdoors wildlife",
+    "phrase": "来一份鸡蛋肠粉，酱油另放，谢谢。",
+    "phraseEn": "One egg rice noodle roll with soy sauce on the side, please.",
+    "waypoints": [
+      {
+        "name": "Shuiwan Station",
+        "nameZh": "水湾站"
+      },
+      {
+        "name": "Sea World Plaza",
+        "nameZh": "海上世界广场"
+      },
+      {
+        "name": "Sea World Culture and Arts Center",
+        "nameZh": "海上世界文化艺术中心"
+      }
+    ]
+  },
+  {
+    "slug": "xian",
+    "name": "Xi’an",
+    "nameZh": "西安",
+    "province": "陕西",
+    "airports": "XIY",
+    "days": 3,
+    "budget": "120–260",
+    "source": "https://www.bmy.com.cn/guide.html",
+    "next": "beijing",
+    "modified": "2026-12-25",
+    "stops": [
+      {
+        "name": "Terracotta Warriors",
+        "nameZh": "秦始皇帝陵博物院兵马俑",
+        "en": "Take Line 9 toward Lintong and check the final bus or taxi connection. Allow time for security and the walk between pits.",
+        "zh": "坐地铁9号线到临潼方向，再核实接驳公交或打车，预留安检和各俑坑间步行时间。",
+        "planEn": "Leave the centre early for Lintong. Give the museum most of the day, then return to town for a bowl of wide noodles.",
+        "planZh": "早起从市区出发去临潼，博物院安排大半天，回城吃碗宽面。"
+      },
+      {
+        "name": "Xi’an City Wall",
+        "nameZh": "西安城墙永宁门",
+        "en": "Start at the South Gate near Yongningmen station. Check the gate’s closing time before buying an evening ticket.",
+        "zh": "从永宁门地铁站附近的南门上城墙，买夜场票前核对当日关门时间。",
+        "planEn": "Browse the calligraphy shops in Shuyuanmen. Climb the wall towards sunset and look for the contrast between tiled roofs and modern towers.",
+        "planZh": "先去书院门逛笔墨铺，日落前登城墙，一边是老城屋瓦，一边是现代高楼。"
+      },
+      {
+        "name": "Bell Tower",
+        "nameZh": "西安钟楼",
+        "en": "Use the pedestrian underpass to reach the entrance. If you prefer a street view, walk toward the Drum Tower for roujiamo.",
+        "zh": "通过地下通道到入口。想看街景，可向鼓楼方向走，尝尝肉夹馍。",
+        "planEn": "Explore the lanes behind the Drum Tower early. Visit the Great Mosque outside prayer times if open to visitors, then return to see the Bell Tower lit up.",
+        "planZh": "早起逛鼓楼背后的街巷。如果允许游客参观，可避开礼拜时间去清真大寺，傍晚回来看钟楼亮灯。"
+      }
+    ],
+    "en": {
+      "theme": "Terracotta warriors and city walls",
+      "intro": "Stand above the ranks of terracotta soldiers, then follow the city walls to the evening bustle of the old quarters.",
+      "note": "The Emperor Qinshihuang’s Mausoleum Site Museum accepts passport details for real-name reservations on its official site. Match the booking to your travel document.",
+      "sourceName": "Museum visitor guide (Chinese)",
+      "season": "April–May or September–October",
+      "arrival": "The Terracotta Warriors are in Lintong, east of the city. Plan a separate trip from the centre. Confirm whether your train stops at Xi’an or Xi’an North.",
+      "question": "Is a day trip to Mount Hua allowed during a Xi’an transit?",
+      "answer": "Mount Hua is in Shaanxi Province, within the permitted area. You still need an eligible itinerary, enough time to return and a confirmed onward departure. Check trail closures before leaving.",
+      "experienceTitle": "Along the wall to the old food lanes",
+      "experience": "Climb the city wall at Yongning Gate and walk a short stretch in either direction. Come back down at the same gate and head north to the Bell Tower. Finish with a walk west to the Drum Tower and the Muslim Quarter. Allow 3–4 hours, including a snack stop.",
+      "dish": "Biangbiang noodles",
+      "food": "Broad ribbons of hand-pulled wheat dough are dressed with garlic, chili and sizzling oil. Ask about meat toppings before ordering. In a small noodle shop, a small bowl can still make a whole lunch.",
+      "stay": "Choose Yongningmen for an evening walk on the wall or the Bell Tower for street food and access to two metro lines. Ask for a room away from the main road.",
+      "visitorQuestion": "Can I visit the Terracotta Warriors without a tour?",
+      "visitorAnswer": "Yes. Reserve with your passport and bring the same document. Start with Pit 1 for the scale of the army, then look for differences in armour and hairstyles in the other exhibits. A guide or audio tour helps put the excavations in context.",
+      "seoTitle": "Xi’an Visa-Free Transit | XIY, Terracotta Army & Mount Hua",
+      "entryIntro": "Landing at Xi’an Xianyang (XIY)? Check the permitted area for the Terracotta Army and a Mount Hua day trip."
+    },
+    "zh": {
+      "theme": "兵马俑与古城墙",
+      "intro": "俯瞰整齐的兵马俑军阵，再沿城墙走向老街的夜市。",
+      "note": "秦始皇帝陵博物院官网支持用护照信息实名预约，请按证件填写并携带原件。",
+      "sourceName": "秦始皇帝陵博物院参观指南",
+      "season": "4至5月或9至10月",
+      "arrival": "兵马俑位于市区以东的临潼区，建议单独安排。乘火车前看清西安站和西安北站。",
+      "question": "西安过境免签期间可以去华山吗？",
+      "answer": "华山位于陕西省，属于允许活动区域。仍须满足过境条件、留足往返时间并确认后续行程，出发前查登山线路开放情况。",
+      "experienceTitle": "从城墙走进老街找小吃",
+      "experience": "从永宁门登城墙，任选一侧走一段，原路返回下城。向北到钟楼，再往西到鼓楼和回民街。算上吃小吃，预留3至4小时。",
+      "dish": "油泼裤带面",
+      "food": "手扯的宽面条铺上蒜末和辣椒，用热油激出香味。可以先问有哪些肉臊子，小碗也常常够吃一顿午饭。",
+      "stay": "住永宁门方便夜游城墙，钟楼一带靠近小吃街和两条地铁线。怕吵可选背街的房间。",
+      "visitorQuestion": "不跟团能自己去看兵马俑吗？",
+      "visitorAnswer": "可以。用护照预约并带同一本护照入馆。先到一号坑看军阵规模，再去其他展区比较铠甲和发髻的细节。可以请讲解员或用语音导览了解发掘背景。",
+      "seoTitle": "西安过境免签｜咸阳机场、兵马俑和华山行程",
+      "entryIntro": "从西安咸阳机场（XIY）入境？先核对兵马俑和华山一日游是否在允许活动范围内。"
+    },
+    "cover": {
+      "author": "Jack78",
+      "source": "https://www.needpix.com/photo/584501/china-xian-army-terracotta-xian-city-of-pingyao-terracotta-warriors-emperor-emperor-qin-shi-huangdi-terracotta-army",
+      "en": "Rows of terracotta warriors in Xi’an",
+      "zh": "西安兵马俑军阵"
+    },
+    "scene": {
+      "author": "12019",
+      "source": "https://www.needpix.com/photo/82985/xian-china-temple-building-night-evening-lights-silhouettes-trees",
+      "en": "Illuminated traditional tower in Xi’an",
+      "zh": "夜色中亮灯的西安古楼"
+    },
+    "interests": "culture food",
+    "phrase": "来一小碗油泼面，少放辣椒，多放醋。",
+    "phraseEn": "A small bowl of hot-oil noodles with less chili and extra vinegar, please.",
+    "waypoints": [
+      {
+        "name": "Yongning Gate",
+        "nameZh": "西安城墙永宁门"
+      },
+      {
+        "name": "Bell Tower",
+        "nameZh": "西安钟楼"
+      },
+      {
+        "name": "Drum Tower",
+        "nameZh": "西安鼓楼"
+      }
+    ]
+  },
+  {
+    "slug": "zhangjiajie",
+    "name": "Zhangjiajie",
+    "nameZh": "张家界",
+    "province": "湖南",
+    "airports": "DYG",
+    "days": 3,
+    "budget": "180–380",
+    "source": "https://www.enghunan.gov.cn/hneng/Tourism/TourHunan/Zhangjiajie_1/index.html",
+    "next": "chongqing",
+    "modified": "2026-12-25",
+    "stops": [
+      {
+        "name": "Zhangjiajie National Forest Park",
+        "nameZh": "张家界国家森林公园东门",
+        "en": "Use the Wulingyuan East Gate for a first day around Yuanjiajie. Check which lifts and cableways cost extra.",
+        "zh": "从武陵源东门进入，先游袁家界。提前核实哪些电梯和索道另收费。",
+        "planEn": "Head up to Yuanjiajie early. If visibility is good and shuttles allow, continue to Tianzi Mountain before descending.",
+        "planZh": "早起去袁家界。如果能见度好、接驳时间充足，可继续游天子山再下山。"
+      },
+      {
+        "name": "Golden Whip Stream",
+        "nameZh": "金鞭溪",
+        "en": "Wear shoes with grip on the damp stone paths. Keep snacks in a closed bag. Watch macaques from a distance and never feed them.",
+        "zh": "石板路湿滑，穿防滑鞋。把食物收进拉好拉链的背包，远观猕猴，切勿投喂。",
+        "planEn": "Start at the valley end closest to your gate. Set a turnaround time or confirm the return shuttle before walking the full trail.",
+        "planZh": "从离入口近的一端走起，提前定好折返时间，想走完全程就先问清另一端的接驳车。"
+      },
+      {
+        "name": "Tianmen Mountain",
+        "nameZh": "天门山索道下站",
+        "en": "Return to town. Confirm the direction of your booked route and whether it starts with a cable car or shuttle.",
+        "zh": "回到市区，核对预订线路的游览方向和首段交通是索道还是接驳车。",
+        "planEn": "Follow the route on your ticket. Pick a shorter summit loop if you have a train to catch and leave a buffer for queues on the descent.",
+        "planZh": "按票面线路游览。如果当天赶火车，山顶选较短的环线，给排队下山留出余量。"
+      }
+    ],
+    "en": {
+      "theme": "Sandstone peaks in the mist",
+      "intro": "Walk between the pillars of Wulingyuan and ride above the city toward Tianmen Mountain. They are two different outings.",
+      "note": "The national forest park and Tianmen Mountain have different entrances and tickets. Check time slots, shuttle routes and weather notices before committing to a cable car.",
+      "sourceName": "Hunan provincial visitor guide",
+      "season": "April–May or September–November",
+      "arrival": "The railway stations and the airport are some distance from the forest park. Before getting into a car, show the driver the exact entrance printed on your park booking.",
+      "question": "Can I enter at Changsha and continue to Zhangjiajie?",
+      "answer": "Hunan Province is covered. Changsha Huanghua and Zhangjiajie Hehua airports are both designated. A domestic train between them does not replace the onward ticket to a third country or region.",
+      "experienceTitle": "A short walk beneath the sandstone peaks",
+      "experience": "From the South Gate, cross Oxygen Bar Square and follow signs for Golden Whip Stream. Look up from the valley floor to see the pillars through the trees. Allow 2–3 hours for a short out-and-back walk inside the park. You need park admission and time to reach the gate.",
+      "dish": "Tujia sanxiaguo",
+      "food": "This shared pot comes in different versions, often with cured pork, offal and vegetables. Ask which meats are in the pot and how many people it serves. The dry version can be especially spicy.",
+      "stay": "Stay close to the Wulingyuan East Gate for two forest park days. For a morning visit to Tianmen Mountain, consider moving to the city centre the night before.",
+      "visitorQuestion": "Where are the “Avatar” mountains, and what if it’s foggy?",
+      "visitorAnswer": "Look for the Yuanjiajie viewpoints in the national forest park. If fog hides the peaks, try a lower stream trail when it is open and safe. Check the day’s notices before riding up. Tianmen Mountain and the Grand Canyon glass bridge are separate sights.",
+      "seoTitle": "Zhangjiajie Transit Visa Rules | DYG & Changsha Connections",
+      "entryIntro": "Flying to Zhangjiajie (DYG) or coming by train from Changsha? Check your mainland entry port before booking the parks."
+    },
+    "zh": {
+      "theme": "云雾里的砂岩峰林",
+      "intro": "在武陵源峰林间徒步，再从市区坐索道上天门山，两处景区分开安排。",
+      "note": "国家森林公园和天门山入口、门票不同。订索道前请确认预约时段、接驳路线和天气公告。",
+      "sourceName": "湖南省政府张家界旅游指南",
+      "season": "4至5月或9至11月",
+      "arrival": "火车站和机场离森林公园还有一段路。上车前请给司机看景区预约单上的具体入口。",
+      "question": "可以从长沙入境再去张家界吗？",
+      "answer": "湖南全省在范围内。长沙黄花和张家界荷花机场均为指定口岸。两市间的国内火车票不能替代前往第三国或地区的后续客票。",
+      "experienceTitle": "沿金鞭溪仰看峰林",
+      "experience": "从森林公园南门穿过大氧吧广场，按路标走向金鞭溪，在谷底透过树梢仰看峰林。园内短途原路往返约需2至3小时。须购买景区门票，另留时间到达入口。",
+      "dish": "土家三下锅",
+      "food": "这道合吃的锅仔各店配方不同，常见腊肉、内脏和蔬菜。先问用哪些肉、够几个人吃，干锅做法可能特别辣。",
+      "stay": "连玩两天森林公园可住武陵源东门附近。如果上午去天门山，可前一晚换到市区住宿。",
+      "visitorQuestion": "在哪儿看像《阿凡达》悬浮山的峰林？大雾天怎么办？",
+      "visitorAnswer": "在国家森林公园内找袁家界的观景点。如果大雾挡住了山峰，且低处溪谷步道开放、安全，可改走溪谷。上山前先查当天公告。天门山和大峡谷玻璃桥是另外两处景点。",
+      "seoTitle": "张家界过境免签｜荷花机场、长沙入境与湖南活动范围",
+      "entryIntro": "直飞张家界荷花机场（DYG），或从长沙乘高铁？预订景区前先确认大陆入境口岸。"
+    },
+    "cover": {
+      "author": "btosold",
+      "source": "https://www.needpix.com/photo/136972/china-national-park",
+      "en": "Wooded sandstone pillars in Zhangjiajie National Forest Park",
+      "zh": "张家界国家森林公园的砂岩峰林"
+    },
+    "scene": {
+      "author": "zzyq2011",
+      "source": "https://www.needpix.com/photo/1213957/zhangjiajie-tianmen-mountain",
+      "en": "Clouds drifting through the trees on Tianmen Mountain",
+      "zh": "天门山林间的云雾"
+    },
+    "interests": "outdoors wildlife",
+    "phrase": "三下锅可以不放内脏、少放辣椒吗？",
+    "phraseEn": "Could you make the sanxiaguo without offal and with less chili?",
+    "waypoints": [
+      {
+        "name": "Forest Park South Gate",
+        "nameZh": "张家界国家森林公园南门"
+      },
+      {
+        "name": "Oxygen Bar Square",
+        "nameZh": "大氧吧广场"
+      },
+      {
+        "name": "Golden Whip Stream",
+        "nameZh": "金鞭溪"
+      }
+    ]
+  },
+  {
+    "slug": "sanya",
+    "name": "Sanya",
+    "nameZh": "三亚",
+    "province": "海南",
+    "airports": "SYX",
+    "days": 3,
+    "budget": "160–360",
+    "source": "https://www.nia.gov.cn/n741440/n741542/c1832135/content.html",
+    "next": "guangzhou",
+    "modified": "2026-12-25",
+    "stops": [
+      {
+        "name": "Sanya Bay",
+        "nameZh": "三亚湾椰梦长廊",
+        "en": "Coconut Dream Corridor stretches for kilometres. Save a pin at the road crossing where you start so you can find your way back at dusk.",
+        "zh": "椰梦长廊绵延数公里。在出发的路口设好地图标记，天色昏暗时更容易找到回去的路。",
+        "planEn": "Keep arrival day simple with a late walk under the palms. Head into town for a seafood dinner and a bowl of coconut qingbuliang dessert.",
+        "planZh": "抵达当天轻松一些，傍晚在椰林下散步。到市区吃海鲜，再来一碗椰奶清补凉。"
+      },
+      {
+        "name": "Yalong Bay",
+        "nameZh": "亚龙湾",
+        "en": "Go early for a beach morning. Swim only in designated areas when the lifeguard flags permit.",
+        "zh": "早起去沙滩，只在救生旗允许的指定水域游泳。",
+        "planEn": "Spend the cooler hours by the water. Take a midday break in the shade and leave time for the ride back to your hotel.",
+        "planZh": "趁凉快在海边玩，中午到阴凉处休息，预留时间乘车回酒店。"
+      },
+      {
+        "name": "Luhuitou",
+        "nameZh": "鹿回头风景区",
+        "en": "Pick a clear afternoon for the hilltop view. Check entry times and the last shuttle down before sunset.",
+        "zh": "选晴朗的下午登高看海，日落前问好入园时段和末班下山车。",
+        "planEn": "Pair a morning at Dadonghai with a late afternoon on the hill. Watch the fishing boats in the harbour as the city lights come on.",
+        "planZh": "早上逛大东海，下午晚些时候上山。看渔船停靠的港湾和城市灯火。"
+      }
+    ],
+    "en": {
+      "theme": "Island mornings on the South China Sea",
+      "intro": "Choose a bay before choosing a hotel. Stay by Dadonghai for city life or spend a quieter morning on the sand at Yalong Bay.",
+      "note": "Hainan’s 30-day exemption expanded to 81 countries on December 18, 2026. Guangzhou Baiyun transfers start February 1, 2027. Each connection is limited to 24 hours within Guangzhou, with a domestic flight to Hainan on arrival.",
+      "sourceName": "NIA Hainan announcement and country list",
+      "season": "November–March",
+      "arrival": "Sanya Phoenix Airport is west of the city. Check the full hotel address in Chinese. The trip to Haitang Bay can be much longer than to Sanya Bay.",
+      "question": "Can I fly from Sanya to Shanghai under the Hainan waiver?",
+      "answer": "The regional exemption covers Hainan only, apart from the specific Baiyun transfer. For Shanghai, check nationwide entry before booking. The 240-hour transit route has separate port and onward-ticket rules.",
+      "experienceTitle": "Sunset on Sanya Bay",
+      "experience": "Start near Haiyue Square in the late afternoon. Walk west beneath the palms of Coconut Dream Corridor and look back towards Phoenix Island. Allow 2–3 hours on the seafront and bring water. After sunset, take a taxi to the First Market area for seafood.",
+      "dish": "Steamed seafood with garlic",
+      "food": "Ask to see the seafood weighed and check the unit. One jin (斤) is 500 g in mainland China. Some kitchens charge separately for cooking. Confirm the total before the order goes in, especially when choosing live seafood.",
+      "stay": "Sanya Bay is handy for the airport and sunset walks. Dadonghai has restaurants close to the beach. Yalong Bay suits a slower resort stay with fewer trips into town.",
+      "visitorQuestion": "Which beach works best without a car?",
+      "visitorAnswer": "Try Dadonghai if you want to walk from a hotel to the beach and dinner. For Yalong Bay, check the hotel’s exact beach access and return transport first. Follow lifeguard instructions even when the sea looks calm.",
+      "seoTitle": "Sanya Visa Requirements | 30-Day Hainan Waiver & SYX Transit",
+      "entryIntro": "Going to Sanya (SYX)? The 30-day Hainan waiver covers the island. Add Shanghai or Beijing only with a separate basis for entry."
+    },
+    "zh": {
+      "theme": "椰林海岸与岛屿清晨",
+      "intro": "先选海湾再选酒店。想逛街吃饭可住大东海，想清静看海可在亚龙湾度过早晨。",
+      "note": "2026年12月18日起，海南30天区域免签扩至81国。2027年2月1日起才可经广州白云机场中转，入境后24小时内须搭国内航班前往海南，出境中转也限24小时，每次仅限广州市内活动。",
+      "sourceName": "国家移民管理局海南公告及名单",
+      "season": "11月至次年3月",
+      "arrival": "凤凰机场在市区以西。核对酒店中文地址，去海棠湾通常比去三亚湾远得多。",
+      "question": "用海南免签入境后能飞去上海吗？",
+      "answer": "海南区域免签活动限海南省内，指定白云机场中转另有规定。去上海请提前核对全国性入境资格。240小时过境免签另有口岸和后续客票要求。",
+      "experienceTitle": "在三亚湾等一场日落",
+      "experience": "下午晚些时候从海月广场出发，沿椰梦长廊向西走，途中回望凤凰岛。海边散步约需2至3小时，记得带水。日落后可打车去第一市场附近吃海鲜。",
+      "dish": "蒜蓉蒸海鲜",
+      "food": "挑海鲜时看清称重和计价单位，一斤等于500克。有些餐厅另收加工费，尤其是选活海鲜时，下单前先问好总价。",
+      "stay": "三亚湾方便去机场、看日落。大东海沙滩附近餐厅多。亚龙湾适合住度假酒店，减少进城次数。",
+      "visitorQuestion": "不租车去哪个海滩更方便？",
+      "visitorAnswer": "想从酒店步行到沙滩和餐厅，可以选大东海。去亚龙湾先看酒店到沙滩的实际步行路线和返程交通。海面看似平静也要遵从救生员指示。",
+      "seoTitle": "三亚免签入境条件｜海南30天免签与凤凰机场过境",
+      "entryIntro": "飞三亚凤凰机场（SYX）？海南30天区域免签只覆盖海南，前往上海或北京须另有适用的入境依据。"
+    },
+    "cover": {
+      "author": "duxing_77",
+      "source": "https://www.needpix.com/photo/830851/sanya-palm-tree",
+      "en": "Palm trees and sand along the coast in Sanya",
+      "zh": "三亚海边的沙滩与椰树"
+    },
+    "scene": {
+      "author": "meisheng63",
+      "source": "https://www.needpix.com/photo/942701/scenery-phoenix-island",
+      "en": "Phoenix Island and boats at sunset in Sanya",
+      "zh": "日落时分的三亚凤凰岛和渔船"
+    },
+    "interests": "coast outdoors food",
+    "phrase": "这是每斤还是每公斤的价格？加上加工费一共多少钱？",
+    "phraseEn": "Is that per 500 grams or per kilogram? What is the total including cooking?",
+    "waypoints": [
+      {
+        "name": "Haiyue Square",
+        "nameZh": "海月广场"
+      },
+      {
+        "name": "Coconut Dream Corridor",
+        "nameZh": "椰梦长廊"
+      },
+      {
+        "name": "First Market",
+        "nameZh": "三亚第一市场"
+      }
+    ]
+  }
+]

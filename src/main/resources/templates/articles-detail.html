@@ -15,6 +15,7 @@
     <link rel="stylesheet" href="/css/country-detail.css?20260905">
     <link rel="stylesheet" href="/css/footer.css?20260905">
     <link rel="stylesheet" href="/css/art-detail.css?20260905">
+    <link rel="stylesheet" href="/css/stay.css?v=20261225" th:if="${article['id']=='calculate-visafree-stay-days-china' or article['id']=='china-visafree-multiple-entry-rules'}">
     <link rel="icon" href="/favicon.ico" type="image/x-icon">
     <div th:replace="~{common/ga :: google-analytics}"></div>
 <style>.related-article-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card .related-article{display:block;border:1px solid #e5e7eb;border-radius:12px;padding:14px;text-decoration:none;color:#1f2937;background:#fbfdfc}.related-article strong{display:block;line-height:1.5;margin-bottom:5px}.related-article small{display:block;color:#64748b;line-height:1.5}@media(max-width:640px){.related-article-list{grid-template-columns:1fr}}</style>
@@ -48,7 +49,11 @@
         </div>
         <p class="article-lead" th:if="${article['leadEn'] != null and article['leadZh'] != null}"
            th:text="${lang == 'en' ? article['leadEn'] : article['leadZh']}"></p>
-        <aside id="article-trip-tool" class="article-task" th:if="${articleToolIntent!='none'}" aria-label="Trip tools">
+        <aside id="article-trip-tool" class="article-task" th:if="${article['id']=='calculate-visafree-stay-days-china' or article['id']=='china-visafree-multiple-entry-rules'}" aria-labelledby="plan-title">
+            <strong id="plan-title" th:text="${lang=='en'?'Calculate your stay and check your departure':'计算停留期限并核对离境日'}"></strong>
+            <div th:replace="~{common/stay :: planner(null)}"></div>
+        </aside>
+        <aside id="article-trip-tool" class="article-task" th:if="${articleToolIntent!='none' and !(article['id']=='calculate-visafree-stay-days-china' or article['id']=='china-visafree-multiple-entry-rules')}" aria-label="Trip tools">
             <strong th:text="${articleToolIntent=='dates'?(lang=='en'?'Calculate your latest departure date':'计算最晚离境日'):(articleToolIntent=='transit24'?(lang=='en'?'Check your actual connection':'检查你的实际中转行程'):(lang=='en'?'Check how these rules apply to your trip':'检查这些规则是否适用于你的行程'))}"></strong>
             <p th:text="${lang=='en'?'Your passport, dates and route matter. A general guide cannot confirm your individual entry permission.':'护照、日期与行程决定适用路径；通用文章不能确认个人入境许可。'}"></p>
             <a th:if="${articleToolIntent=='transit24'}" th:href="@{/transit-check(lang=${lang})}" data-action="article_tool_open" th:text="${lang=='en'?'Check a connection up to 24 hours →':'检查不超过24小时的中转 →'}"></a>

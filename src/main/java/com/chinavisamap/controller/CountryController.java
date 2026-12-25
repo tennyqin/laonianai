@@ -39,6 +39,7 @@ public class CountryController {
     private final CountryCodeResolver resolver;
     private final CountryEligibilityService eligibilityService;
     private final PolicyRuleEngine ruleEngine;
+    private final CityGuideService cityGuides;
     private final CountryFlagService flagService;
     private final SeoService seoService;
     private final StructuredDataService structuredDataService;
@@ -48,7 +49,8 @@ public class CountryController {
     public CountryController(ObjectMapper mapper, CountryCodeResolver resolver,
                              CountryEligibilityService eligibilityService, CountryFlagService flagService,
                              SeoService seoService, StructuredDataService structuredDataService,
-                             SiteMetadataService siteMetadataService, PolicyRuleEngine ruleEngine) {
+                             SiteMetadataService siteMetadataService, PolicyRuleEngine ruleEngine, CityGuideService cityGuides) {
+        this.cityGuides = cityGuides;
         this.resolver = resolver;
         this.ruleEngine = ruleEngine;
         this.eligibilityService = eligibilityService;
@@ -102,6 +104,10 @@ public class CountryController {
         Map<String, Object> countryContent = mergeContent(extra, intentExtra);
         String path = "/country/" + pageCode;
         String canonical = seoService.canonical(path, normalizedLang);
+        if (types.contains("transit")) {
+            model.addAttribute("portChoices",cityGuides.portChoices(normalizedLang));
+            model.addAttribute("areaChoices",cityGuides.areaChoices(normalizedLang));
+        }
         model.addAttribute("code", pageCode);
         model.addAttribute("lang", normalizedLang);
         // Preserve an explicitly requested checker route when a policy page links
@@ -343,8 +349,8 @@ public class CountryController {
             return zh ? "符合条件的" + n + "普通护照持有人可以使用海南30天区域免签，但该路径仅适用于海南。"
                       : "Eligible " + n + " ordinary-passport holders can use the 30-day Hainan regional visa-free route, which is limited to Hainan.";
         }
-        return zh ? "符合条件的" + n + "护照持有人可以使用240小时过境免签，但必须满足规定的过境联程行程条件。"
-                  : "Eligible " + n + " passport holders can use the 240-hour transit route if the required onward transit itinerary conditions are met.";
+        return zh ? "抵达中国大陆前和离开大陆后的国家或地区必须不同。须持已确定日期和座位、前往第三国或地区的联程客票。"
+                  : "Your stops immediately before and after mainland China must be in different countries or regions. You need a confirmed onward ticket with a fixed date and seat.";
     }
 
     private String policyDecisionTone(String type) {
@@ -373,7 +379,7 @@ public class CountryController {
     private String policyDecisionNote(String type, boolean zh) {
         if ("unilateral".equals(type)) return "";
         if ("mutual".equals(type)) return zh ? "免签依据适用的中外互免签证协定，具体以协定中的护照、事由和停留条件为准。" : "The exemption is based on the applicable bilateral agreement; passport, purpose and stay conditions follow the agreement.";
-        if ("transit".equals(type)) return zh ? "这是过境免签，不是普通的直接免签入境；需要满足前往第三国或地区等过境条件。" : "This is a transit route, not general direct visa-free entry; the required onward itinerary and other transit conditions must be met.";
+        if ("transit".equals(type)) return zh ? "核对指定口岸和允许活动区域。240小时自入境次日零时起算。" : "Check your ports and permitted travel area. The 240 hours start at midnight after entry.";
         if ("hainan".equals(type)) return zh ? "这是海南区域性免签，仅适用于符合条件的海南行程，不等于海南以外的中国大陆地区也可免签。" : "This is a regional Hainan route for qualifying Hainan itineraries; it does not provide general visa-free entry to mainland China outside Hainan.";
         return zh ? "请根据下方规则核对具体入境条件。" : "Check the detailed conditions below for the applicable entry requirements.";
     }
@@ -504,8 +510,8 @@ public class CountryController {
         String enName=country.getName(), zhName=country.getNameZh();
         boolean direct=types.contains("unilateral")||types.contains("mutual"), transit=types.contains("transit"), hainan=types.contains("hainan");
         String routeEn = routeSummaryEn(types), routeZh = routeSummaryZh(types);
-        m.put("seoTitleEn", firstNonBlank(string(m,"seoTitleEn"), firstNonBlank(string(extra,"homeSeoTitleEn"), enName+" to China Visa Guide 2026 | Visa-Free & Entry Rules")));
-        m.put("seoTitleZh", firstNonBlank(string(m,"seoTitleZh"), firstNonBlank(string(extra,"homeSeoTitleZh"), zhName+"来华签证与免签指南 2026 | 入境政策与资格查询")));
+        m.put("seoTitleEn", firstNonBlank(string(m,"seoTitleEn"), firstNonBlank(string(extra,"homeSeoTitleEn"), enName+" to China Visa Guide | Visa-Free & Entry Rules")));
+        m.put("seoTitleZh", firstNonBlank(string(m,"seoTitleZh"), firstNonBlank(string(extra,"homeSeoTitleZh"), zhName+"来华签证与免签指南 | 入境政策与资格查询")));
         m.put("seoDescEn", firstNonBlank(string(m,"seoDescEn"), firstNonBlank(string(extra,"homeSeoDescEn"), enName+" citizens: check whether a China visa is required, available visa-free routes, stay limits, permitted purposes and transit options.")));
         m.put("seoDescZh", firstNonBlank(string(m,"seoDescZh"), firstNonBlank(string(extra,"homeSeoDescZh"), zhName+"公民来华查询是否需要签证、可用免签路径、最长停留、允许事由及过境政策。")));
         m.put("intentSummaryEn", firstNonBlank(string(m,"intentSummaryEn"), "For "+enName+" passport holders, the main question is which China entry route matches the actual itinerary. "+routeEn));
@@ -558,13 +564,13 @@ public class CountryController {
             defaultDescEn = n + " citizens: check the 30-day Hainan regional visa-free route, permitted purposes, passport and activity restrictions.";
             defaultDescZh = z + "公民查询海南30天区域免签、允许事由、护照要求及活动范围限制。";
         } else if ("mutual".equals(type)) {
-            defaultTitleEn = n + " China Visa-Free Agreement 2026 | Stay & Entry Rules";
-            defaultTitleZh = z + "中国互免签证协定 2026 | 停留与入境规则";
+            defaultTitleEn = n + " China Visa-Free Agreement | Stay & Entry Rules";
+            defaultTitleZh = z + "中国互免签证协定 | 停留与入境规则";
             defaultDescEn = n + " citizens: check the China visa-exemption agreement, passport type, permitted purpose, stay limit and entry conditions.";
             defaultDescZh = z + "公民查询中外互免签证协定、护照类型、允许事由、停留期限及入境条件。";
         } else {
-            defaultTitleEn = n + " to China Visa-Free 2026 | Stay, Purpose & Entry Rules";
-            defaultTitleZh = z + "来华免签 2026 | 停留、事由与入境规则";
+            defaultTitleEn = n + " to China Visa-Free | Stay, Purpose & Entry Rules";
+            defaultTitleZh = z + "来华免签 | 停留、事由与入境规则";
             defaultDescEn = n + " citizens: check China visa-free eligibility, permitted purposes, maximum stay and entry conditions for this route.";
             defaultDescZh = z + "公民查询本项来华免签资格、允许事由、最长停留期限及入境条件。";
         }

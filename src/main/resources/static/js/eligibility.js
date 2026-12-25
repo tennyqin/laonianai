@@ -52,6 +52,7 @@
         setFields('stay-days-field', stay && !useDepartureDate);
         setFields('departureDateField', stay && useDepartureDate);
         setFields('connection-fields', transit);
+        setFields('port-fields', transit && page.longTransitListed && routeHint() === 'transit240');
         setFields('document-fields', stay || (transit && page.longTransitListed && routeHint() === 'transit240'));
         setFields('passport-confirmation', stay && value('passport') === 'ordinary' && !checkHainan);
         setFields('hainan-fields', stay && checkHainan);
@@ -73,6 +74,7 @@
         if (tripType() === 'transit') {
             return {
                 entryMode: 'guided', tripType: 'transit', checkLongTransit: checkLongTransit, passport: value('passport'),
+                entryPort: value('entryPort'), exitPort: value('exitPort'), visitArea: value('visitArea'),
                 transitArrival: value('transitArrival'), transitDeparture: value('transitDeparture'),
                 origin: value('origin'), destination: value('destination'), onward: checked('onward')
             };
@@ -123,6 +125,20 @@
         addText(target, 'h3', titles[reply.status]);
         addText(target, 'p', zh ? reply.messageZh : reply.messageEn);
         if (reply.recommendedRoute && routeLabels[route]) addText(target, 'p', tr('Route checked: ', '本次核对路径：') + routeLabels[route]);
+        if (reply.indicativeLatestDeparture) addText(target,'p',tr('Indicative final day, subject to admission: ', '基础条件满足并获准入境时的参考最后停留日：') + reply.indicativeLatestDeparture + tr(' (China time)', '（中国时间）'));
+        var reference = reply.portReference;
+        if (reference) {
+            for (var field of ['entry','exit']) {
+                if (!reference[field]) continue;
+                var label = field === 'entry' ? tr('Entry port · ', '入境口岸 · ') : tr('Exit port · ', '出境口岸 · ');
+                var match = reference[field] === 'listed' ? tr('On the 240-hour list.', '在240小时过境名单内。')
+                    : reference[field] === 'guangdong' ? tr('Guangdong allows departure through any open port. Confirm it handles your international departure.', '广东允许从所有对外开放口岸出境，请确认该口岸可办理本次出境。')
+                    : tr('No match. Confirm with border inspection or choose a designated port before booking.', '未匹配，请在预订前向边检确认或改选指定口岸。');
+                addText(target, reference[field] === 'unknown' ? 'strong' : 'p', label + match);
+            }
+            if (reference.areaEn) addText(target,'p',tr('Permitted travel area · ', '允许活动范围 · ') + (zh ? reference.areaZh : reference.areaEn));
+            if (reference.area === 'unknown') addText(target,'strong',tr('Region not listed. Do not assume you may travel there.', '未匹配该地区，不能默认获准前往。'));
+        }
         var checks = {
             entry_exit_ports: tr('Check the designated entry and exit ports. In Guangdong, departure is allowed through any open port.', '核对适用入出境口岸。广东省可从全省所有对外开放口岸出境。'),
             open_transit_ports: tr('Confirm that your ports are open to foreign travelers.', '核对行程口岸是否对外开放。'),
@@ -141,6 +157,7 @@
             var list = document.createElement('ul');
             target.appendChild(list);
             reply.missingChecks.forEach(function (key) {
+                if (key === 'entry_exit_ports' && reference?.entry === 'listed' && reference.exit === 'listed') return;
                 if (key === 'previous_stays' && reply.cumulativeSource) return;
                 if (checks[key]) addText(list, 'li', checks[key]);
             });
@@ -163,7 +180,6 @@
             });
         }
         if (reply.verifiedAsOf) addText(target,'p',tr('Rules last checked: ', '规则最近核对：') + reply.verifiedAsOf);
-        if (reply.indicativeLatestDeparture) addText(target,'p',tr('Indicative final day, subject to admission: ', '基础条件满足并获准入境时的参考最后停留日：') + reply.indicativeLatestDeparture + tr(' (China time)', '（中国时间）'));
         if (reply.countingStart) addText(target, 'p', tr('Day 1: ', '第1天：') + reply.countingStart);
         if (reply.plannedDeparture) addText(target, 'p', tr('Planned departure: ', '计划离境日期：') + reply.plannedDeparture);
         if (reply.latestDeparture) {
@@ -181,6 +197,7 @@
                 : 'For any day of your visa-free stay, look back ' + reply.cumulativeWindowDays + ' days. Visa-free stays must total no more than ' + reply.cumulativeDays + ' days. Time covered by a visa, residence document or APEC Business Travel Card is excluded. Check your stay history and remaining allowance.');
         }
         var links = document.createElement('div'); links.className = 'links'; target.appendChild(links);
+        if (reply.cumulativeDays && byId('stay-plan-form')) addLink(links,'#stay-calculator',tr('Calculate remaining days','计算剩余停留天数'),'article_calculator_jump');
         if (reply.officialSource) addLink(links, reply.officialSource, tr('Verify the official source', '核对官方来源'), 'official_source_click');
         if (reply.countingSource) addLink(links, reply.countingSource, route === 'hainan' ? tr('NIA stay calculation', '移民局停留计时规定') : tr('Official transit timing explanation', '官方过境计时说明（英文）'), 'official_source_click');
         if (reply.cumulativeSource) addLink(links, reply.cumulativeSource, tr('Official cumulative-stay explanation (Chinese)', '官方累计停留计时说明'), 'official_source_click');
@@ -311,6 +328,11 @@
             submit('check');
         });
         showFields();
+        var city = new URLSearchParams(window.location.search).get('city');
+        if (city && byId('visitArea') && /^[a-z-]+$/.test(city) && city !== 'other') {
+            byId('visitArea').value = city;
+            if (!value('visitArea')) byId('visitArea').value = '';
+        }
         tripForm.hidden = false;
     } else {
         var checker = byId('eligibility-checker');

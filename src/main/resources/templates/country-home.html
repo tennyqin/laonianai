@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="/css/index.css?20261107-review">
 <link rel="stylesheet" href="/css/country-detail.css?20260906">
 <link rel="stylesheet" href="/css/footer.css?20260906">
+<link rel="stylesheet" href="/css/stay.css?v=20261225" th:if="${code=='thailand' or code=='my'}">
 <link rel="icon" href="/favicon.ico" type="image/x-icon">
 <div th:replace="~{common/ga :: google-analytics}"></div>
 <style>
@@ -27,6 +28,7 @@
 <div class="container page" id="main-content" tabindex="-1" role="main">
 <div class="breadcrumb-wrap"><div class="breadcrumb"><a th:href="@{/(lang=${lang})}" th:text="${lang=='en'?'Home':'首页'}"></a><span class="sep">/</span><span class="current" th:text="${lang=='en'?detailCountry.name:detailCountry.nameZh}"></span></div></div>
 <section class="hero"><div class="country-heading"><span class="country-flag" aria-hidden="true" th:text="${countryFlag}">🌐</span><div><div class="eyebrow" th:text="${lang=='en'?'Visa-free & entry options':'免签及入境政策'}"></div><h1 th:text="${lang=='en'?countryIntent['homeHeroQuestionEn']:countryIntent['homeHeroQuestionZh']}"></h1></div></div><div class="decision-badge" th:classappend="${directDecisionYes?' yes':' no'}" th:text="${directDecisionYes?(lang=='en'?'Direct route listed':'列有直接路径'):(lang=='en'?'Check other routes / dates':'核对其他路径或日期')}"></div><p class="decision-answer" th:text="${countryDecisionAnswer}"></p><p class="decision-note" th:text="${countryDecisionText}"></p><p><a class="check-btn" href="#eligibility-checker" data-action="country_checker_open" style="display:inline-block;width:auto;text-decoration:none" th:text="${lang=='en'?'Check my dates and trip →':'核对我的日期和行程 →'}"></a></p><div class="route-answer"><strong th:text="${routeCountText}"></strong><div class="route-check-list"><a class="route-check" th:each="r:${routeChecks}" th:href="${r['url']}" th:text="${'✓ '+r['label']}"></a></div><a class="route-jump" href="#routes" th:text="${lang=='en'?'View entry routes ↓':'查看入境路径 ↓'}"></a></div><div class="stats"><a class="stat stat-link" href="#routes"><b th:text="${lang=='en'?'Entry routes':'入境路径'}"></b><span th:text="${availableTypes.size()}"></span></a><div class="stat"><b th:text="${lang=='en'?'Last verified':'最近核验'}"></b><span th:text="${lastVerified}">2026-09-13</span></div></div></section>
+<p class="help" th:if="${code=='philippines'}"><a th:href="@{/country/philippines/hainan(lang=${lang})}" data-action="next_step_click" data-route="hainan" th:text="${lang=='en'?'Flying from Manila to Sanya? Check the 30-day Hainan rules and Guangzhou transfer dates →':'从马尼拉去三亚？查看海南30天免签和广州中转生效日 →'}"></a></p>
 <section class="box" id="eligibility-checker">
     <p class="help" th:if="${localGuide != null}">
         <a th:href="@{${localGuide.path}}" th:lang="${localGuide.language}" th:hreflang="${localGuide.language}"
@@ -108,6 +110,28 @@
             <button id="return-to-short-transit" type="button" class="checker-link" hidden
                     th:text="${lang=='en'?'Check the 24-hour route instead':'改查24小时过境'}"></button>
         </div>
+        <div id="port-fields" th:if="${availableTypes.contains('transit')}" hidden>
+            <p th:text="${lang=='en'?'Optional · Compare your route with the 65 listed ports and 24 regions. Check every stop, including transfers.':'可选 · 对照65个口岸和24个省区市的名单。请逐一核对所有停留和中转地点。'}"></p>
+            <div class="checker-grid">
+                <div class="field" th:each="field : ${ {'entryPort', 'exitPort'} }">
+                    <label th:for="${field}" th:text="${field=='entryPort'?(lang=='en'?'Mainland entry port':'大陆入境口岸'):(lang=='en'?'Mainland exit port':'大陆出境口岸')}"></label>
+                    <select th:id="${field}">
+                        <option value="" th:text="${lang=='en'?'Choose a port':'选择口岸'}"></option>
+                        <option th:each="port : ${portChoices}" th:value="${port.key}" th:text="${port.value}"></option>
+                        <option th:if="${field=='exitPort'}" value="guangdong-other" th:text="${lang=='en'?'Another open port in Guangdong':'广东省其他对外开放口岸'}"></option>
+                        <option value="other" th:text="${lang=='en'?'Port not listed':'未列出口岸'}"></option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="visitArea" th:text="${lang=='en'?'City or region to look up':'查询目的地活动范围'}"></label>
+                    <select id="visitArea">
+                        <option value="" th:text="${lang=='en'?'Choose a city or region':'选择城市或地区'}"></option>
+                        <option th:each="area : ${areaChoices}" th:value="${area.key}" th:text="${area.value}"></option>
+                        <option value="other" th:text="${lang=='en'?'Region not listed':'未列出地区'}"></option>
+                    </select>
+                </div>
+            </div>
+        </div>
         <div id="document-fields" class="checker-grid" hidden>
             <div class="field">
                 <label for="passport" th:text="${lang=='en'?'Travel document':'旅行证件'}"></label>
@@ -143,6 +167,10 @@
     <noscript><p th:text="${lang=='en'?'Enable JavaScript to check your trip, or review the policies below.':'启用 JavaScript 后可使用查询器，也可查看下方政策详情。'}"></p></noscript>
     <div class="result" id="check-result" aria-live="polite"></div>
 </section>
+<section class="box" id="stay-calculator" th:if="${code=='thailand' or code=='my'}">
+    <h2 th:text="${lang=='en'?'How many of my 90 days are left?':'90天的免签额度还剩多少？'}"></h2>
+    <div th:replace="~{common/stay :: planner(${code})}"></div>
+</section>
 <section class="box" id="stay-calculator" th:if="${calculatorAvailable}">
     <h2 th:text="${lang=='en'?'Calculate my latest departure date':'计算最晚离境日'}"></h2>
     <p class="intro" th:text="${lang=='en'?'Calculate the last day if you qualify for this nationality’s unilateral 30-day waiver and are granted the full stay on entry.':'适用于持本页国籍的普通护照、符合单方面30天免签条件，且入境时获准按完整期限停留的情况。'}"></p>
@@ -153,6 +181,7 @@
     </form>
     <noscript><p th:text="${lang=='en'?'Enable JavaScript to calculate a date.':'启用 JavaScript 后可计算离境日期。'}"></p></noscript>
     <div id="calculator-result" class="result" aria-live="polite"></div>
+    <a th:href="@{/articles/calculate-visafree-stay-days-china(lang=${lang})}+'#article-trip-tool'" data-action="article_calculator_jump" th:text="${lang=='en'?'Compare a planned departure or check a different entry route →':'核对计划离境日期或选择其他入境方式 →'}"></a>
 </section>
 <section class="box" id="user-intent"><h2 th:text="${lang=='en'?'Key entry information':'核心入境信息'}"></h2><p class="intro" th:text="${lang=='en'?countryIntent['intentSummaryEn']:countryIntent['intentSummaryZh']}"></p><div class="intent-grid"><div class="intent-card" th:each="item:${lang=='en'?countryIntent['checksEn']:countryIntent['checksZh']}"><strong th:text="${item['k']}"></strong><span th:text="${item['v']}"></span></div></div></section>
 <section class="box"><h2 th:text="${lang=='en'?'Country-specific questions':'常见入境问题'}"></h2><div class="faq"><details th:each="faq:${lang=='en'?countryIntent['faqEn']:countryIntent['faqZh']}" th:open="${faqStat.first}"><summary th:text="${faq['q']}"></summary><p class="muted" th:text="${faq['a']}"></p></details></div></section>
@@ -173,9 +202,17 @@
 </div>
 </section>
 <section class="box" th:if="${relatedCountryCodes!=null && !relatedCountryCodes.isEmpty()}"><h2 th:text="${lang=='en'?'Related country guides':'相关国家指南'}"></h2><div class="related"><a th:each="guide : ${relatedCountryGuideNames}" th:href="@{/country/{code}(code=${guide.key},lang=${lang})}"><span aria-hidden="true" th:text="${countryFlags[guide.key] != null ? countryFlags[guide.key] : '🌐'}"></span> <span th:text="${guide.value}"></span></a></div></section>
+<section class="box">
+    <h2 th:text="${lang=='en'?'Where can I go in China?':'可以去中国哪些城市？'}"></h2>
+    <p class="help" th:text="${lang=='en'?'Compare local transit ports, travel areas and itinerary ideas for your passport.':'按本页护照核对目的地的过境口岸、活动区域和游览建议。'}"></p>
+    <div class="related">
+        <a rel="nofollow" th:each="c : ${@cityGuideService.all()}" th:href="@{/city/{slug}(slug=${c.slug},lang=${lang},country=${code})}+'#entry'" th:text="${c.display(lang)}"></a>
+        <a th:href="@{/cities(lang=${lang})}" th:text="${lang=='en'?'All cities →':'全部城市 →'}"></a>
+    </div>
+</section>
 <section class="box"><p class="source"><strong th:text="${lang=='en'?'Official verification':'官方核验'}"></strong><br><a href="https://en.nia.gov.cn/" rel="noopener noreferrer" target="_blank">China National Immigration Administration (NIA)</a><br><span th:text="${lang=='en'?'Policy information can change. Recheck the official source before travel. Check the dated source for each route.':'政策可能变化，出行前请再次核对官方信息。各路径请查阅对应核验日期和来源。'}"></span></p></section>
 </div><div th:replace="~{common/footer :: footer}"></div>
 <script th:inline="javascript">window.ChinaVisaPage={code:/*[[${code}]]*/"",lang:/*[[${lang}]]*/"en",selectedEntryMode:/*[[${selectedEntryMode}]]*/"",longTransitListed:/*[[${availableTypes.contains('transit')}]]*/false};</script>
-<script th:src="@{/js/eligibility.js(v='20261220-hainan')}"></script>
+<script th:src="@{/js/eligibility.js(v='20261225')}"></script>
 </body>
 </html>

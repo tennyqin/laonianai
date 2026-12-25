@@ -78,18 +78,18 @@ class SiteAuditIntegrationTest {
             dates.put(url.getElementsByTagName("loc").item(0).getTextContent(), url.getElementsByTagName("lastmod").item(0).getTextContent());
         }
         for (String lang : new String[]{"en", "zh"}) {
-            assertEquals("2026-12-20", dates.get("https://chinavisamap.com/?lang=" + lang));
+            assertEquals("2026-12-25", dates.get("https://chinavisamap.com/?lang=" + lang));
             assertEquals("2026-12-13", dates.get("https://chinavisamap.com/transit-check?lang=" + lang));
             assertEquals("2026-12-13", dates.get("https://chinavisamap.com/transit-ports?lang=" + lang));
-            assertEquals("2026-12-13", dates.get("https://chinavisamap.com/country/pl?lang=" + lang));
-            assertEquals("2026-12-13", dates.get("https://chinavisamap.com/country/italy/unilateral?lang=" + lang));
-            assertEquals("2026-12-13", dates.get("https://chinavisamap.com/articles/calculate-visafree-stay-days-china?lang=" + lang));
-            assertEquals("2026-12-05", dates.get("https://chinavisamap.com/country/au?lang=" + lang));
-            assertEquals("2026-12-05", dates.get("https://chinavisamap.com/country/au/unilateral?lang=" + lang));
-            assertEquals("2026-11-07", dates.get("https://chinavisamap.com/country/thailand?lang=" + lang));
-            assertEquals(metadata.sitemapBaselineLastModified(), dates.get("https://chinavisamap.com/country/us/transit?lang=" + lang));
+            assertEquals("2026-12-25", dates.get("https://chinavisamap.com/country/pl?lang=" + lang));
+            assertEquals("2026-12-25", dates.get("https://chinavisamap.com/country/italy/unilateral?lang=" + lang));
+            assertEquals("2026-12-25", dates.get("https://chinavisamap.com/articles/calculate-visafree-stay-days-china?lang=" + lang));
+            assertEquals("2026-12-25", dates.get("https://chinavisamap.com/country/au?lang=" + lang));
+            assertEquals("2026-12-25", dates.get("https://chinavisamap.com/country/au/unilateral?lang=" + lang));
+            assertEquals("2026-12-25", dates.get("https://chinavisamap.com/country/thailand?lang=" + lang));
+            assertEquals("2026-12-25", dates.get("https://chinavisamap.com/country/us/transit?lang=" + lang));
         }
-        assertEquals("2026-12-20", metadata.lastVerified());
+        assertEquals("2026-12-25", metadata.lastVerified());
     }
 
     @Test void regionalGuidesAndTransitPortTableAreReachableInBothLanguages() throws Exception {

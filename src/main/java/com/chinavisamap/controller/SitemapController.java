@@ -3,6 +3,7 @@ package com.chinavisamap.controller;
 import com.chinavisamap.entity.CountryDetail;
 import com.chinavisamap.service.CountryCodeResolver;
 import com.chinavisamap.service.CountryGuideService;
+import com.chinavisamap.service.CityGuideService;
 import com.chinavisamap.service.SeoService;
 import com.chinavisamap.service.SiteMetadataService;
 import com.fasterxml.jackson.core.type.TypeReference;
@@ -29,9 +30,11 @@ public class SitemapController {
     private final SiteMetadataService siteMetadataService;
     private final CountryGuideService guides;
     private final SeoService seo;
+    private final CityGuideService cities;
 
     public SitemapController(ObjectMapper objectMapper, CountryCodeResolver resolver, SiteMetadataService siteMetadataService,
-                             CountryGuideService guides, SeoService seo) {
+                             CountryGuideService guides, SeoService seo, CityGuideService cities) {
+        this.cities = cities;
         this.resolver = resolver;
         this.siteMetadataService = siteMetadataService;
         this.guides = guides;
@@ -53,6 +56,11 @@ public class SitemapController {
         addMultilingualUrl(xml, emittedUrls, "/", "homepage", siteMetadataService.pageLastModified("/"));
         addMultilingualUrl(xml, emittedUrls, "/transit-check", "transit-check", siteMetadataService.pageLastModified("/transit-check"));
         addMultilingualUrl(xml, emittedUrls, "/transit-ports", "transit-ports", siteMetadataService.pageLastModified("/transit-ports"));
+
+        addMultilingualUrl(xml, emittedUrls, "/cities", "cities", cities.lastModified());
+        for (CityGuideService.City city : cities.all()) {
+            addMultilingualUrl(xml, emittedUrls, "/city/" + city.slug, "city", city.modified);
+        }
 
         Set<String> countryCodes = new TreeSet<>();
         addCanonicalCodes(countryCodes, unilateralMap.keySet());

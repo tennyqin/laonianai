@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html th:lang="${lang}" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${lang=='en'?'China 240-Hour Visa-Free Transit | 65 Eligible Ports':'中国240小时过境免签｜65个适用口岸与活动区域'}"></title>
+    <meta name="description" th:content="${lang=='en'?'Check all 65 entry ports for China’s 240-hour visa-free transit, permitted areas in 24 provincial regions, and the special exit rule for Guangdong.':'查询中国240小时过境免签的65个适用入境口岸、24个省级地区允许停留活动的范围，以及广东出境口岸规定。'}">
+    <meta name="robots" content="index,follow">
+    <link rel="canonical" th:href="${canonicalUrl}">
+    <link rel="alternate" hreflang="en" th:href="${hreflang['en']}">
+    <link rel="alternate" hreflang="zh" th:href="${hreflang['zh']}">
+    <link rel="alternate" hreflang="x-default" th:href="${hreflang['x-default']}">
+    <link rel="stylesheet" href="/css/index.css?20261107-review">
+    <link rel="stylesheet" href="/css/footer.css?20260906">
+    <div th:replace="~{common/ga :: google-analytics}"></div>
+    <style>.ports-page{max-width:1000px;line-height:1.65}.ports-page h1{line-height:1.2}.ports-page th[scope=row]{white-space:nowrap}</style>
+</head>
+<body data-page-kind="transit_ports">
+<div th:replace="~{common/header :: site-header}"></div>
+<main class="container ports-page" id="main-content" tabindex="-1">
+    <h1 id="transit-ports-title" th:text="${lang=='en'?'China’s 240-hour visa-free transit ports and permitted areas':'中国240小时过境免签适用口岸和活动区域'}"></h1>
+    <p th:text="${lang=='en'?'China lists 65 entry ports in 24 provincial regions for 240-hour visa-free transit. Travelers can cross provincial boundaries within the permitted areas. In Guangdong, departure is allowed through any port open to foreign travelers.':'中国240小时过境免签适用24个省级地区的65个入境口岸。旅客可在允许停留活动的区域内跨省活动。广东省可从全省所有对外开放口岸出境。'}"></p>
+    <p><a th:href="@{/(lang=${lang})} + '#transit'" th:text="${lang=='en'?'Check eligible passport nationalities':'查看适用护照国籍'}"></a></p>
+    <p><a th:href="@{/cities(lang=${lang})}+'#routes'" th:text="${lang=='en'?'Explore city guides and multi-city routes →':'查看城市指南和跨城路线 →'}"></a></p>
+    <section id="transit-ports" aria-labelledby="transit-ports-title">
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="transit-ports-title">
+            <table class="policy-table">
+                <thead><tr>
+                    <th scope="col" th:text="${lang=='en'?'Province, autonomous region or municipality':'省（区、市）'}"></th>
+                    <th scope="col" th:text="${lang=='en'?'Eligible entry ports':'适用入境口岸'}"></th>
+                    <th scope="col" th:text="${lang=='en'?'Permitted stay areas':'允许停留活动区域'}"></th>
+                </tr></thead>
+                <tbody><tr th:each="row : ${transitPorts}">
+                    <th scope="row" th:text="${lang=='en'?row.provinceEn:row.provinceZh}"></th>
+                    <td th:text="${lang=='en'?row.portsEn:row.portsZh}"></td>
+                    <td th:text="${lang=='en'?row.areaEn:row.areaZh}"></td>
+                </tr></tbody>
+            </table>
+        </div>
+        <p><a th:href="${lang=='en'?'https://en.nia.gov.cn/n147418/n147463/c183412/content.html':'https://www.nia.gov.cn/n741440/n741577/c1731205/content.html'}" th:text="${lang=='en'?'Published NIA port list':'国家移民管理局公布的口岸及活动区域表'}"></a></p>
+    </section>
+    <p><span th:text="${lang=='en'?'Last verified ':'最近核验 '}"></span><time th:datetime="${lastVerified}" th:text="${lastVerified}"></time></p>
+</main>
+<div th:replace="~{common/footer :: footer}"></div>
+</body>
+</html>

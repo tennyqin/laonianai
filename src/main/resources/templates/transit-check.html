@@ -27,5 +27,5 @@
 <p><a th:href="@{/articles/leave-airport-china-24-hour-transit(lang=${lang})}" th:text="${lang=='en'?'Can I leave the airport?':'可以离开机场吗？'}"></a> · <a th:href="@{/articles/separate-tickets-china-transit-visa-free(lang=${lang})}" th:text="${lang=='en'?'What if I booked separate tickets?':'分开买机票如何核对？'}"></a></p>
 <p id="transit-ports" style="scroll-margin-top:84px"><a th:href="@{/transit-ports(lang=${lang})}" th:text="${lang=='en'?'See the 240-hour transit ports and permitted areas':'查看240小时过境适用口岸和活动区域'}"></a></p>
 </main><div th:replace="~{common/footer :: footer}"></div>
-<script th:inline="javascript">window.ChinaVisaPage={code:'',lang:/*[[${lang}]]*/'en',selectedEntryMode:'transit24',generalTransit:true};</script><script src="/js/eligibility.js?v=20261220-hainan"></script>
+<script th:inline="javascript">window.ChinaVisaPage={code:'',lang:/*[[${lang}]]*/'en',selectedEntryMode:'transit24',generalTransit:true};</script><script src="/js/eligibility.js?v=20261225"></script>
 </body></html>

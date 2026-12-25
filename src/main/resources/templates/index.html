@@ -14,6 +14,7 @@
           th:href="@{/webjars/flag-icons/7.5.0/css/flag-icons.min.css}">
     <link rel="stylesheet" href="/css/index.css?20261107-review">
     <link rel="stylesheet" href="/css/footer.css?20260906">
+    <link rel="stylesheet" href="/css/cities.css?v=20261225">
     <link rel="icon" href="/favicon.ico" type="image/x-icon">
     <div th:replace="~{common/ga :: google-analytics}"></div>
     <script type="application/ld+json" th:utext="${structuredData}"></script>
@@ -48,13 +49,29 @@
         <h2 id="trip-start-title" th:text="${lang=='en'?'Can I visit China without a visa?':'我去中国可以免签吗？'}"></h2>
         <p th:text="${lang=='en'?'Choose your passport nationality. Then check your travel dates, purpose and route.':'先选择护照国籍，再核对出行日期、事由和行程。'}"></p>
         <div th:replace="~{common/nationality-picker :: picker('country-start-form', 'passport-country', 'country', 'country_selected')}"></div>
+        <nav class="trip-shortcuts" th:aria-label="${lang=='en'?'Plan a trip':'行程工具'}">
+            <a th:href="@{/articles/calculate-visafree-stay-days-china(lang=${lang})}+'#article-trip-tool'" data-action="article_calculator_jump" th:text="${lang=='en'?'Calculate departure date':'计算离境日期'}"></a>
+            <a th:href="@{/articles/china-visafree-multiple-entry-rules(lang=${lang})}" data-action="repeat_entry_open" th:text="${lang=='en'?'Can I enter again?':'再次入境怎么算？'}"></a>
+            <a th:href="@{/transit-ports(lang=${lang})}" data-action="transit_ports_open" th:text="${lang=='en'?'Check 240-hour transit ports':'查询240小时过境口岸'}"></a>
+        </nav>
         <p><a th:href="@{/transit-check(lang=${lang})}" data-action="transit_checker_open" th:text="${lang=='en'?'Nationality not listed? Check a connection of up to 24 hours →':'国籍不在名单？检查不超过24小时的中转行程 →'}"></a></p>
         <small th:text="${lang=='en'?'For foreign passport holders entering mainland China. Hong Kong, Macao and Taiwan have separate entry rules. A listed route is not an entry approval.':'面向持外国护照进入中国大陆的旅客；香港、澳门和台湾入境规则不同。列有适用路径不等于获准入境。'}"></small>
     </section>
-    <style>.trip-start{padding:24px;border:1px solid #a7f3d0;border-radius:16px;background:#f0fdf4;margin:20px 0}.trip-start h2{margin-top:0}.trip-start p,.trip-start small{line-height:1.7}.trip-start-form{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.trip-start select{flex:1;min-width:180px;max-width:100%;padding:13px;border:1px solid #94a3b8;border-radius:8px;background:white;font-size:16px}.trip-start a{color:#047857}.trip-start small{display:block;color:#475569}@media(max-width:640px){.trip-start{padding:18px}.trip-start-form{flex-direction:column;align-items:stretch}.trip-start select{width:100%;box-sizing:border-box}}</style>
+    <style>.trip-shortcuts{display:flex;flex-wrap:wrap;column-gap:20px;margin-top:10px}.trip-shortcuts a{display:flex;align-items:center;min-height:44px;font-weight:650}.trip-start{padding:24px;border:1px solid #a7f3d0;border-radius:16px;background:#f0fdf4;margin:20px 0}.trip-start h2{margin-top:0}.trip-start p,.trip-start small{line-height:1.7}.trip-start-form{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.trip-start select{flex:1;min-width:180px;max-width:100%;padding:13px;border:1px solid #94a3b8;border-radius:8px;background:white;font-size:16px}.trip-start a{color:#047857}.trip-start small{display:block;color:#475569}@media(max-width:640px){.trip-start{padding:18px}.trip-start-form{flex-direction:column;align-items:stretch}.trip-start select{width:100%;box-sizing:border-box}}</style>
     <section class="section" th:if="${!searched and featuredCountries!=null}" aria-labelledby="featured-countries-title">
         <h2 id="featured-countries-title" th:text="${lang=='en'?'Passport guides for visiting China':'按护照国籍查看来华指南'}"></h2>
         <div class="grid"><a class="card" th:each="c:${featuredCountries}" th:href="@{/country/{code}(code=${c.code},lang=${lang})}" data-action="home_country_open" th:attr="data-country-code=${c.code}"><strong th:text="${lang=='en'?c.name:c.nameZh}"></strong><p th:text="${lang=='en'?'Check visa requirements and entry options →':'核对来华签证要求与入境路径 →'}"></p></a></div>
+    </section>
+    <section class="city-feature" th:unless="${searched}" aria-labelledby="city-feature-title">
+        <div class="city-feature-head">
+            <h2 id="city-feature-title" th:text="${lang=='en'?'Explore China by city':'按城市规划来华行程'}"></h2>
+            <a th:href="@{/cities(lang=${lang})}" th:text="${lang=='en'?'All city guides →':'全部城市指南 →'}"></a>
+        </div>
+        <div class="city-deck">
+            <th:block th:each="c,stat : ${@cityGuideService.all()}">
+                <th:block th:if="${stat.index < 4}"><a th:replace="~{common/city :: card(${c})}"></a></th:block>
+            </th:block>
+        </div>
     </section>
     <form method="get" class="search-box" role="search">
         <input type="hidden" name="lang" th:value="${lang}">

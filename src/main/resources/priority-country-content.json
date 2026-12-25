@@ -3,9 +3,9 @@
     "priority": 1,
     "tier": "A",
     "routeCode": "korea",
-    "homeSeoTitleEn": "South Korean Passport: China Visa-Free Eligibility & Trip Checker 2026",
+    "homeSeoTitleEn": "South Korean Passport: China Visa-Free Eligibility & Trip Checker",
     "homeSeoDescEn": "Check a South Korean ordinary-passport trip to China by purpose, entry date and stay. Compare the 30-day direct route with transit and Hainan only when the itinerary requires it.",
-    "homeSeoTitleZh": "韩国护照入境中国免签查询2026｜资格、日期与行程检查",
+    "homeSeoTitleZh": "韩国护照入境中国免签查询｜资格、日期与行程检查",
     "homeSeoDescZh": "按韩国普通护照、实际事由、入境日期与停留时间检查来华行程。一般短期访问先核对30天直接免签，需要时再比较240小时过境与海南区域条件。",
     "homeHeroQuestionEn": "Can South Korean citizens enter China without a visa?",
     "homeHeroQuestionZh": "韩国公民去中国可以免签吗？",
@@ -92,9 +92,9 @@
     "priority": 2,
     "tier": "A",
     "routeCode": "jp",
-    "homeSeoTitleEn": "Japan to China Visa Guide 2026 | 30-Day Visa-Free Entry & 240-Hour Transit",
+    "homeSeoTitleEn": "Japan to China Visa Guide | 30-Day Visa-Free Entry & 240-Hour Transit",
     "homeSeoDescEn": "Japanese citizens: check 30-day visa-free entry, 240-hour transit, Hainan options and the conditions that match your itinerary.",
-    "homeSeoTitleZh": "日本来华签证与免签指南 2026 | 30天免签与240小时过境",
+    "homeSeoTitleZh": "日本来华签证与免签指南 | 30天免签与240小时过境",
     "homeSeoDescZh": "日本公民来华查询30天免签、240小时过境、海南区域免签及与你行程相匹配的条件。",
     "homeHeroQuestionEn": "Do Japanese citizens need a visa for China?",
     "homeHeroQuestionZh": "日本公民去中国需要签证吗？",
@@ -181,9 +181,9 @@
     "priority": 3,
     "tier": "A",
     "routeCode": "us",
-    "homeSeoTitleEn": "United States to China Visa Guide 2026 | 240-Hour Transit, Visa Rules & Hainan",
+    "homeSeoTitleEn": "United States to China Visa Guide | 240-Hour Transit, Visa Rules & Hainan",
     "homeSeoDescEn": "US citizens traveling to China: check 240-hour transit eligibility, Hainan regional visa-free entry and when a regular China visa may be required.",
-    "homeSeoTitleZh": "美国来华签证与免签指南 2026 | 240小时过境、签证与海南免签",
+    "homeSeoTitleZh": "美国来华签证与免签指南 | 240小时过境、签证与海南免签",
     "homeSeoDescZh": "美国公民来华查询240小时过境资格、海南区域免签，以及哪些普通行程可能仍需申请中国签证。",
     "homeHeroQuestionEn": "Can US citizens enter China without a visa?",
     "homeHeroQuestionZh": "美国公民去中国可以免签吗？",
@@ -266,9 +266,9 @@
     "priority": 4,
     "tier": "A",
     "routeCode": "my",
-    "homeSeoTitleEn": "Malaysia to China Visa Guide 2026 | Mutual Visa Exemption & Hainan 30-Day",
+    "homeSeoTitleEn": "Malaysia to China Visa Guide | Mutual Visa Exemption & Hainan 30-Day",
     "homeSeoDescEn": "Malaysian citizens: check the China-Malaysia visa-exemption agreement, stay conditions, Hainan regional entry and transit alternatives.",
-    "homeSeoTitleZh": "马来西亚来华签证与免签指南 2026 | 互免签证与海南30天免签",
+    "homeSeoTitleZh": "马来西亚来华签证与免签指南 | 互免签证与海南30天免签",
     "homeSeoDescZh": "马来西亚公民来华查询中马互免签证、停留条件、海南区域免签及过境替代路径。",
     "homeHeroQuestionEn": "Do Malaysian citizens need a visa for China?",
     "homeHeroQuestionZh": "马来西亚公民去中国需要签证吗？",
@@ -347,9 +347,9 @@
     "priority": 5,
     "tier": "A",
     "routeCode": "thailand",
-    "homeSeoTitleEn": "Thai Passport to China 2026 | 30-Day Visa-Free & 90/180 Rules",
+    "homeSeoTitleEn": "Thai Passport to China | 30-Day Visa-Free & 90/180 Rules",
     "homeSeoDescEn": "Thai ordinary-passport holders: check China visa-free entry for up to 30 days per visit and 90 days in any 180 days, permitted purposes and the 240-hour exclusion.",
-    "homeSeoTitleZh": "泰国护照来中国2026免签吗？30天互免与90/180规则",
+    "homeSeoTitleZh": "泰国护照来中国免签吗？30天互免与90/180规则",
     "homeSeoDescZh": "泰国普通护照来中国，符合协定的单次免签不超过30天，每180日累计不超过90天。核对适用事由、累计额度与海南路径；泰国不在240小时名单内。",
     "homeHeroQuestionEn": "Do Thai citizens need a visa for China?",
     "homeHeroQuestionZh": "泰国公民去中国需要签证吗？",
@@ -428,9 +428,9 @@
     "priority": 6,
     "tier": "A",
     "routeCode": "russia",
-    "homeSeoTitleEn": "Russia to China Visa Guide 2026 | 30-Day Visa-Free Entry, 240-Hour Transit & Hainan",
+    "homeSeoTitleEn": "Russia to China Visa Guide | 30-Day Visa-Free Entry, 240-Hour Transit & Hainan",
     "homeSeoDescEn": "Russian citizens: check 30-day visa-free entry, 240-hour transit, Hainan regional entry and the conditions for each route.",
-    "homeSeoTitleZh": "俄罗斯来华签证与免签指南 2026 | 30天免签、240小时过境与海南免签",
+    "homeSeoTitleZh": "俄罗斯来华签证与免签指南 | 30天免签、240小时过境与海南免签",
     "homeSeoDescZh": "俄罗斯公民来华查询30天免签、240小时过境、海南区域免签及各路径适用条件。",
     "homeHeroQuestionEn": "Do Russian citizens need a visa for China?",
     "homeHeroQuestionZh": "俄罗斯公民去中国需要签证吗？",
@@ -509,9 +509,9 @@
     "priority": 7,
     "tier": "A",
     "routeCode": "sg",
-    "homeSeoTitleEn": "Singapore to China Visa Guide 2026 | Visa-Free Entry, 240-Hour Transit & Hainan",
+    "homeSeoTitleEn": "Singapore to China Visa Guide | Visa-Free Entry, 240-Hour Transit & Hainan",
     "homeSeoDescEn": "Singapore citizens traveling to China: compare the applicable mutual exemption, 240-hour transit and Hainan regional routes in one place.",
-    "homeSeoTitleZh": "新加坡来华签证与免签指南 2026 | 免签、240小时过境与海南免签",
+    "homeSeoTitleZh": "新加坡来华签证与免签指南 | 免签、240小时过境与海南免签",
     "homeSeoDescZh": "新加坡公民来华在一个页面比较适用的互免签证、240小时过境和海南区域免签路径。",
     "homeHeroQuestionEn": "Can Singapore citizens enter China without a visa?",
     "homeHeroQuestionZh": "新加坡公民去中国可以免签吗？",
@@ -590,9 +590,9 @@
     "priority": 8,
     "tier": "A",
     "routeCode": "au",
-    "homeSeoTitleEn": "Australia to China Visa Guide 2026 | 30-Day Visa-Free Entry, 240-Hour Transit & Hainan",
+    "homeSeoTitleEn": "Australia to China Visa Guide | 30-Day Visa-Free Entry, 240-Hour Transit & Hainan",
     "homeSeoDescEn": "Australian citizens traveling to China: check 30-day visa-free entry, 240-hour transit, Hainan regional entry and practical entry requirements.",
-    "homeSeoTitleZh": "澳大利亚来华签证与免签指南 2026 | 30天免签、240小时过境与海南免签",
+    "homeSeoTitleZh": "澳大利亚来华签证与免签指南 | 30天免签、240小时过境与海南免签",
     "homeSeoDescZh": "澳大利亚公民来华查询30天免签、240小时过境、海南区域免签及实际入境要求。",
     "homeHeroQuestionEn": "Do Australian citizens need a visa for China?",
     "homeHeroQuestionZh": "澳大利亚公民去中国需要签证吗？",
@@ -663,8 +663,9 @@
     "policySeo": {
       "unilateral": {
         "titleEn": "Australia to China Visa-Free 30 Days | Australian Passport Entry Rules",
-        "titleZh": "澳洲护照去中国免签吗？30天免签条件与入境期限",
-        "headingZh": "澳洲护照去中国免签吗？"
+        "titleZh": "澳洲护照去中国免签吗？澳大利亚公民30天入境条件",
+        "headingZh": "澳洲护照去中国免签吗？",
+        "descriptionZh": "持澳大利亚普通护照赴中国大陆旅游、探亲或经商，符合条件可免签停留30天。查看2028年12月31日入境期限、次日起算方法及返程日期。"
       },
       "transit": {
         "titleEn": "Australia China 240-Hour Transit Visa-Free | Australian Passport Rules",
@@ -680,9 +681,9 @@
     "priority": 9,
     "tier": "A",
     "routeCode": "gb",
-    "homeSeoTitleEn": "United Kingdom to China Visa Guide 2026 | 30-Day Visa-Free Entry & 240-Hour Transit",
+    "homeSeoTitleEn": "United Kingdom to China Visa Guide | 30-Day Visa-Free Entry & 240-Hour Transit",
     "homeSeoDescEn": "UK citizens traveling to China: compare 30-day visa-free entry, 240-hour transit, Hainan regional entry and regular visa options.",
-    "homeSeoTitleZh": "英国来华签证与免签指南 2026 | 30天免签与240小时过境",
+    "homeSeoTitleZh": "英国来华签证与免签指南 | 30天免签与240小时过境",
     "homeSeoDescZh": "英国公民来华比较30天免签、240小时过境、海南区域免签及普通签证路径。",
     "homeHeroQuestionEn": "Do British citizens need a visa for China?",
     "homeHeroQuestionZh": "英国公民去中国需要签证吗？",
@@ -769,9 +770,9 @@
     "priority": 10,
     "tier": "A",
     "routeCode": "ca",
-    "homeSeoTitleEn": "Do Canadians Need a Visa for China? | 30-Day Rules 2026",
+    "homeSeoTitleEn": "Do Canadians Need a Visa for China? | 30-Day Rules",
     "homeSeoDescEn": "Canadian ordinary-passport holders: check China’s 30-day visa-free conditions, covered purposes and December 31, 2028 policy expiry. Check your trip dates and compare transit routes.",
-    "homeSeoTitleZh": "加拿大护照去中国免签吗？2026年30天条件与期限",
+    "homeSeoTitleZh": "加拿大护照去中国免签吗？年30天条件与期限",
     "homeSeoDescZh": "加拿大普通护照符合条件可免签来华最长30天，现行政策至2028年12月31日。核对旅游、商务、探亲等事由、出行日期及材料，区分直接免签与过境路线。",
     "homeHeroQuestionEn": "Do Canadian citizens need a visa for China?",
     "homeHeroQuestionZh": "加拿大公民去中国需要签证吗？",
@@ -851,19 +852,31 @@
       "unilateral": {
         "titleEn": "China 30-Day Visa-Free Entry for Italian Passport Holders",
         "headingEn": "China’s 30-day visa-free entry for Italian passport holders",
-        "descriptionEn": "Italian ordinary passport holders can visit China visa-free for up to 30 days for eligible trips. Check covered purposes and calculate your departure date."
+        "descriptionEn": "Visiting China on an Italian passport? Check eligible purposes, the December 31, 2028 entry deadline and your last day in China with the 30-day calculator."
       }
     }
   },
   "indonesia": {
     "policySeo": {
       "transit": {
-        "titleEn": "China 240-Hour Visa-Free Transit for Indonesian Passports",
+        "titleEn": "China Transit Visa for Indonesians | Check Your 240-Hour Route",
         "titleZh": "印尼护照中国240小时过境免签｜第三地行程与口岸",
         "headingEn": "Can Indonesian passport holders use China’s 240-hour visa-free transit?",
         "headingZh": "印尼护照可以使用中国240小时过境免签吗？",
-        "descriptionEn": "Check China’s 240-hour visa-free transit for Indonesian ordinary passports. Compare onward itineraries and verify your confirmed ticket, eligible entry port and permitted stay area.",
+        "descriptionEn": "Flying from Jakarta via China? See which routes qualify for 240-hour visa-free transit, compare return flights, and check your ports and travel area.",
         "descriptionZh": "印尼普通护照经中国前往第三国或地区可核对240小时过境免签。查看联程客票、适用入境口岸和允许停留区域。"
+      }
+    }
+  },
+  "philippines": {
+    "policySeo": {
+      "hainan": {
+        "titleEn": "Hainan Visa-Free Entry for Filipinos | 30 Days in Sanya",
+        "titleZh": "菲律宾护照赴海南30天免签｜三亚入境与广州中转",
+        "headingEn": "Can Filipinos travel to Hainan without a visa?",
+        "headingZh": "菲律宾护照去海南可以免签吗？",
+        "descriptionEn": "Check 30-day Hainan visa-free entry for Philippine passports, direct flights to Sanya, Guangzhou transfers from February 1, 2027 and limits on mainland trips.",
+        "descriptionZh": "菲律宾普通护照赴海南可核对30天区域免签。查看三亚直飞、2027年2月1日起广州白云机场中转和前往其他省份的限制。"
       }
     }
   }

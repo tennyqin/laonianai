@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${lang}">
+<head th:replace="~{common/city :: head}"></head>
+<body data-page-kind="cities">
+<header th:replace="~{common/header :: site-header}"></header>
+<main id="main-content" class="container city-page" tabindex="-1" th:with="zh=${lang=='zh'}">
+    <nav class="crumb"><a th:href="@{/(lang=${lang})}" th:text="${zh?'首页':'Home'}"></a> / <span th:text="${zh?'城市指南':'City guides'}"></span></nav>
+    <div class="city-heading">
+        <div><h1 th:text="${zh?'下一站，去哪里？':'Where in China next?'}"></h1>
+            <p th:text="${zh?'按兴趣挑选目的地，查入境条件，安排住处、吃喝和游玩路线。':'Pick a city, check entry rules and plan where to go, eat and stay.'}"></p>
+        </div>
+        <label class="city-search" hidden><span th:text="${zh?'城市、景点、美食或机场代码':'City, sight, food or airport code'}"></span>
+            <input id="city-search" type="search" aria-controls="city-deck" th:placeholder="${zh?'上海、长城、火锅、PVG':'Shanghai, pandas, hotpot, PVG'}">
+        </label>
+    </div>
+    <nav class="city-jumps">
+        <a href="#routes" th:text="${zh?'跨城路线 ↓':'Multi-city trips ↓'}"></a>
+        <a href="#updates" th:text="${zh?'出行提示 ↓':'Travel updates ↓'}"></a>
+        <a th:href="@{/transit-ports(lang=${lang})}" th:text="${zh?'全部过境口岸 →':'All transit ports →'}"></a>
+    </nav>
+    <div class="city-filters" hidden role="group" th:aria-label="${zh?'按旅行兴趣筛选':'Filter by interest'}">
+        <button type="button" data-interest="" aria-pressed="true" th:text="${zh?'全部城市':'All cities'}"></button>
+        <button type="button" data-interest="food" aria-pressed="false" th:text="${zh?'美食与茶':'Food & tea'}"></button>
+        <button type="button" data-interest="culture" aria-pressed="false" th:text="${zh?'历史人文':'Culture'}"></button>
+        <button type="button" data-interest="skyline" aria-pressed="false" th:text="${zh?'都市夜景':'Skylines'}"></button>
+        <button type="button" data-interest="outdoors" aria-pressed="false" th:text="${zh?'户外山水':'Outdoors'}"></button>
+        <button type="button" data-interest="wildlife" aria-pressed="false" th:text="${zh?'野生动物':'Wildlife'}"></button>
+        <button type="button" data-interest="coast" aria-pressed="false" th:text="${zh?'海滨度假':'Coast'}"></button>
+        <span id="city-count" role="status"></span>
+    </div>
+    <section class="city-deck" id="city-deck" th:aria-label="${zh?'城市':'Cities'}">
+        <th:block th:each="c : ${cities}"><a th:replace="~{common/city :: card(${c})}"></a></th:block>
+    </section>
+    <p id="no-cities" hidden><span th:text="${zh?'没有符合条件的城市。':'No cities match your search.'}"></span>
+        <button type="button" id="city-reset" th:text="${zh?'清除筛选':'Clear filters'}"></button>
+    </p>
+    <section class="city-section" id="routes">
+        <h2 th:text="${zh?'坐高铁，串起两座城':'Two cities by rail'}"></h2>
+        <p th:text="${zh?'以下为行程建议。240小时过境免签须核对国籍、口岸、沿途区域和前往第三地的已确认客票。跨省不会重新计时。':'For 240-hour transit, check nationality, ports, every region crossed and confirmed onward travel to a third country or region. The clock continues across provinces.'}"></p>
+        <div class="city-pairs">
+            <article>
+                <h3><a th:href="@{/city/shanghai(lang=${lang})}" th:text="${zh?'上海':'Shanghai'}"></a> → <a th:href="@{/city/hangzhou(lang=${lang})}" th:text="${zh?'杭州':'Hangzhou'}"></a></h3>
+                <p th:text="${zh?'4天。先逛外滩和豫园，从上海虹桥站到杭州东站，余下两天游西湖和龙井。留意虹桥站与浦东机场之间的距离。':'4 days. Start with the Bund and Yu Garden. Take a train from Shanghai Hongqiao to Hangzhou East and spend two days by West Lake and the tea fields. Allow extra time from Pudong airport.'}"></p>
+            </article>
+            <article>
+                <h3><a th:href="@{/city/chengdu(lang=${lang})}" th:text="${zh?'成都':'Chengdu'}"></a> → <a th:href="@{/city/chongqing(lang=${lang})}" th:text="${zh?'重庆':'Chongqing'}"></a></h3>
+                <p th:text="${zh?'5天。成都前两天看熊猫、逛茶馆。第三天从成都东站出发，抵达重庆看夜景。后两天体验单轨和古镇。九寨沟超出四川过境免签范围。':'5 days. See pandas and teahouses on days 1–2. Leave Chengdu East on day 3 for Chongqing at dusk. Spend two days on the monorail and in Ciqikou. Jiuzhaigou falls outside the transit area.'}"></p>
+            </article>
+            <article>
+                <h3><a th:href="@{/city/guangzhou(lang=${lang})}" th:text="${zh?'广州':'Guangzhou'}"></a> → <a th:href="@{/city/shenzhen(lang=${lang})}" th:text="${zh?'深圳':'Shenzhen'}"></a></h3>
+                <p th:text="${zh?'3天。广州吃早茶、逛沙面。第二天从广州南站到深圳北站，傍晚去深圳湾。第三天逛华强北。若往返香港，先核对第三地要求。':'3 days. Start with dim sum and Shamian. Travel from Guangzhou South to Shenzhen North on day 2 for a sunset walk by the bay. Visit Huaqiangbei on day 3. A round trip from Hong Kong fails the third-region test.'}"></p>
+            </article>
+        </div>
+        <a class="text-link" href="https://www.12306.cn/en/index.html" th:text="${zh?'中国铁路12306时刻与购票 ↗':'Train times and tickets on China Railway 12306 ↗'}"></a>
+    </section>
+    <section class="city-section" id="updates">
+        <h2 th:text="${zh?'出发前再核对':'Before you go'}"></h2>
+        <details th:each="c : ${cities}">
+            <summary th:text="${c.display(lang) + ' · ' + c.copy(lang).sourceName}"></summary>
+            <p th:text="${c.copy(lang).note}"></p>
+            <a class="text-link" th:href="${c.source}" th:text="${zh?'查阅原文 ↗':'Check the source ↗'}"></a>
+        </details>
+    </section>
+</main>
+<div th:replace="~{common/footer :: footer}"></div>
+</body>
+</html>

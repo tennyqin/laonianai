@@ -6,11 +6,8 @@ import org.springframework.stereotype.Service;
 import java.time.DateTimeException;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
-import java.util.HashSet;
 import java.util.LinkedHashMap;
-import java.util.List;
 import java.util.Map;
-import java.util.Set;
 
 @Service
 public class CountryGuideCheckService {
@@ -94,7 +91,7 @@ public class CountryGuideCheckService {
             LocalDate entry = LocalDate.parse(String.valueOf(input.get("entryDate")));
             LocalDate departure = LocalDate.parse(String.valueOf(input.get("departureDate")));
             plannedDays = ChronoUnit.DAYS.between(entry, departure) + 1;
-            previousDays = countEarlierDays(input.get("stays"), entry, window);
+            previousDays = StayPlanner.previousDays(input.get("stays"), entry, window, true);
         } catch (DateTimeException | IllegalArgumentException e) {
             check.put("status", "invalid");
             check.put("reason", "thai_history_invalid");
@@ -106,22 +103,5 @@ public class CountryGuideCheckService {
         // specify single-visit calendar rounding for this bilateral agreement.
         check.put("estimatedDays", estimate);
         check.put("reason", plannedDays <= estimate ? "thai_estimate_within" : "thai_estimate_above");
-    }
-
-    private int countEarlierDays(Object stays, LocalDate entry, int window) {
-        if (!(stays instanceof List) || ((List<?>) stays).size() > window) throw new IllegalArgumentException();
-        LocalDate lookback = entry.minusDays(window);
-        Set<LocalDate> days = new HashSet<>();
-        for (Object stay : (List<?>) stays) {
-            if (!(stay instanceof Map)) throw new IllegalArgumentException();
-            Map<?, ?> row = (Map<?, ?>) stay;
-            LocalDate start = LocalDate.parse(String.valueOf(row.get("entryDate")));
-            LocalDate end = LocalDate.parse(String.valueOf(row.get("departureDate")));
-            if (start.isAfter(end) || !end.isBefore(entry)) throw new IllegalArgumentException();
-            for (LocalDate day = start.isBefore(lookback) ? lookback : start; !day.isAfter(end); day = day.plusDays(1)) {
-                days.add(day);
-            }
-        }
-        return days.size();
     }
 }

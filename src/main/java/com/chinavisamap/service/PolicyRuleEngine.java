@@ -11,13 +11,15 @@ import java.util.*;
 /** Shared, conservative screening rules. Display text is never parsed as legal rules. */
 @Service
 public class PolicyRuleEngine {
-    private static final String TRANSIT_COUNTING_SOURCE =
+    static final String TRANSIT_COUNTING_SOURCE =
             "https://english.shanghai.gov.cn/en-FAQ/20240513/b72110cf85b1442ea49a45360f3c1fb3.html";
-    private static final String MUTUAL_STAY_SOURCE = "https://www.nia.gov.cn/n741440/n741577/c1731181/content.html";
+    static final String MUTUAL_STAY_SOURCE = "https://www.nia.gov.cn/n741440/n741577/c1731181/content.html";
     private final CountryCodeResolver resolver;
     private final Map<String,Object> data;
     private final Map<String,Map<String,CountryDetail>> policies = new LinkedHashMap<>();
-    public PolicyRuleEngine(CountryCodeResolver resolver, ObjectMapper mapper) {
+    private final CityGuideService cityGuides;
+    public PolicyRuleEngine(CountryCodeResolver resolver, ObjectMapper mapper, CityGuideService cityGuides) {
+        this.cityGuides = cityGuides;
         this.resolver=resolver;
         try {
             data=mapper.readValue(new ClassPathResource("policy-rules.json").getInputStream(),new TypeReference<Map<String,Object>>(){});
@@ -28,6 +30,16 @@ public class PolicyRuleEngine {
         } catch(Exception e) { throw new IllegalStateException("Cannot load required policy screening data",e); }
     }
     public String today() { return LocalDate.now(ZoneId.of("Asia/Shanghai")).toString(); }
+    public Map<String, String> passportChoices(String lang) {
+        Map<String, String> names = new LinkedHashMap<>();
+        policies.values().forEach(group -> group.forEach((key, policy) ->
+                names.putIfAbsent(resolver.routeCode(key), "zh".equals(lang) ? policy.getNameZh() : policy.getName())));
+        Map<String, String> sorted = new LinkedHashMap<>();
+        names.entrySet().stream().sorted(Map.Entry.comparingByValue(String.CASE_INSENSITIVE_ORDER))
+                .forEach(e -> sorted.put(e.getKey(), e.getValue()));
+        return sorted;
+    }
+
     public String version() { return text(data.get("version")); }
     public String verifiedAsOf(String type) {
         return text(map(map(data.get("defaults")).get(type)).getOrDefault("verifiedAsOf", data.get("verifiedAsOf")));
@@ -296,6 +308,10 @@ public class PolicyRuleEngine {
         if ("port_area_unverified".equals(answer.get("reason"))) {
             answer.put("messageEn", "Your nationality and stated onward route match the initial 240-hour transit checks. Confirm the remaining conditions below.");
             answer.put("messageZh", "国籍和所填后续路线符合240小时过境的基础条件。请继续核对下列条件。");
+            answer.put("indicativeLatestDeparture", arrival.toLocalDate().plusDays(number(rule(longTransit).get("perEntryDays"))).toString());
+            Map<String,String> checks = cityGuides.transitReference(text(input.get("entryPort")),
+                    text(input.get("exitPort")), text(input.get("visitArea")));
+            if (!checks.isEmpty()) answer.put("portReference",checks);
         }
         if (shortConnection && "transit24_port_check".equals(answer.get("reason"))
                 && longTransit != null && available(rule(longTransit), arrival.toLocalDate())) {
@@ -356,7 +372,7 @@ public class PolicyRuleEngine {
         if(!Boolean.TRUE.equals(input.get("onward")))return result("pending","onward_required","A confirmed onward international ticket specifying the date and seat is required.","须有日期和座位已确定的国际联程客票。",null);
         return null;
     }
-    private boolean available(Map<String,Object> r,LocalDate date) {
+    boolean available(Map<String,Object> r,LocalDate date) {
         try {
             if(date.isBefore(LocalDate.parse(text(r.get("knownFrom")))))return false;
             String end=text(r.get("policyExpiry"));

@@ -2,15 +2,11 @@ package com.chinavisamap.controller;
 
 import com.chinavisamap.service.PolicyRuleEngine;
 import com.chinavisamap.service.SeoService;
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import org.springframework.core.io.ClassPathResource;
+import com.chinavisamap.service.CityGuideService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
-import java.io.IOException;
-import java.io.InputStream;
 import java.util.*;
 
 /** General transit is not limited to countries with a country-specific policy record. */
@@ -20,14 +16,10 @@ public class TransitCheckController {
     private final SeoService seo;
     private final List<Map<String, String>> transitPorts;
 
-    public TransitCheckController(PolicyRuleEngine rules, SeoService seo, ObjectMapper mapper) {
+    public TransitCheckController(PolicyRuleEngine rules, SeoService seo, CityGuideService cities) {
         this.rules = rules;
         this.seo = seo;
-        try (InputStream input = new ClassPathResource("static/ports-transit.json").getInputStream()) {
-            transitPorts = mapper.readValue(input, new TypeReference<List<Map<String, String>>>() {});
-        } catch (IOException e) {
-            throw new IllegalStateException("Cannot load the published 240-hour transit port list", e);
-        }
+        transitPorts = cities.transitPorts();
     }
     @GetMapping("/transit-check")
     public String page(@RequestParam(defaultValue="en") String lang, Model model){

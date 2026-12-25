@@ -1,6 +1,6 @@
 {
-  "version": "2026-12-20",
-  "verifiedAsOf": "2026-12-20",
+  "version": "2026-12-25",
+  "verifiedAsOf": "2026-12-25",
   "defaults": {
     "unilateral": {
       "purposes": [
@@ -18,7 +18,7 @@
       "noPublishedExpiry": false,
       "limitsVerified": true,
       "source": "https://cs.mfa.gov.cn/lh/lhqz_149493/cjwd/",
-      "verifiedAsOf": "2026-12-20"
+      "verifiedAsOf": "2026-12-25"
     },
     "mutual": {
       "purposes": [],
@@ -26,7 +26,7 @@
       "limitsVerified": false,
       "noPublishedExpiry": true,
       "source": "https://cs.mfa.gov.cn/lh/lhqz_149493/list/202607/t20260713_11981384.html",
-      "verifiedAsOf": "2026-12-20"
+      "verifiedAsOf": "2026-12-25"
     },
     "transit": {
       "purposes": [
@@ -42,7 +42,7 @@
       "noPublishedExpiry": true,
       "portDatasetVerified": false,
       "source": "https://www.nia.gov.cn/n741440/n741577/c1731205/content.html",
-      "verifiedAsOf": "2026-12-20"
+      "verifiedAsOf": "2026-12-25"
     },
     "hainan": {
       "purposes": [
@@ -60,7 +60,7 @@
       "limitsVerified": true,
       "noPublishedExpiry": true,
       "source": "https://www.nia.gov.cn/n741440/n741542/c1832135/content.html",
-      "verifiedAsOf": "2026-12-20",
+      "verifiedAsOf": "2026-12-25",
       "countingSource": "https://www.nia.gov.cn/n741440/n741577/c1699641/content.html",
       "baiyunTransferFrom": "2027-02-01"
     }
@@ -85,7 +85,7 @@
         "cumulativeWindowDays": 180,
         "limitsVerified": true,
         "source": "https://www.mfa.gov.cn/wjbzwfwpt/kzx/tzgg/202401/t20240129_11234802.html",
-        "verifiedAsOf": "2026-12-20"
+        "verifiedAsOf": "2026-12-25"
       }
     },
     "malaysia": {
@@ -104,7 +104,7 @@
         "cumulativeWindowDays": 180,
         "limitsVerified": true,
         "source": "https://my.china-embassy.gov.cn/eng/fwzc/lsyw/qz/202508/t20250801_11681401.htm",
-        "verifiedAsOf": "2026-12-20",
+        "verifiedAsOf": "2026-12-25",
         "countingMethod": "next_day_calendar",
         "minimumPassportMonths": 6
       }

@@ -27,8 +27,13 @@ function analytics(hostname = 'chinavisamap.com') {
     vm.runInNewContext(source, sandbox);
     return {
         scripts,
-        click(href, action) {
-            const anchor = { href, dataset: action ? { action } : {}, closest: () => null };
+        document,
+        track(name, params) {
+            sandbox.visaTrack(name, params);
+            return sandbox.dataLayer.at(-1)[2];
+        },
+        click(href, action, extra = {}) {
+            const anchor = { href, dataset: action ? { action, ...extra } : {}, closest: () => null };
             const before = (sandbox.dataLayer || []).length;
             if (listeners.click) listeners.click({ target: { closest: () => anchor } });
             return (sandbox.dataLayer || []).slice(before).filter(entry => entry[0] === 'event');
@@ -79,4 +84,27 @@ test('local previews neither load the production SDK nor record clicks', () => {
     const page = analytics('127.0.0.1');
     assert.equal(page.scripts.length, 0);
     assert.equal(page.click('https://www.gov.cn/').length, 0);
+});
+
+test('city actions identify the selected city and strip private form values', () => {
+    const page = analytics();
+    page.document.body.dataset = { pageKind:'cities' };
+    assert.equal(page.click('/city/shanghai', 'city_open', {city:'shanghai'})[0][2].city_slug, 'shanghai');
+    page.document.body.dataset = { pageKind:'city', contentId:'beijing' };
+    const event = page.track('city_copy_place', {place:'private',entryDate:'2026-12-25'});
+    assert.equal(event.city_slug, 'beijing');
+    assert.equal(event.place, undefined);
+    assert.equal(event.entryDate, undefined);
+});
+
+test('checker can attribute the previous city page without leaking the query or history', () => {
+    const page = analytics();
+    page.document.referrer = 'https://chinavisamap.com/city/sanya?lang=en&country=us#entry';
+    const event = page.track('date_calculation_complete', {stays:'private',route:'hainan'});
+    assert.equal(event.entry_page_kind, 'city');
+    assert.equal(event.entry_content_id, 'sanya');
+    assert.equal(event.route, 'hainan');
+    assert.doesNotMatch(JSON.stringify(event), /private|country=|#entry/);
+    page.document.referrer = 'https://example.com/city/sanya';
+    assert.equal(page.track('checker_start').entry_page_kind, undefined);
 });

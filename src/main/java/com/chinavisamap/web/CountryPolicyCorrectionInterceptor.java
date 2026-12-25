@@ -117,8 +117,8 @@ public class CountryPolicyCorrectionInterceptor implements HandlerInterceptor {
             detail.setRuleZh("单次免签停留不超过30日，每180日累计免签停留不超过90日。定居、工作、学习、新闻报道等不属于免签范围。");
             detail.setNotes("Malaysian ordinary passport valid for at least 6 months.");
             detail.setNotesZh("马来西亚普通护照有效期不少于6个月。");
-            detail.setSeoTitle("Malaysia to China Mutual Visa Exemption 2026 | 30 Days / 90 in 180");
-            detail.setSeoTitleZh("马来西亚来华互免签证2026 | 单次30天、180天累计90天");
+            detail.setSeoTitle("Malaysia to China Mutual Visa Exemption | 30 Days / 90 in 180");
+            detail.setSeoTitleZh("马来西亚来华互免签证 | 单次30天、180天累计90天");
             detail.setSeoDesc("Malaysian ordinary passport holders may enter China visa-free for eligible short-term purposes for up to 30 days per entry, subject to the 90-in-180-day cumulative limit.");
             detail.setSeoDescZh("马来西亚普通护照可按中马互免签证协定来华免签，单次最多30天，且每180日累计不超过90天。");
             if (policy != null) {

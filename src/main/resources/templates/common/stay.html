@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="planner(fixed)" class="stay-plan" th:with="zh=${lang=='zh'}">
+    <form action="/entry-options" method="get" id="stay-plan-form">
+        <input type="hidden" name="lang" th:value="${lang}">
+        <input type="hidden" name="task" value="dates">
+        <input th:if="${fixed!=null}" type="hidden" name="country" th:value="${fixed}">
+        <div class="stay-grid">
+            <label th:if="${fixed==null}">
+                <span th:text="${zh?'普通护照国籍':'Ordinary passport nationality'}"></span>
+                <select name="country" id="article-passport-country" required>
+                    <option value="" th:text="${zh?'请选择国籍':'Select nationality'}"></option>
+                    <option th:each="p : ${checkerCountries}" th:value="${p.code}" th:text="${zh?p.nameZh:p.name}"></option>
+                    <option value="other" th:text="${zh?'其他国籍':'Other nationality'}"></option>
+                </select>
+            </label>
+            <label class="stay-js" hidden th:if="${fixed==null}">
+                <span th:text="${zh?'本次入境方式':'Entry route'}"></span>
+                <select id="plan-mode">
+                    <option value="direct" th:text="${zh?'一般入境（单方面或互免）':'General visit or bilateral waiver'}"></option>
+                    <option value="transit240" th:text="${zh?'240小时过境':'240-hour transit'}"></option>
+                    <option value="hainan" th:text="${zh?'海南区域免签（直达）':'Hainan only, direct via Hainan ports'}"></option>
+                </select>
+            </label>
+            <label hidden class="stay-js"><span th:text="${zh?'入境日（中国时间）':'Entry date in China'}"></span>
+                <input type="date" id="plan-entry" disabled required max="2100-12-31"></label>
+            <label hidden class="stay-js"><span th:text="${zh?'计划离境日（可选）':'Planned departure (optional)'}"></span>
+                <input type="date" id="plan-exit" max="2100-12-31"></label>
+        </div>
+        <p id="plan-context" hidden></p>
+        <fieldset id="plan-history" hidden disabled>
+            <legend th:text="${zh?'此前180天的免签停留':'Earlier visa-free stays in the past 180 days'}"></legend>
+            <p th:text="${zh?'填写与前180天有交集的每次免签入境和离境日期。持签证、居留证件或APEC商旅卡停留的天数不计。没有记录可直接勾选确认。':'Include each visa-free stay overlapping the last 180 days. Exclude days under a visa, residence permit or APEC card. If you had no such stays, just confirm below.'}"></p>
+            <div id="stay-rows"></div>
+            <button type="button" id="add-stay" th:text="${zh?'＋ 添加过往行程':'+ Add earlier stay'}"></button>
+            <label class="stay-confirm"><input id="history-confirmed" type="checkbox" required>
+                <span th:text="${zh?'我已填全此前免签停留记录，或没有相关记录。':'I included all earlier visa-free stays or had none.'}"></span>
+            </label>
+        </fieldset>
+        <button type="submit" class="stay-submit" th:text="${zh?'核对停留期限':'Check stay limit'}"></button>
+        <noscript th:text="${zh?'启用 JavaScript 可在本页计算。也可继续查看护照政策。':'Enable JavaScript to calculate here or continue to your passport guide.'}"></noscript>
+    </form>
+    <div id="stay-result" hidden role="status" aria-live="polite" tabindex="-1"></div>
+    <small th:text="${zh?'以中国当地日期计算，仅供行程规划。最终以边检核准的入境和停留期限为准。':'Uses China local dates. Your admission and actual stay limit are determined at border inspection.'}"></small>
+    <script defer src="/js/stay.js?v=20261225"></script>
+</div>
+</body></html>
