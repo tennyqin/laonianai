@@ -2,7 +2,7 @@
 <html xmlns:th="http://www.thymeleaf.org" th:lang="${lang}">
 <head>
     <meta charset="UTF-8">
-    <title th:text="${lang == 'en' ? siteTitle : siteTitleZh}">China Visa Free Guide</title>
+    <title th:text="${lang == 'en' ? siteTitle : siteTitleZh}">ChinaVisaMap</title>
     <meta name="description" th:content="${lang == 'en' ? siteDesc : siteDescZh}">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" th:content="${noIndex ? 'noindex,follow' : 'index,follow'}">
@@ -12,144 +12,216 @@
     <link rel="alternate" hreflang="x-default" th:href="${hreflang['x-default']}">
     <link rel="stylesheet"
           th:href="@{/webjars/flag-icons/7.5.0/css/flag-icons.min.css}">
-    <link rel="stylesheet" href="/css/index.css?20261107-review">
+    <link rel="stylesheet" href="/css/index.css?v=20261226c">
     <link rel="stylesheet" href="/css/footer.css?20260906">
-    <link rel="stylesheet" href="/css/cities.css?v=20261225">
-    <link rel="icon" href="/favicon.ico" type="image/x-icon">
     <div th:replace="~{common/ga :: google-analytics}"></div>
     <script type="application/ld+json" th:utext="${structuredData}"></script>
-    <style>
-        .country-link{display:flex;align-items:center;gap:8px;min-width:0}
-        .country-flag{width:24px;height:18px;display:inline-block;flex:none;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
-        .country-name{min-width:0;overflow-wrap:anywhere;white-space:normal}
-        .country-days{margin-left:auto;flex:none}
-        .route-tag{display:inline-block;padding:4px 7px;border-radius:999px;background:#ecfdf5;color:#047857;font-size:11px;font-weight:750}
-        .search-country-card{cursor:pointer;transition:transform .15s ease,box-shadow .15s ease}
-        .search-country-card:hover{transform:translateY(-2px)}
-        .search-country-card .country-link{color:inherit;text-decoration:none}
-        .search-summary{margin-top:10px;font-size:13px;color:#475569;line-height:1.6}
-        .search-action{display:inline-block;margin-top:10px;font-size:13px;font-weight:700;color:#2563eb}
-    </style>
+    <th:block th:replace="~{common/header :: styles}"></th:block>
+    <link rel="stylesheet" href="/css/home.css?v=20261226c">
 </head>
 <body id="top" data-page-kind="home">
-<div class="last-update" th:text="${lang == 'en' ? lastUpdate : lastUpdateZh}"></div>
 <div th:replace="~{common/header :: site-header}"></div>
-<nav class="home-route-tabs" aria-label="Policy sections">
-    <div class="home-route-tabs-inner container">
-        <a class="home-route-tab active" href="#top" th:text="${lang == 'en' ? 'Overview' : '总览'}"></a>
-        <a class="home-route-tab" href="#unilateral" th:text="${lang == 'en' ? 'Direct visa-free' : '单方面免签'}"></a>
-        <a class="home-route-tab" href="#mutual" th:text="${lang == 'en' ? 'Mutual exemption' : '互免签证'}"></a>
-        <a class="home-route-tab" href="#transit" th:text="${lang == 'en' ? '240-hour transit' : '240小时过境'}"></a>
-        <a class="home-route-tab" href="#hainan" th:text="${lang == 'en' ? 'Hainan 30-day' : '海南30天免签'}"></a>
-    </div>
-</nav>
-<div class="container" id="main-content" tabindex="-1" role="main">
-    <div class="hero"><h1 th:text="${lang == 'en' ? heroTitle : heroTitleZh}"></h1><p th:text="${lang == 'en' ? heroDesc : heroDescZh}"></p></div>
-    <section class="trip-start" th:if="${!searched}" aria-labelledby="trip-start-title">
-        <h2 id="trip-start-title" th:text="${lang=='en'?'Can I visit China without a visa?':'我去中国可以免签吗？'}"></h2>
-        <p th:text="${lang=='en'?'Choose your passport nationality. Then check your travel dates, purpose and route.':'先选择护照国籍，再核对出行日期、事由和行程。'}"></p>
-        <div th:replace="~{common/nationality-picker :: picker('country-start-form', 'passport-country', 'country', 'country_selected')}"></div>
-        <nav class="trip-shortcuts" th:aria-label="${lang=='en'?'Plan a trip':'行程工具'}">
-            <a th:href="@{/articles/calculate-visafree-stay-days-china(lang=${lang})}+'#article-trip-tool'" data-action="article_calculator_jump" th:text="${lang=='en'?'Calculate departure date':'计算离境日期'}"></a>
-            <a th:href="@{/articles/china-visafree-multiple-entry-rules(lang=${lang})}" data-action="repeat_entry_open" th:text="${lang=='en'?'Can I enter again?':'再次入境怎么算？'}"></a>
-            <a th:href="@{/transit-ports(lang=${lang})}" data-action="transit_ports_open" th:text="${lang=='en'?'Check 240-hour transit ports':'查询240小时过境口岸'}"></a>
-        </nav>
-        <p><a th:href="@{/transit-check(lang=${lang})}" data-action="transit_checker_open" th:text="${lang=='en'?'Nationality not listed? Check a connection of up to 24 hours →':'国籍不在名单？检查不超过24小时的中转行程 →'}"></a></p>
-        <small th:text="${lang=='en'?'For foreign passport holders entering mainland China. Hong Kong, Macao and Taiwan have separate entry rules. A listed route is not an entry approval.':'面向持外国护照进入中国大陆的旅客；香港、澳门和台湾入境规则不同。列有适用路径不等于获准入境。'}"></small>
-    </section>
-    <style>.trip-shortcuts{display:flex;flex-wrap:wrap;column-gap:20px;margin-top:10px}.trip-shortcuts a{display:flex;align-items:center;min-height:44px;font-weight:650}.trip-start{padding:24px;border:1px solid #a7f3d0;border-radius:16px;background:#f0fdf4;margin:20px 0}.trip-start h2{margin-top:0}.trip-start p,.trip-start small{line-height:1.7}.trip-start-form{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.trip-start select{flex:1;min-width:180px;max-width:100%;padding:13px;border:1px solid #94a3b8;border-radius:8px;background:white;font-size:16px}.trip-start a{color:#047857}.trip-start small{display:block;color:#475569}@media(max-width:640px){.trip-start{padding:18px}.trip-start-form{flex-direction:column;align-items:stretch}.trip-start select{width:100%;box-sizing:border-box}}</style>
-    <section class="section" th:if="${!searched and featuredCountries!=null}" aria-labelledby="featured-countries-title">
-        <h2 id="featured-countries-title" th:text="${lang=='en'?'Passport guides for visiting China':'按护照国籍查看来华指南'}"></h2>
-        <div class="grid"><a class="card" th:each="c:${featuredCountries}" th:href="@{/country/{code}(code=${c.code},lang=${lang})}" data-action="home_country_open" th:attr="data-country-code=${c.code}"><strong th:text="${lang=='en'?c.name:c.nameZh}"></strong><p th:text="${lang=='en'?'Check visa requirements and entry options →':'核对来华签证要求与入境路径 →'}"></p></a></div>
-    </section>
-    <section class="city-feature" th:unless="${searched}" aria-labelledby="city-feature-title">
-        <div class="city-feature-head">
-            <h2 id="city-feature-title" th:text="${lang=='en'?'Explore China by city':'按城市规划来华行程'}"></h2>
-            <a th:href="@{/cities(lang=${lang})}" th:text="${lang=='en'?'All city guides →':'全部城市指南 →'}"></a>
-        </div>
-        <div class="city-deck">
-            <th:block th:each="c,stat : ${@cityGuideService.all()}">
-                <th:block th:if="${stat.index < 4}"><a th:replace="~{common/city :: card(${c})}"></a></th:block>
-            </th:block>
-        </div>
-    </section>
-    <form method="get" class="search-box" role="search">
-        <input type="hidden" name="lang" th:value="${lang}">
-        <input type="text" name="keyword" class="search-input" th:placeholder="${lang == 'en' ? 'Search country...' : '搜索国家名称或代码...'}" th:attr="aria-label=${lang == 'en' ? 'Search country name or code' : '搜索国家名称或代码'}" th:value="${keyword}">
-        <button class="search-btn" type="submit" th:text="${lang == 'en' ? 'Search' : '搜索'}"></button>
-    </form>
-
-    <div th:if="${searched}">
-        <h2 class="title" th:text="${lang == 'en' ? 'Search Results' : '搜索结果'}"></h2>
-        <div class="section" th:if="${searchHasResults}">
-            <p class="subtitle" th:text="${lang == 'en' ? 'Open a country guide to compare all available routes, run the eligibility checker, and then review the exact policy.' : '进入国家指南后，可先比较所有可用路径，再使用资格检查器，最后查看对应政策详情。'}"></p>
-            <div class="grid">
-                <a class="card search-country-card" th:each="country : ${searchCountryResults}" th:href="@{/country/{code}(code=${country.code},lang=${lang})}" style="text-decoration:none;color:inherit;">
-                    <div class="country-link">
-                        <span class="country-flag fi" th:classappend="${'fi-' + @countryFlagService.iso2Code(country.code)}" aria-hidden="true"></span>
-                        <span class="country-name" th:text="${lang == 'en' ? country.name : country.nameZh}"></span>
-                    </div>
-                    <div class="search-summary" th:text="${lang == 'en' ? 'Available China entry options:' : '可用中国入境政策：'}"></div>
-                    <div class="route-tags" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">
-                        <span th:each="t : ${country.routeTypes}" class="route-tag" th:text="${t=='unilateral'?(lang=='en'?'Direct visa-free':'直接免签'):t=='mutual'?(lang=='en'?'Mutual exemption':'互免签证'):t=='transit'?(lang=='en'?'240-hour transit':'240小时过境免签'):(lang=='en'?'Hainan 30-day':'海南30天免签')}"></span>
-                    </div>
-                    <div class="search-action" th:text="${lang == 'en' ? 'View full rules and eligibility →' : '查看完整规则和资格要求 →'}"></div>
+<main id="main-content" tabindex="-1" th:with="zh=${lang=='zh'}">
+    <th:block th:unless="${searched}">
+        <section class="trip-start" aria-labelledby="trip-start-title">
+            <picture class="home-scenery">
+                <source media="(max-width:760px)" srcset="/cities/zhangjiajie-card.webp">
+                <img src="/cities/zhangjiajie.webp" width="1152" height="640" alt="" fetchpriority="high">
+            </picture>
+            <div class="home-wrap">
+                <div class="verification">
+                    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2q4 3 9 3v5q0 8-9 12-9-4-9-12V5q5 0 9-3ZM8 12l3 3 5-6"/></svg>
+                    <span th:text="${zh?'政策核验':'Checked'}"></span>
+                    <time th:text="${@siteMetadataService.verificationLabel(lang)}" th:datetime="${@siteMetadataService.lastVerified()}"></time>
+                    <a th:href="@{/about(lang=${lang})}" th:text="${zh?'官方来源':'Official sources'}"></a>
+                </div>
+                <h1 id="trip-start-title"><span th:text="${zh?heroTitleZh:heroTitle}"></span> <em th:text="${zh?heroAccentZh:heroAccent}"></em></h1>
+                <p th:text="${zh?'查询中国大陆入境条件。香港、澳门和台湾的入境规定不同。':'Check entry options for mainland China. Hong Kong, Macao and Taiwan have separate rules.'}"></p>
+                <div th:replace="~{common/nationality-picker :: picker('country-start-form', 'passport-country', 'country', 'country_selected')}"></div>
+                <div class="other-entry">
+                    <span th:text="${zh?'国籍未列出？':'Not listed?'}"></span>
+                    <a th:href="@{/transit-check(lang=${lang})}" data-action="transit_checker_open" th:text="${zh?'查询24小时过境':'24-hour transit'}"></a>
+                    <a th:href="@{/visa-guide(lang=${lang})}" th:text="${zh?'签证申请指南':'Visa application guide'}"></a>
+                </div>
+                <a class="scenery-link" th:href="@{/city/zhangjiajie(lang=${lang})}" data-action="city_open" data-city="zhangjiajie">
+                    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span th:text="${zh?'湖南 · 张家界':'Zhangjiajie, Hunan'}"></span>
                 </a>
             </div>
-        </div>
-        <div class="section" th:if="${!searchHasResults}">
-            <div class="alert-block" style="background:#eff6ff;border-color:#bfdbfe;">
-                <strong th:text="${lang == 'en' ? 'No country policy match — but 24-hour transit may still be relevant' : '没有找到该国家的对应政策，但24小时过境免签可能仍然适用'}"></strong>
-                <p th:text="${lang == 'en' ? 'The 24-hour visa-free transit policy is not limited to the 57-country 240-hour list. China applies a general 24-hour transit policy to nationals of all countries at open ports. You must be transiting to a third country or region, hold valid international travel documents and confirmed onward international travel, and normally remain within the port restricted area. If you need to leave that area, a temporary entry permit is required.' : '24小时过境免签并不等同于57国240小时名单。中国所有对外开放口岸对世界各国人员实施24小时过境免签，但必须是经中国前往第三国或地区，持有效国际旅行证件和已确定座位的国际联程客票，并且通常不得离开口岸限定区域。如需离开限定区域，应先申请临时入境许可。'}"></p>
-                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
-                    <a class="search-btn" th:href="@{/visa-guide(lang=${lang})}" style="display:inline-block;text-decoration:none;" th:text="${lang == 'en' ? 'Open China visa guide →' : '查看中国签证指南 →'}"></a>
+        </section>
+        <nav class="trip-shortcuts home-wrap" th:aria-label="${zh?'行程工具':'Plan a trip'}">
+            <a th:href="@{/articles/calculate-visafree-stay-days-china(lang=${lang})}+'#article-trip-tool'" data-action="article_calculator_jump">
+                <span class="tool-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-12 5 2 2 4-4"/></svg></span><span><strong th:text="${zh?'停留计算器':'Stay calculator'}"></strong>
+                <small th:text="${zh?'计算最晚离境日':'Calculate departure date'}"></small></span>
+            </a>
+            <a th:href="@{/transit-ports(lang=${lang})}" data-action="transit_ports_open">
+                <span class="tool-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M22 3q-1.4-1-3.6 1.1L14 8l-9-2-2 2 8 4-4.3 5-3.3-.5-1.5 1.6 4.6 1.5 1.6 3.2 1.5-1.4-.6-3.1 5-4.4 4.1 7.5 1.8-1.8-2-9.2L21 7q2-2 1-4Z"/></svg></span><span><strong th:text="${zh?'240小时过境':'240-hour transit'}"></strong>
+                <small th:text="${zh?'口岸与允许活动范围':'Ports and allowed areas'}"></small></span>
+            </a>
+            <a th:href="@{/cities(lang=${lang})}+'#visa-map'" data-action="city_map_view">
+                <span class="tool-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3V5Zm7-3v17m6-14v17"/></svg></span><span><strong th:text="${zh?'城市地图':'City map'}"></strong>
+                <small th:text="${zh?'按护照筛选城市':'Filter by passport'}"></small></span>
+            </a>
+            <a th:href="@{/cities(lang=${lang})}+'#routes'" data-action="itinerary_list">
+                <span class="tool-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="5" cy="18.5" r="2.5"/><path d="M7.5 18.5h10a3 3 0 0 0 0-6H6.8a3.4 3.4 0 0 1 0-6.8h3M21 5c0 2.5-4.2 6.5-4.2 6.5S12.5 7.5 12.5 5A4.3 4.3 0 0 1 21 5Z"/><circle cx="16.8" cy="5" r="1"/></svg></span><span><strong th:text="${zh?'跨城行程':'Multi-city trips'}"></strong>
+                <small th:text="${zh?'比较'+@cityGuideService.routes().size()+'条路线':'Compare '+@cityGuideService.routes().size()+' itineraries'}"></small></span>
+            </a>
+        </nav>
+    </th:block>
+    <div class="home-wrap home-content">
+        <section class="city-feature" th:unless="${searched}" aria-labelledby="city-feature-title">
+            <div class="home-section-head">
+                <h2 id="city-feature-title" th:text="${zh?'探索中国城市':'Explore China by city'}"></h2>
+                <a th:href="@{/cities(lang=${lang})}" th:text="${zh?'全部'+@cityGuideService.all().size()+'城 →':'All '+@cityGuideService.all().size()+' cities →'}"></a>
+            </div>
+            <div class="city-deck">
+                <a class="city-card" th:each="item:${featuredCities}" th:with="c=${@cityGuideService.find(item.slug)}"
+                   th:href="@{/city/{slug}(slug=${c.slug},lang=${lang})}" data-action="city_open" th:attr="data-city=${c.slug}">
+                    <img th:src="@{/cities/{slug}-card.webp(slug=${c.slug})}" th:alt="${c.cover.alt(lang)}" width="576" height="320" loading="lazy" decoding="async">
+                    <div class="city-caption">
+                        <div><strong th:text="${c.display(lang)}"></strong><small th:text="${zh?item.zh:item.en}"></small></div>
+                        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></svg>
+                    </div>
+                </a>
+            </div>
+            <div class="more-destinations">
+                <span th:text="${zh?'更多目的地':'More destinations'}"></span>
+                <a th:each="slug:${ {'chongqing','hangzhou','xian','guangzhou'} }" th:href="@{/city/{slug}(slug=${slug},lang=${lang})}"
+                   data-action="city_open" th:attr="data-city=${slug}" th:text="${@cityGuideService.find(slug).display(lang)}"></a>
+            </div>
+        </section>
+        <h1 class="title" th:if="${searched}" th:text="${lang=='en'?'Find a passport guide':'查找护照指南'}"></h1>
+        <a th:if="${searched}" class="back-to-checker" th:href="@{/(lang=${lang})}+'#trip-start-title'" th:text="${lang=='en'?'← Back to the passport checker':'← 返回护照查询'}"></a>
+        <section class="section" th:if="${!searched and featuredCountries!=null}" aria-labelledby="featured-countries-title">
+            <h2 id="featured-countries-title" th:text="${lang=='en'?'Passport guides for visiting China':'按护照国籍查看来华指南'}"></h2>
+            <div class="grid"><a class="card" th:each="c:${featuredCountries}" th:href="@{/country/{code}(code=${c.code},lang=${lang})}" data-action="home_country_open" th:attr="data-country-code=${c.code}"><span class="country-flag fi" th:classappend="${'fi-' + @countryFlagService.iso2Code(c.code)}" aria-hidden="true"></span><strong th:text="${zh?c.nameZh:c.name}"></strong><span aria-hidden="true"> →</span></a></div>
+        </section>
+        <form method="get" class="search-box" role="search">
+            <input type="hidden" name="lang" th:value="${lang}">
+            <input type="text" name="keyword" class="search-input" th:placeholder="${lang == 'en' ? 'Search by country or code' : '搜索国家名称或代码...'}" th:attr="aria-label=${lang == 'en' ? 'Search country name or code' : '搜索国家名称或代码'}" th:value="${keyword}">
+            <button class="search-btn" type="submit" th:text="${lang == 'en' ? 'Search' : '搜索'}"></button>
+        </form>
+
+        <div th:if="${searched}">
+            <h2 class="title" th:text="${lang == 'en' ? 'Search Results' : '搜索结果'}"></h2>
+            <div class="section" th:if="${searchHasResults}">
+                <p class="subtitle" th:text="${lang == 'en' ? 'Open a country guide to compare all available routes, run the eligibility checker, and then review the exact policy.' : '进入国家指南后，可先比较所有可用路径，再使用资格检查器，最后查看对应政策详情。'}"></p>
+                <div class="grid">
+                    <a class="card search-country-card" th:each="country : ${searchCountryResults}" th:href="@{/country/{code}(code=${country.code},lang=${lang})}">
+                        <div class="country-link">
+                            <span class="country-flag fi" th:classappend="${'fi-' + @countryFlagService.iso2Code(country.code)}" aria-hidden="true"></span>
+                            <span class="country-name" th:text="${lang == 'en' ? country.name : country.nameZh}"></span>
+                        </div>
+                        <div class="search-summary" th:text="${lang == 'en' ? 'Available China entry options:' : '可用中国入境政策：'}"></div>
+                        <div class="route-tags">
+                            <span th:each="t : ${country.routeTypes}" class="route-tag" th:text="${t=='unilateral'?(lang=='en'?'Direct visa-free':'直接免签'):t=='mutual'?(lang=='en'?'Mutual exemption':'互免签证'):t=='transit'?(lang=='en'?'240-hour transit':'240小时过境免签'):(lang=='en'?'Hainan 30-day':'海南30天免签')}"></span>
+                        </div>
+                        <div class="search-action" th:text="${lang == 'en' ? 'View full rules and eligibility →' : '查看完整规则和资格要求 →'}"></div>
+                    </a>
+                </div>
+            </div>
+            <div class="section" th:if="${!searchHasResults}">
+                <div class="alert-block" style="background:#eff6ff;border-color:#bfdbfe;">
+                    <strong th:text="${lang == 'en' ? 'No country policy match — but 24-hour transit may still be relevant' : '没有找到该国家的对应政策，但24小时过境免签可能仍然适用'}"></strong>
+                    <p th:text="${lang == 'en' ? 'The 24-hour visa-free transit policy is not limited to the 57-country 240-hour list. China applies a general 24-hour transit policy to nationals of all countries at open ports. You must be transiting to a third country or region, hold valid international travel documents and confirmed onward international travel, and normally remain within the port restricted area. If you need to leave that area, a temporary entry permit is required.' : '24小时过境免签并不等同于57国240小时名单。中国所有对外开放口岸对世界各国人员实施24小时过境免签，但必须是经中国前往第三国或地区，持有效国际旅行证件和已确定座位的国际联程客票，并且通常不得离开口岸限定区域。如需离开限定区域，应先申请临时入境许可。'}"></p>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+                        <a th:href="@{/transit-check(lang=${lang})}" class="search-btn" th:text="${lang=='en'?'Check my 24-hour connection':'核对24小时过境'}"></a>
+                        <a class="search-btn" th:href="@{/visa-guide(lang=${lang})}" style="display:inline-block;text-decoration:none;" th:text="${lang == 'en' ? 'Open China visa guide →' : '查看中国签证指南 →'}"></a>
+                    </div>
                 </div>
             </div>
         </div>
+
+        <section class="section" th:if="${!searched}" aria-labelledby="localized-guides">
+            <h2 id="localized-guides" th:text="${lang=='en'?'China visa guides by passport and language':'按护照和语言查看来华签证指南'}"></h2>
+            <div class="grid">
+                <a class="card" th:each="guide : ${@countryGuideService.all()}" th:href="@{${guide.path}}" th:lang="${guide.language}"
+                   th:hreflang="${guide.language}" th:text="${guide.labels.heading}"></a>
+            </div>
+        </section>
+        <th:block th:unless="${searched}">
+            <section class="section" aria-labelledby="home-itineraries">
+                <div class="home-section-head">
+                    <h2 id="home-itineraries" th:text="${zh?'跨城旅行路线':'Multi-city itineraries'}"></h2>
+                    <a th:href="@{/cities(lang=${lang})}+'#routes'" data-action="itinerary_list" th:text="${zh?'比较路线 →':'Compare trips →'}"></a>
+                </div>
+                <div class="trip-list">
+                    <a th:each="plan:${@cityGuideService.routes()}" th:href="@{/routes/{slug}(slug=${plan.slug},lang=${lang})}"
+                       data-action="itinerary_open" th:attr="data-route=${plan.slug}">
+                        <span th:text="${plan.days+(zh?'天':' days')}"></span>
+                        <strong th:text="${plan.title(lang)}"></strong>
+                    </a>
+                </div>
+            </section>
+            <nav id="policies" class="policy-links" th:aria-label="${zh?'政策分类':'Policy sections'}">
+                <a href="#unilateral" th:text="${zh?'单方面免签':'Unilateral visa exemption'}"></a>
+                <a href="#mutual" th:text="${zh?'互免签证':'Mutual exemption'}"></a>
+                <a href="#transit" th:text="${zh?'240小时过境':'240-hour transit'}"></a>
+                <a href="#hainan" th:text="${zh?'海南30天免签':'Hainan 30-day exemption'}"></a>
+                <a href="#group-visa-free" th:text="${zh?'旅游团区域免签':'Tour groups'}"></a>
+            </nav>
+            <div class="section compare-section"><h2 id="comparison" class="title" th:text="${lang == 'en' ? compareTableTitle : compareTableTitleZh}"></h2>
+                <div class="policy-comparison">
+                    <section th:each="i:${#numbers.sequence(1,4)}">
+                        <h3 th:text="${compareRows[0]['col'+i+(lang=='en'?'':'Zh')]}"></h3>
+                        <dl th:each="row,step:${compareRows}" th:unless="${step.first}">
+                            <dt th:text="${lang=='en'?row.label:row.labelZh}"></dt>
+                            <dd th:text="${row['col'+i+(lang=='en'?'':'Zh')]}"></dd>
+                        </dl>
+                    </section>
+                </div>
+            </div>
+            <details id="unilateral" class="policy-list">
+                <summary><h2 class="title" th:text="${lang == 'en' ? unilateralTitle : unilateralTitleZh}"></h2></summary>
+                <p class="subtitle" th:text="${lang == 'en' ? unilateralDesc : unilateralDescZh}"></p><div th:each="c : ${continents}"><h3 th:text="${lang == 'en' ? c.name : c.nameZh}"></h3><div class="grid"><div class="card" th:each="country : ${c.countries}"><a class="country-link" th:href="@{/country/{code}/{type}(code=${@countryCodeResolver.routeCode(@countryCodeResolver.policyKey(country.code))},type='unilateral',lang=${lang})}"><span class="country-flag fi" th:classappend="${'fi-' + @countryFlagService.iso2Code(country.code)}" aria-hidden="true"></span><span class="country-name" th:text="${lang == 'en' ? country.name : country.nameZh}"></span></a></div></div></div>
+            </details>
+            <details id="mutual" class="policy-list">
+                <summary><h2 class="title" th:text="${lang == 'en' ? mutualTitle : mutualTitleZh}"></h2></summary>
+                <p class="subtitle" th:text="${lang == 'en' ? mutualDesc : mutualDescZh}"></p><div th:each="cont : ${mutualContinents}"><h3 th:text="${lang == 'en' ? cont.name : cont.nameZh}"></h3><div class="grid"><div class="card" th:each="c : ${cont.countries}"><a class="country-link" th:href="@{/country/{code}/{type}(code=${@countryCodeResolver.routeCode(@countryCodeResolver.policyKey(c.code))},type='mutual',lang=${lang})}"><span class="country-flag fi" th:classappend="${'fi-' + @countryFlagService.iso2Code(c.code)}" aria-hidden="true"></span><span class="country-name" th:text="${lang == 'en' ? c.name : c.nameZh}"></span></a></div></div></div>
+            </details>
+            <details id="transit" class="policy-list">
+                <summary><h2 class="title" th:text="${lang == 'en' ? transitTitle : transitTitleZh}"></h2></summary>
+                <p class="subtitle" th:text="${lang == 'en' ? transitDesc : transitDescZh}"></p><p><a th:href="@{/transit-ports(lang=${lang})}" th:text="${lang=='en'?'Look up ports and permitted areas':'查询适用口岸和活动区域'}"></a> · <a th:href="@{/transit-check(lang=${lang})}" data-action="transit_checker_open" th:text="${lang=='en'?'Check a 24-hour connection':'检查24小时过境'}"></a></p><div class="alert-block" style="margin:12px 0 18px;background:#eff6ff;border-color:#bfdbfe;"><strong th:text="${lang == 'en' ? 'Important: 24-hour transit is different from the 240-hour list' : '重要：24小时过境免签与240小时名单不同'}"></strong><p th:text="${lang == 'en' ? 'China applies a general 24-hour visa-free transit policy to nationals of all countries at open ports. It is for transit to a third country or region and normally requires valid international travel documents, confirmed onward international travel and staying within the port restricted area. The 240-hour policy shown below is a separate, country-limited route.' : '中国所有对外开放口岸对世界各国人员实施24小时过境免签，但它要求经中国前往第三国或地区，并满足有效国际旅行证件、已确定座位的国际联程客票及口岸限定区域等条件。下面列出的240小时过境免签则是另一项仅适用于特定国家的政策。'}"></p></div><div th:each="cont : ${transitContinents}"><h3 th:text="${lang == 'en' ? cont.name : cont.nameZh}"></h3><div class="grid"><div class="card" th:each="c : ${cont.countries}"><a class="country-link" th:href="@{/country/{code}/{type}(code=${@countryCodeResolver.routeCode(@countryCodeResolver.policyKey(c.code))},type='transit',lang=${lang})}"><span class="country-flag fi" th:classappend="${'fi-' + @countryFlagService.iso2Code(c.code)}" aria-hidden="true"></span><span class="country-name" th:text="${lang == 'en' ? c.name : c.nameZh}"></span></a></div></div></div><div class="policy" th:each="p : ${policies}"><h3 th:text="${lang == 'en' ? p.title : p.titleZh}"></h3><p th:text="${lang == 'en' ? p.content : p.contentZh}"></p></div>
+            </details>
+            <details id="hainan" class="policy-list">
+                <summary><h2 class="title" th:text="${lang == 'en' ? hainanTitle : hainanTitleZh}"></h2></summary>
+                <p class="subtitle" th:text="${lang == 'en' ? hainanDesc : hainanDescZh}"></p>
+                <p th:text="${lang=='en'?'From February 1, 2027, you may also connect through Guangzhou Baiyun International Airport. Each transfer is limited to 24 hours within Guangzhou.':'自2027年2月1日起，可经广州白云国际机场中转入出境，每次中转不超过24小时，期间限在广州市内活动。'}"></p>
+                <p><a th:href="@{/articles/hainan-visa-free-30-days-guangzhou-transfer(lang=${lang})}" th:text="${lang=='en'?'New passports, transfer examples and stay limits':'新增国籍、中转示例与停留限制'}"></a> · <a th:href="${hainanNoticeUrl}" th:text="${lang=='en'?'NIA announcement and list of 81 countries':'国家移民管理局公告及81国名单'}"></a></p>
+                <div th:each="cont : ${hainanContinents}"><h3 th:text="${lang == 'en' ? cont.name : cont.nameZh}"></h3><div class="grid"><div class="card" th:each="c : ${cont.countries}"><a class="country-link" th:href="@{/country/{code}/{type}(code=${@countryCodeResolver.routeCode(@countryCodeResolver.policyKey(c.code))},type='hainan',lang=${lang})}"><span class="country-flag fi" th:classappend="${'fi-' + @countryFlagService.iso2Code(c.code)}" aria-hidden="true"></span><span class="country-name" th:text="${lang == 'en' ? c.name : c.nameZh}"></span><span class="country-days" th:text="|30d|"></span></a></div></div></div>
+            </details>
+            <details id="group-visa-free" class="policy-list">
+                <summary><h2 class="title" th:text="${zh?'旅游团区域免签':'Regional visa exemptions for tour groups'}"></h2></summary>
+                <p th:text="${lang=='en'?'These options require an eligible group and travel agency. Check the itinerary, ports and activity area for your route.':'这些政策适用于符合条件的旅游团和旅行社。请按所选路径核对行程、口岸和活动范围。'}"></p>
+                <ul>
+                    <li th:each="route : ${regionalGroupPolicies}">
+                        <a th:href="@{/articles/{id}(id=${route.article},lang=${lang})}" th:text="${lang=='en'?route.en:route.zh}"></a>
+                    </li>
+                </ul>
+                <p><a href="https://www.nia.gov.cn/n741440/n741577/c1699641/content.html" th:text="${lang=='en'?'NIA regional visa exemption policies':'国家移民管理局区域性入境免签政策'}"></a></p>
+            </details>
+        </th:block>
+        <section class="section" id="travel-tips" th:if="${!searched and taskGuides!=null}" aria-labelledby="practical-questions">
+            <h2 id="practical-questions" th:text="${lang=='en'?'Travel essentials':'来华旅行实用指南'}"></h2>
+            <div class="grid"><a class="card" th:each="g:${taskGuides}" th:href="@{/articles/{id}(id=${g.id},lang=${lang})}" data-action="home_guide_open" th:text="${lang=='en'?g.titleEn:g.titleZh}"></a></div>
+        </section>
+        <th:block th:unless="${searched}">
+            <div class="section faq-section" id="questions"><h2 class="title" th:text="${lang == 'en' ? 'Frequently Asked Questions' : '常见问题'}"></h2><div class="faq-items"><details class="faq-item" th:each="item : ${faqs}"><summary class="faq-q"><span th:text="${lang == 'en' ? item.q : item.qZh}"></span><span class="faq-toggle" aria-hidden="true">+</span></summary><div class="faq-a"><div th:text="${lang == 'en' ? item.a : item.aZh}"></div></div></details></div></div>
+            <section class="home-sources" aria-labelledby="verification-title">
+                <h2 id="verification-title" th:text="${zh?'政策来源与核验':'Sources and verification'}"></h2>
+                <div class="intro-block"><p class="last-review" th:text="${lang=='en'?lastUpdate:lastUpdateZh}"></p><p th:text="${lang == 'en' ? introPara1 : introPara1Zh}"></p><p th:text="${lang == 'en' ? introPara2 : introPara2Zh}"></p></div>
+                <a class="repeat-check" th:href="@{/articles/china-visafree-multiple-entry-rules(lang=${lang})}" data-action="repeat_entry_open" th:text="${lang=='en'?'Can I enter again?':'再次入境怎么算？'}"></a>
+                <div class="alert-block expiry-block">
+                    <strong th:text="${lang == 'en' ? '⚠️ Policy Expiry Reminder' : '⚠️ 政策到期提醒'}"></strong>
+                    <p th:text="${lang == 'en' ? expiryNote : expiryNoteZh}"></p>
+                    <a th:href="${expiryNoticeUrl}" th:text="${lang == 'en' ? 'Official extension notice' : '官方延期公告'}"></a>
+                </div>
+                <a th:href="@{/about(lang=${lang})}" th:text="${zh?'查阅官方来源与核验方法 →':'View official sources and verification process →'}"></a>
+                <a href="#trip-start-title" th:text="${zh?'返回护照查询 ↑':'Back to the passport checker ↑'}"></a>
+            </section>
+        </th:block>
     </div>
-
-    <section class="section" th:if="${!searched}" aria-labelledby="localized-guides">
-        <h2 id="localized-guides" th:text="${lang=='en'?'China visa guides by passport and language':'按护照和语言查看来华签证指南'}"></h2>
-        <div class="grid">
-            <a class="card" th:each="guide : ${@countryGuideService.all()}" th:href="@{${guide.path}}" th:lang="${guide.language}"
-               th:hreflang="${guide.language}" th:text="${guide.labels.heading}"></a>
-        </div>
-    </section>
-    <section class="section" th:if="${!searched and taskGuides!=null}" aria-labelledby="practical-questions">
-        <h2 id="practical-questions" th:text="${lang=='en'?'Plan the next step':'继续准备你的行程'}"></h2>
-        <div class="grid"><a class="card" th:each="g:${taskGuides}" th:href="@{/articles/{id}(id=${g.id},lang=${lang})}" data-action="home_guide_open" th:text="${lang=='en'?g.titleEn:g.titleZh}"></a></div>
-    </section>
-    <div th:if="${!searched}">
-        <div class="intro-block"><p th:text="${lang == 'en' ? introPara1 : introPara1Zh}"></p><p th:text="${lang == 'en' ? introPara2 : introPara2Zh}"></p></div>
-        <div class="alert-block expiry-block">
-            <strong th:text="${lang == 'en' ? '⚠️ Policy Expiry Reminder' : '⚠️ 政策到期提醒'}"></strong>
-            <p th:text="${lang == 'en' ? expiryNote : expiryNoteZh}"></p>
-            <a th:href="${expiryNoticeUrl}" th:text="${lang == 'en' ? 'Official extension notice' : '官方延期公告'}"></a>
-        </div>
-        <div class="section compare-section"><h2 class="title" th:text="${lang == 'en' ? compareTableTitle : compareTableTitleZh}"></h2><div class="table-wrap"><table class="policy-table"><tbody><tr th:each="row : ${compareRows}"><td th:text="${lang == 'en' ? row.label : row.labelZh}"></td><td th:text="${lang == 'en' ? row.col1 : row.col1Zh}"></td><td th:text="${lang == 'en' ? row.col2 : row.col2Zh}"></td><td th:text="${lang == 'en' ? row.col3 : row.col3Zh}"></td><td th:text="${lang == 'en' ? row.col4 : row.col4Zh}"></td></tr></tbody></table></div></div>
-        <div class="section faq-section"><h2 class="title" th:text="${lang == 'en' ? 'Frequently Asked Questions' : '常见问题'}"></h2><div class="faq-items"><details class="faq-item" th:each="item : ${faqs}"><summary class="faq-q"><span th:text="${lang == 'en' ? item.q : item.qZh}"></span><span class="faq-toggle" aria-hidden="true">+</span></summary><div class="faq-a"><div th:text="${lang == 'en' ? item.a : item.aZh}"></div></div></details></div></div>
-    </div>
-
-    <div id="unilateral" class="section" th:if="${!searched}"><h2 class="title" th:text="${lang == 'en' ? unilateralTitle : unilateralTitleZh}"></h2><p class="subtitle" th:text="${lang == 'en' ? unilateralDesc : unilateralDescZh}"></p><div th:each="c : ${continents}"><h3 th:text="${lang == 'en' ? c.name : c.nameZh}"></h3><div class="grid"><div class="card" th:each="country : ${c.countries}"><a class="country-link" th:href="@{/country/{code}/{type}(code=${@countryCodeResolver.routeCode(@countryCodeResolver.policyKey(country.code))},type='unilateral',lang=${lang})}"><span class="country-flag fi" th:classappend="${'fi-' + @countryFlagService.iso2Code(country.code)}" aria-hidden="true"></span><span class="country-name" th:text="${lang == 'en' ? country.name : country.nameZh}"></span></a></div></div></div></div>
-
-    <div id="mutual" class="section" th:if="${!searched}"><h2 class="title" th:text="${lang == 'en' ? mutualTitle : mutualTitleZh}"></h2><p class="subtitle" th:text="${lang == 'en' ? mutualDesc : mutualDescZh}"></p><div th:each="cont : ${mutualContinents}"><h3 th:text="${lang == 'en' ? cont.name : cont.nameZh}"></h3><div class="grid"><div class="card" th:each="c : ${cont.countries}"><a class="country-link" th:href="@{/country/{code}/{type}(code=${@countryCodeResolver.routeCode(@countryCodeResolver.policyKey(c.code))},type='mutual',lang=${lang})}"><span class="country-flag fi" th:classappend="${'fi-' + @countryFlagService.iso2Code(c.code)}" aria-hidden="true"></span><span class="country-name" th:text="${lang == 'en' ? c.name : c.nameZh}"></span></a></div></div></div></div>
-
-    <div id="transit" class="section" th:if="${!searched}"><h2 class="title" th:text="${lang == 'en' ? transitTitle : transitTitleZh}"></h2><p class="subtitle" th:text="${lang == 'en' ? transitDesc : transitDescZh}"></p><p><a th:href="@{/transit-ports(lang=${lang})}" th:text="${lang=='en'?'Look up ports and permitted areas':'查询适用口岸和活动区域'}"></a></p><div class="alert-block" style="margin:12px 0 18px;background:#eff6ff;border-color:#bfdbfe;"><strong th:text="${lang == 'en' ? 'Important: 24-hour transit is different from the 240-hour list' : '重要：24小时过境免签与240小时名单不同'}"></strong><p th:text="${lang == 'en' ? 'China applies a general 24-hour visa-free transit policy to nationals of all countries at open ports. It is for transit to a third country or region and normally requires valid international travel documents, confirmed onward international travel and staying within the port restricted area. The 240-hour policy shown below is a separate, country-limited route.' : '中国所有对外开放口岸对世界各国人员实施24小时过境免签，但它要求经中国前往第三国或地区，并满足有效国际旅行证件、已确定座位的国际联程客票及口岸限定区域等条件。下面列出的240小时过境免签则是另一项仅适用于特定国家的政策。'}"></p></div><div th:each="cont : ${transitContinents}"><h3 th:text="${lang == 'en' ? cont.name : cont.nameZh}"></h3><div class="grid"><div class="card" th:each="c : ${cont.countries}"><a class="country-link" th:href="@{/country/{code}/{type}(code=${@countryCodeResolver.routeCode(@countryCodeResolver.policyKey(c.code))},type='transit',lang=${lang})}"><span class="country-flag fi" th:classappend="${'fi-' + @countryFlagService.iso2Code(c.code)}" aria-hidden="true"></span><span class="country-name" th:text="${lang == 'en' ? c.name : c.nameZh}"></span></a></div></div></div><div class="policy" th:each="p : ${policies}"><h3 th:text="${lang == 'en' ? p.title : p.titleZh}"></h3><p th:text="${lang == 'en' ? p.content : p.contentZh}"></p></div></div>
-    <div id="hainan" class="section" th:if="${!searched}"><h2 class="title" th:text="${lang == 'en' ? hainanTitle : hainanTitleZh}"></h2><p class="subtitle" th:text="${lang == 'en' ? hainanDesc : hainanDescZh}"></p>
-        <p th:text="${lang=='en'?'From February 1, 2027, you may also connect through Guangzhou Baiyun International Airport. Each transfer is limited to 24 hours within Guangzhou.':'自2027年2月1日起，可经广州白云国际机场中转入出境，每次中转不超过24小时，期间限在广州市内活动。'}"></p>
-        <p><a th:href="@{/articles/hainan-visa-free-30-days-guangzhou-transfer(lang=${lang})}" th:text="${lang=='en'?'New passports, transfer examples and stay limits':'新增国籍、中转示例与停留限制'}"></a> · <a th:href="${hainanNoticeUrl}" th:text="${lang=='en'?'NIA announcement and list of 81 countries':'国家移民管理局公告及81国名单'}"></a></p>
-        <div th:each="cont : ${hainanContinents}"><h3 th:text="${lang == 'en' ? cont.name : cont.nameZh}"></h3><div class="grid"><div class="card" th:each="c : ${cont.countries}"><a class="country-link" th:href="@{/country/{code}/{type}(code=${@countryCodeResolver.routeCode(@countryCodeResolver.policyKey(c.code))},type='hainan',lang=${lang})}"><span class="country-flag fi" th:classappend="${'fi-' + @countryFlagService.iso2Code(c.code)}" aria-hidden="true"></span><span class="country-name" th:text="${lang == 'en' ? c.name : c.nameZh}"></span><span class="country-days" th:text="|30d|"></span></a></div></div></div></div>
-    <section id="group-visa-free" class="section" th:if="${!searched}">
-        <h2 class="title" th:text="${lang=='en'?'Regional visa exemptions for tour groups':'旅游团区域免签'}"></h2>
-        <p th:text="${lang=='en'?'These options require an eligible group and travel agency. Check the itinerary, ports and activity area for your route.':'这些政策适用于符合条件的旅游团和旅行社。请按所选路径核对行程、口岸和活动范围。'}"></p>
-        <ul>
-            <li th:each="route : ${regionalGroupPolicies}">
-                <a th:href="@{/articles/{id}(id=${route.article},lang=${lang})}" th:text="${lang=='en'?route.en:route.zh}"></a>
-            </li>
-        </ul>
-        <p><a href="https://www.nia.gov.cn/n741440/n741577/c1699641/content.html" th:text="${lang=='en'?'NIA regional visa exemption policies':'国家移民管理局区域性入境免签政策'}"></a></p>
-    </section>
-</div>
+</main>
+<script src="/js/home.js?v=20261226c" defer th:unless="${searched}"></script>
 <div th:replace="~{common/footer :: footer}"></div>
 </body>
 </html>

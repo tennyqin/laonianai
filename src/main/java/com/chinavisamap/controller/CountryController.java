@@ -309,26 +309,29 @@ public class CountryController {
     }
 
     private String buildCountryDecisionText(CountryDetail country, List<String> types, String lang) {
-        int count = types.size();
-        String n = "en".equals(lang) ? country.getName() : country.getNameZh();
-        boolean direct = hasDirectVisaFreeRoute(types, country.getCode());
+        boolean zh = "zh".equals(lang);
+        String n = zh ? country.getNameZh() : country.getName();
         if (types.equals(Collections.singletonList("hainan"))) {
-            return "en".equals(lang)
-                    ? "Ordinary passport holders from " + n + " may visit Hainan visa-free for up to 30 days. For travel elsewhere in mainland China, check whether you need a visa."
-                    : n + "普通护照持有人符合条件时可在海南免签停留最长30天。前往中国大陆其他地区，请另行核对签证要求。";
+            return zh ? n + "普通护照持有人符合条件时可在海南免签停留最长30天。前往中国大陆其他地区，请另行核对签证要求。"
+                    : "Ordinary passport holders from " + n + " may visit Hainan visa-free for up to 30 days. For travel elsewhere in mainland China, check whether you need a visa.";
         }
-        if ("en".equals(lang)) {
-            if (direct) return "A direct visa-free route is currently listed for " + n + ". Other entry routes are shown below where available.";
-            if (types.contains("transit") || types.contains("hainan")) {
-                return "This dataset does not confirm a general direct visa-free route for " + n + ". " + count + " special route" + (count == 1 ? " is" : "s are") + " shown below, including transit or regional entry where applicable.";
+        if (hasDirectVisaFreeRoute(types, country.getCode())) {
+            if (types.contains("mutual")) {
+                return zh ? n + "与中国签有互免协定。请按协定核对你的护照和行程。"
+                        : "A bilateral visa waiver may cover your visit. Check the agreement for your passport before booking.";
             }
-            return "There is no general direct visa-free entry route listed for " + n + ".";
+            return zh ? n + "目前有直接免签入境路径。" : "Your passport may qualify for visa-free entry to mainland China.";
         }
-        if (direct) return n + "目前有直接免签入境路径。其他可用入境路径见下方。";
-        if (types.contains("transit") || types.contains("hainan")) {
-            return n + "当前数据未确认一般性的直接免签入境路径，但下面列有 " + count + " 种特殊路径，包括适用时的过境或区域免签政策。";
+        if (types.contains("transit") && types.contains("hainan")) {
+            return zh ? "普通往返行程通常需要签证。前往第三地的过境行程或海南之旅可分别核对免签条件。"
+                    : "For a regular round trip to mainland China, you generally need a visa. Check the exceptions for onward transit or a trip to Hainan.";
         }
-        return n + "当前数据未确认一般性的直接免签入境路径。";
+        if (types.contains("transit")) {
+            return zh ? "普通往返行程通常需要签证。符合条件的第三地行程可核对240小时过境免签。"
+                    : "For a regular round trip, you generally need a visa. If you are travelling on to another country or region, check 240-hour transit.";
+        }
+        return zh ? "未确认一般免签。请核实计划入境日期和签证要求。"
+                : "No general waiver is confirmed here. Check the entry date and visa requirements for your trip.";
     }
 
     private String policyDecision(CountryDetail country, String type, CountryPolicy policy, boolean zh) {

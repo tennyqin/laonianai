@@ -51,6 +51,7 @@
         for (const caption of [t('Earlier entry','上次入境'),t('Earlier exit','上次离境')]) {
             const input = add(add(row, 'label', caption),'input','');
             input.type = 'date';
+            input.placeholder = 'YYYY-MM-DD';
             input.required = true;
             input.max = '2100-12-31';
         }
@@ -134,7 +135,7 @@
             if (active !== req) return;
             render(reply);
             result.focus({preventScroll:true});
-            result.scrollIntoView({block:'nearest'});
+            result.scrollIntoView({block:'start'});
             track('date_calculation_result',reply);
             if (['calculated','estimate'].includes(reply.status) && revision !== completed) {
                 completed = revision;

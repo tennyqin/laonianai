@@ -9,11 +9,11 @@
 <script type="application/ld+json" th:utext="${structuredData}"></script>
 <link rel="canonical" th:href="${canonicalUrl}">
 <link rel="alternate" th:each="link : ${hreflang}" th:hreflang="${link.key}" th:href="${link.value}">
-<link rel="stylesheet" href="/css/index.css?20261107-review">
-<link rel="stylesheet" href="/css/country-detail.css?20260906">
+<link rel="stylesheet" href="/css/index.css?v=20261226c">
+<link rel="stylesheet" href="/css/country-detail.css?v=20261226b">
 <link rel="stylesheet" href="/css/footer.css?20260906">
-<link rel="stylesheet" href="/css/stay.css?v=20261225" th:if="${code=='thailand' or code=='my'}">
-<link rel="icon" href="/favicon.ico" type="image/x-icon">
+<link rel="stylesheet" href="/css/stay.css?v=20261226b" th:if="${code=='thailand' or code=='my'}">
+
 <div th:replace="~{common/ga :: google-analytics}"></div>
 <style>
 .page{max-width:980px;margin:auto}.hero{padding:30px 26px;background:#fff;border:1px solid #d1fae5;border-radius:20px;margin:18px 0}.country-heading{display:flex;align-items:center;gap:12px}.country-flag{font-size:42px;line-height:1}.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#047857;font-weight:800}.hero h1{font-size:clamp(28px,4vw,42px);line-height:1.15;margin:8px 0 12px}.question{font-size:20px;font-weight:750;margin:0 0 8px}.answer,.intro,.muted{color:#64748b;line-height:1.7}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:20px}.stat{background:#f8fafc;border:1px solid #e5e7eb;border-radius:12px;padding:14px}.stat b{display:block;font-size:11px;color:#64748b;margin-bottom:5px}.stat span{font-weight:800}.box{background:#fff;border:1px solid #e5e7eb;border-radius:20px;padding:23px;margin:18px 0}.box h2{margin:0 0 6px}.checker-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:18px}.field label{display:block;font-size:13px;font-weight:750;color:#374151}.field select,.field input{width:100%;box-sizing:border-box;margin-top:7px;padding:12px;border:1px solid #d1d5db;border-radius:11px;background:#fff;font-size:14px}.help{font-size:12px;color:#64748b;line-height:1.5;margin-top:5px;display:block}.conditional{display:none}.check-btn{margin-top:17px;width:100%;border:0;border-radius:11px;padding:14px;background:#047857;color:#fff;font-weight:800;font-size:15px;cursor:pointer}.result{display:none;margin-top:17px;padding:18px;border-radius:14px;border:1px solid #d1d5db;background:#f8fafc}.result.ok{background:#ecfdf5;border-color:#a7f3d0}.result.warn{background:#fffbeb;border-color:#fde68a}.result.bad{background:#fef2f2;border-color:#fecaca}.transit24-tip{margin-top:14px;padding:13px 15px;border:1px solid #bfdbfe;background:#eff6ff;border-radius:12px;color:#1e3a8a;line-height:1.65;font-size:13px}.transit24-tip strong{display:block;margin-bottom:3px;color:#1d4ed8}.result-title{font-size:19px;font-weight:850;margin-bottom:6px}.result-text{color:#475569;line-height:1.7}.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.summary div{background:#fff;border:1px solid #e5e7eb;border-radius:9px;padding:10px;font-size:12px}.summary b{display:block;color:#64748b;font-size:10px;margin-bottom:3px}.links,.related{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.links a,.related a{padding:9px 12px;border:1px solid #d1d5db;border-radius:9px;background:#fff;color:#047857;text-decoration:none;font-weight:750;font-size:13px}.route-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:15px}.route{display:flex;flex-direction:column;min-height:165px;border:1px solid #dfe7e4;border-radius:16px;padding:18px;text-decoration:none;color:#1f2937;background:#fff}.route-icon{width:38px;height:38px;border-radius:11px;background:#ecfdf5;color:#047857;display:flex;align-items:center;justify-content:center;margin-bottom:12px}.route strong{font-size:18px;margin-bottom:7px}.route-meta{font-size:13px;color:#64748b;line-height:1.6}.route-cta{margin-top:auto;padding-top:13px;color:#047857;font-size:13px;font-weight:800}.faq details{border-top:1px solid #e5e7eb;padding:13px 0}.faq summary{cursor:pointer;font-weight:750}.source{font-size:12px;color:#64748b;line-height:1.6}@media(max-width:720px){.stats,.checker-grid,.summary{grid-template-columns:1fr}.hero,.box{padding:19px 16px}.country-flag{font-size:34px}}
@@ -21,13 +21,35 @@
 .decision-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;font-size:20px;font-weight:900;letter-spacing:.04em;margin:14px 0 8px}.decision-badge.yes{background:#dcfce7;color:#166534;border:1px solid #86efac}.decision-badge.no{background:#fee2e2;color:#b91c1c;border:1px solid #fca5a5}.decision-answer{margin:0 0 6px;color:#0f172a;font-size:17px;font-weight:800;line-height:1.55}.decision-note{margin:0;color:#475569;line-height:1.65}.route-answer{margin-top:16px;padding:15px 16px;border:1px solid #a7f3d0;background:#f0fdf4;border-radius:14px}.route-answer>strong{display:block;color:#065f46;font-size:15px;margin-bottom:9px}.route-check-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.route-check{display:block;padding:10px 11px;border-radius:10px;background:#fff;border:1px solid #bbf7d0;color:#047857;text-decoration:none;font-weight:750;line-height:1.45}.route-check:hover{border-color:#34d399}.route-jump{display:inline-block;margin-top:10px;color:#047857;font-size:13px;font-weight:750;text-decoration:none}.stat-link{text-decoration:none;color:#1f2937}.stat-link:hover{border-color:#86efac}.route-check:focus-visible,.route-jump:focus-visible,.stat-link:focus-visible{outline:3px solid rgba(16,185,129,.25);outline-offset:2px}@media(max-width:720px){.decision-badge{font-size:18px}.route-check-list{grid-template-columns:1fr}.route-answer{padding:13px}.route-check{min-height:44px;display:flex;align-items:center}}
 .result p{margin:10px 0;line-height:1.65}.result ul{padding-left:22px;margin:12px 0}.result h3{line-height:1.35}.check-btn:disabled{opacity:.6;cursor:wait}#eligibility-checker,#stay-calculator{scroll-margin-top:84px}
 #trip-form [hidden]{display:none}.trip-kind{padding:0;border:0;margin:16px 0 0;min-width:0}.trip-kind legend{font-weight:750}.trip-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;margin-top:8px}.trip-choices label,.checker-confirm{display:flex;align-items:flex-start;gap:10px;line-height:1.55}.trip-choices label{align-items:center;padding:10px 12px;min-height:44px;box-sizing:border-box;border:1px solid #d1d5db;border-radius:10px}.trip-choices label:has(input:checked){border-color:#047857;background:#ecfdf5}.trip-choices input,.checker-confirm input{width:auto;flex:none;margin:4px 0 0}.checker-confirm{align-self:end}.checker-follow-up{margin-top:16px}.checker-link{width:fit-content;min-height:44px;padding:6px 0;background:none;border:0;color:#047857;text-decoration:underline;font:inherit;text-align:left}.result .checker-link{margin-top:6px}#deadline-form .field{max-width:360px}#trip-form .field input,#trip-form .field select,#deadline-form .field input{max-width:100%;min-width:0;font-size:16px}
+body[data-page-kind="country"] .hero{text-align:left}
+.country-heading,.country-heading>div{width:100%}
+.hero .decision-badge{font-size:15px;letter-spacing:0;margin:6px 0 10px;font-weight:700}
+.hero .decision-badge.no{background:#edf4ff;color:#184e85;border-color:#bfd5ee}
+.hero .decision-answer{font-weight:650;color:#152c27}
+.hero .decision-note{margin-top:8px;color:#43525e}
+.hero .route-jump{font-size:15px;padding:6px 0}
+.hero .stats{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:12px}
+.hero .stat{padding:10px}
+.hero .stat b{font-size:13px;color:#45545f}
+#hainan-choice{margin-top:16px;color:#05573f;background:#f1faf5;padding:10px;border-radius:10px}
+#trip-form :is([type=radio],[type=checkbox]){width:18px;height:18px;accent-color:#047453}
+#trip-form .checker-grid>*{min-width:0}
+#trip-form .checker-confirm{padding:5px 0;cursor:pointer}
+#trip-form .checker-link,.trip-choices label{cursor:pointer}
+#trip-form .help,.box .help{font-size:14px;color:#475569}
+#trip-form .field label{font-size:15px}
+#eligibility-checker .help a{padding:5px 0;display:inline-block;margin-left:6px}
+#eligibility-checker .links a,.result .links a{padding:10px 12px;min-height:44px;display:inline-flex;align-items:center;box-sizing:border-box;font-size:15px;line-height:1.4}
+.result .links a:hover{text-decoration:underline}
+@media(max-width:640px){.hero .stats .stat span{font-size:15px}.hero .route-answer{padding:12px}.hero .stat b{letter-spacing:0}}
 </style>
+    <th:block th:replace="~{common/header :: styles}"></th:block>
 </head>
 <body data-page-kind="country" th:attr="data-country-code=${code}">
 <div th:replace="~{common/header :: site-header}"></div>
 <div class="container page" id="main-content" tabindex="-1" role="main">
 <div class="breadcrumb-wrap"><div class="breadcrumb"><a th:href="@{/(lang=${lang})}" th:text="${lang=='en'?'Home':'首页'}"></a><span class="sep">/</span><span class="current" th:text="${lang=='en'?detailCountry.name:detailCountry.nameZh}"></span></div></div>
-<section class="hero"><div class="country-heading"><span class="country-flag" aria-hidden="true" th:text="${countryFlag}">🌐</span><div><div class="eyebrow" th:text="${lang=='en'?'Visa-free & entry options':'免签及入境政策'}"></div><h1 th:text="${lang=='en'?countryIntent['homeHeroQuestionEn']:countryIntent['homeHeroQuestionZh']}"></h1></div></div><div class="decision-badge" th:classappend="${directDecisionYes?' yes':' no'}" th:text="${directDecisionYes?(lang=='en'?'Direct route listed':'列有直接路径'):(lang=='en'?'Check other routes / dates':'核对其他路径或日期')}"></div><p class="decision-answer" th:text="${countryDecisionAnswer}"></p><p class="decision-note" th:text="${countryDecisionText}"></p><p><a class="check-btn" href="#eligibility-checker" data-action="country_checker_open" style="display:inline-block;width:auto;text-decoration:none" th:text="${lang=='en'?'Check my dates and trip →':'核对我的日期和行程 →'}"></a></p><div class="route-answer"><strong th:text="${routeCountText}"></strong><div class="route-check-list"><a class="route-check" th:each="r:${routeChecks}" th:href="${r['url']}" th:text="${'✓ '+r['label']}"></a></div><a class="route-jump" href="#routes" th:text="${lang=='en'?'View entry routes ↓':'查看入境路径 ↓'}"></a></div><div class="stats"><a class="stat stat-link" href="#routes"><b th:text="${lang=='en'?'Entry routes':'入境路径'}"></b><span th:text="${availableTypes.size()}"></span></a><div class="stat"><b th:text="${lang=='en'?'Last verified':'最近核验'}"></b><span th:text="${lastVerified}">2026-09-13</span></div></div></section>
+<section class="hero"><div class="country-heading"><div><div class="eyebrow" th:text="${lang=='en'?'Visa-free & entry options':'免签及入境政策'}"></div><h1 th:text="${lang=='en'?countryIntent['homeHeroQuestionEn']:countryIntent['homeHeroQuestionZh']}"></h1></div></div><div class="decision-badge" th:classappend="${directDecisionYes?' yes':' no'}" th:text="${directDecisionYes?(lang=='en'?'Visa-free entry may apply':'可核对一般免签'):(lang=='en'?'Check special entry rules':'核对特殊入境条件')}"></div><p class="decision-answer" th:text="${countryDecisionAnswer}"></p><p class="decision-note" th:text="${countryDecisionText}"></p><p><a class="check-btn" href="#eligibility-checker" data-action="country_checker_open" style="display:inline-block;width:auto;text-decoration:none" th:text="${lang=='en'?'Check my dates and trip →':'核对我的日期和行程 →'}"></a></p><div class="route-answer"><strong th:text="${routeCountText}"></strong><div class="route-check-list"><a class="route-check" th:each="r:${routeChecks}" th:href="${r['url']}" th:text="${r['label']+' →'}"></a></div><a class="route-jump" href="#routes" th:text="${lang=='en'?'View entry routes ↓':'查看入境路径 ↓'}"></a></div><div class="stats"><a class="stat stat-link" href="#routes"><b th:text="${lang=='en'?'Entry routes':'入境路径'}"></b><span th:text="${availableTypes.size()}"></span></a><div class="stat"><b th:text="${lang=='en'?'Last verified':'最近核验'}"></b><span th:text="${lastVerified}">2026-09-13</span></div></div></section>
 <p class="help" th:if="${code=='philippines'}"><a th:href="@{/country/philippines/hainan(lang=${lang})}" data-action="next_step_click" data-route="hainan" th:text="${lang=='en'?'Flying from Manila to Sanya? Check the 30-day Hainan rules and Guangzhou transfer dates →':'从马尼拉去三亚？查看海南30天免签和广州中转生效日 →'}"></a></p>
 <section class="box" id="eligibility-checker">
     <p class="help" th:if="${localGuide != null}">
@@ -38,8 +60,9 @@
     <p class="intro" th:text="${lang=='en'?'Check the basic requirements for your trip. Immigration authorities make the final entry decision.':'核对你的行程是否符合入境基础条件。最终入境以边检决定为准。'}"></p>
     <p class="help">
         <span th:text="${(lang=='en'?'Passport nationality: ':'护照国籍：') + (lang=='en'?detailCountry.name:detailCountry.nameZh)}"></span>
-        <a th:href="@{/(lang=${lang})}" th:text="${lang=='en'?'Change nationality':'更换国籍'}"></a>
+        <a th:href="@{/(lang=${lang})}+'#trip-start-title'" th:text="${lang=='en'?'Change nationality':'更换国籍'}"></a>
     </p>
+    <p class="help"><a th:href="@{/cities(lang=${lang},country=${code})}+'#routes'" data-action="itinerary_list" th:text="${lang=='en'?'Visiting several cities? Compare routes with this passport →':'打算去多个城市？用此护照比较跨城路线 →'}"></a></p>
     <form id="trip-form" hidden>
         <fieldset class="trip-kind">
             <legend th:text="${lang=='en'?'What are your travel plans?':'你的行程是哪一种？'}"></legend>
@@ -49,9 +72,14 @@
                     <span th:text="${lang=='en'?'Visit China':'来中国停留'}"></span></label>
                 <label><input type="radio" name="tripType" value="transit" required
                               th:checked="${selectedEntryMode == 'transit24' or selectedEntryMode == 'transit240' or (selectedPurpose == 'transit' and selectedEntryMode != 'direct' and selectedEntryMode != 'hainan')}">
-                    <span th:text="${lang=='en'?'Connect through China':'经中国前往下一站'}"></span></label>
+                    <span th:text="${lang=='en'?'Transit to another country or region':'过境前往其他国家或地区'}"></span></label>
             </div>
         </fieldset>
+        <div id="hainan-choice" th:if="${availableTypes.contains('hainan')}" hidden>
+            <label class="checker-confirm"><input type="checkbox" id="regional-entry" th:checked="${selectedEntryMode=='hainan'}">
+                <span th:text="${lang=='en'?'Check the 30-day Hainan exemption for an island trip':'本次为海南行程，核对海南30天区域免签'}"></span>
+            </label>
+        </div>
         <div id="visit-fields" class="checker-grid" hidden>
             <div class="field">
                 <label for="purpose" th:text="${lang=='en'?'Main purpose':'来华事由'}"></label>
@@ -75,7 +103,7 @@
             </div>
             <div class="field">
                 <label for="entryDate" th:text="${lang=='en'?'Planned entry date (China time)':'计划入境日期（中国时间）'}"></label>
-                <input id="entryDate" type="date" required>
+                <input id="entryDate" type="date" placeholder="YYYY-MM-DD" required>
             </div>
             <div class="field" id="stay-days-field">
                 <label for="days" th:text="${lang=='en'?'Planned stay (whole days)':'计划停留（整数天）'}"></label>
@@ -84,11 +112,12 @@
             </div>
             <div class="field" id="departureDateField" hidden>
                 <label for="departureDate" th:text="${lang=='en'?'Planned departure date (China time)':'计划离境日期（中国时间）'}"></label>
-                <input id="departureDate" type="date" required>
+                <input id="departureDate" type="date" placeholder="YYYY-MM-DD" required>
             </div>
             <button type="button" class="checker-link" id="duration-toggle" aria-controls="stay-days-field departureDateField"></button>
         </div>
         <div id="connection-fields" class="checker-grid" hidden>
+            <p class="help" style="grid-column:1/-1" th:text="${lang=='en'?'Use local times in mainland China (UTC+8). Select the stops immediately before and after the mainland. For example, Tokyo → Shanghai → Seoul meets the onward-route test. A return to Tokyo does not.':'请填中国大陆当地时间（UTC+8），选择紧邻大陆的前后两站。例如东京 → 上海 → 首尔符合第三地要求，飞回东京则不符合。'}"></p>
             <div class="field">
                 <label for="origin" th:text="${lang=='en'?'Country or region immediately before mainland China':'进入中国大陆前的最后一站（国家或地区）'}"></label>
                 <select id="origin" required><option value="" th:text="${lang=='en'?'Select a country or region':'请选择国家或地区'}"></option><option th:each="place:${itineraryCountries}" th:value="${place['code']}" th:text="${place['name']}"></option></select>
@@ -99,11 +128,11 @@
             </div>
             <div class="field">
                 <label for="transitArrival" th:text="${lang=='en'?'Arrive in mainland China (China time)':'抵达中国大陆（中国时间）'}"></label>
-                <input id="transitArrival" type="datetime-local" required>
+                <input id="transitArrival" type="datetime-local" placeholder="YYYY-MM-DD HH:mm" required>
             </div>
             <div class="field">
                 <label for="transitDeparture" th:text="${lang=='en'?'Depart mainland China (China time)':'离开中国大陆（中国时间）'}"></label>
-                <input id="transitDeparture" type="datetime-local" required>
+                <input id="transitDeparture" type="datetime-local" placeholder="YYYY-MM-DD HH:mm" required>
             </div>
             <label class="checker-confirm"><input id="onward" type="checkbox">
                 <span th:text="${lang=='en'?'My international onward ticket has a confirmed date and seat.':'我的国际联程客票已确认后续日期和座位。'}"></span></label>
@@ -176,7 +205,7 @@
     <p class="intro" th:text="${lang=='en'?'Calculate the last day if you qualify for this nationality’s unilateral 30-day waiver and are granted the full stay on entry.':'适用于持本页国籍的普通护照、符合单方面30天免签条件，且入境时获准按完整期限停留的情况。'}"></p>
     <form id="deadline-form" hidden>
         <div class="field"><label for="deadline-entry-date" th:text="${lang=='en'?'Planned entry date (China time)':'计划入境日期（中国时间）'}"></label>
-            <input id="deadline-entry-date" type="date" required></div>
+            <input id="deadline-entry-date" type="date" placeholder="YYYY-MM-DD" required></div>
         <button id="calculate-btn" class="check-btn" type="submit" th:text="${lang=='en'?'Calculate latest departure':'计算最晚离境日'}"></button>
     </form>
     <noscript><p th:text="${lang=='en'?'Enable JavaScript to calculate a date.':'启用 JavaScript 后可计算离境日期。'}"></p></noscript>
@@ -206,13 +235,14 @@
     <h2 th:text="${lang=='en'?'Where can I go in China?':'可以去中国哪些城市？'}"></h2>
     <p class="help" th:text="${lang=='en'?'Compare local transit ports, travel areas and itinerary ideas for your passport.':'按本页护照核对目的地的过境口岸、活动区域和游览建议。'}"></p>
     <div class="related">
-        <a rel="nofollow" th:each="c : ${@cityGuideService.all()}" th:href="@{/city/{slug}(slug=${c.slug},lang=${lang},country=${code})}+'#entry'" th:text="${c.display(lang)}"></a>
+        <a rel="nofollow" data-action="city_open" th:attr="data-city=${c.slug}" th:each="c : ${@cityGuideService.all()}" th:href="@{/city/{slug}(slug=${c.slug},lang=${lang},country=${code})}+'#entry'" th:text="${c.display(lang)}"></a>
+        <a th:href="@{/cities(lang=${lang},country=${code})}+'#visa-map'" data-action="city_map_view" th:text="${lang=='en'?'Map for my passport →':'我的护照适用地图 →'}"></a>
         <a th:href="@{/cities(lang=${lang})}" th:text="${lang=='en'?'All cities →':'全部城市 →'}"></a>
     </div>
 </section>
 <section class="box"><p class="source"><strong th:text="${lang=='en'?'Official verification':'官方核验'}"></strong><br><a href="https://en.nia.gov.cn/" rel="noopener noreferrer" target="_blank">China National Immigration Administration (NIA)</a><br><span th:text="${lang=='en'?'Policy information can change. Recheck the official source before travel. Check the dated source for each route.':'政策可能变化，出行前请再次核对官方信息。各路径请查阅对应核验日期和来源。'}"></span></p></section>
 </div><div th:replace="~{common/footer :: footer}"></div>
 <script th:inline="javascript">window.ChinaVisaPage={code:/*[[${code}]]*/"",lang:/*[[${lang}]]*/"en",selectedEntryMode:/*[[${selectedEntryMode}]]*/"",longTransitListed:/*[[${availableTypes.contains('transit')}]]*/false};</script>
-<script th:src="@{/js/eligibility.js(v='20261225')}"></script>
+<script th:src="@{/js/eligibility.js(v='20261226b')}"></script>
 </body>
 </html>

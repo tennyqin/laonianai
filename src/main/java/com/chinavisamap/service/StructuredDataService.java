@@ -46,7 +46,8 @@ public class StructuredDataService {
         Map<String, Object> organization = new LinkedHashMap<>();
         organization.put("@type", "Organization");
         organization.put("@id", BASE_URL + "/#organization");
-        organization.put("name", "China Visa Free Guide");
+        organization.put("name", siteName);
+        organization.put("logo", BASE_URL + "/brand.svg");
         organization.put("url", BASE_URL + "/?lang=" + lang);
         items.add(organization);
 
@@ -204,12 +205,12 @@ public class StructuredDataService {
         if (tags instanceof List && !((List<?>) tags).isEmpty()) data.put("keywords", tags);
         Map<String, Object> author = new LinkedHashMap<>();
         author.put("@type", "Organization");
-        author.put("name", "China Visa Free Guide");
+        author.put("name", "ChinaVisaMap");
         author.put("url", BASE_URL);
         data.put("author", author);
         Map<String, Object> publisher = new LinkedHashMap<>();
         publisher.put("@type", "Organization");
-        publisher.put("name", "China Visa Free Guide");
+        publisher.put("name", "ChinaVisaMap");
         publisher.put("url", BASE_URL);
         data.put("publisher", publisher);
         Map<String, Object> mainEntity = new LinkedHashMap<>();

@@ -21,12 +21,12 @@
             box-shadow:0 2px 8px rgba(16,185,129,0.08);
         }
         .pagination-item.active{
-            background:#059669;
+            background:#047453;
             color:#fff;
-            border-color:#059669;
+            border-color:#047453;
         }
         .pagination-item.disabled{
-            color:#9CA3AF;
+            color:#566473;
             cursor:not-allowed;
             pointer-events:none;
         }
@@ -40,7 +40,7 @@
         }
         .article-date{
             font-size:13px;
-            color:#888;
+            color:#566473;
             margin:6px 0 10px;
         }
         .hero h1{
@@ -71,10 +71,10 @@
             color:#333;
         }
         .cat-tag:hover{
-            border-color:#059669;
+            border-color:#047453;
         }
         .cat-tag.active{
-            background:#059669;
+            background:#047453;
             color:#ffffff;
-            border-color:#059669;
+            border-color:#047453;
         }

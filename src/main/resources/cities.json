@@ -8,8 +8,8 @@
     "days": 3,
     "budget": "180–350",
     "source": "https://english.shanghai.gov.cn/en-Latest-WhatsNew/20261124/4aca2228b08a463c8dd110794cb5fb0d.html",
-    "next": "hangzhou",
-    "modified": "2026-12-25",
+    "next": "suzhou",
+    "modified": "2026-12-26",
     "stops": [
       {
         "name": "The Bund",
@@ -53,7 +53,11 @@
       "visitorQuestion": "Where can I photograph the skyline without an observation ticket?",
       "visitorAnswer": "The waterfront near the Bund’s historic Customs House faces the Pudong towers. Arrive before sunset and stay through blue hour. For a quieter angle on the old buildings, try the riverside in Pudong.",
       "seoTitle": "Shanghai Visa Requirements by Passport | PVG & SHA Transit",
-      "entryIntro": "Flying into Pudong (PVG) or Hongqiao (SHA)? Check your passport and onward route before adding a train to Hangzhou."
+      "entryIntro": "Flying into Pudong (PVG) or Hongqiao (SHA)? Check your passport and onward route before adding a train to Hangzhou.",
+      "transfer": "PVG → People’s Square · Metro 2, 70–90 min, ¥7–10. SHA T2 → centre, 35–55 min, ¥5–8.",
+      "booking": "Check Yu Garden admission separately from the surrounding bazaar. For Disneyland, match the booking ID to your passport.",
+      "diet": "Pork, wheat and sesame in pan-fried buns. Try scallion oil noodles after checking for lard.",
+      "pitfall": "Avoid a tight PVG–SHA transfer during the October holiday."
     },
     "zh": {
       "theme": "外滩入夜",
@@ -72,7 +76,11 @@
       "visitorQuestion": "哪里能免费拍天际线？",
       "visitorAnswer": "外滩海关大楼附近的江边正对浦东高楼。日落前到，等到华灯初上。在浦东滨江步道还可拍到对岸的历史建筑。",
       "seoTitle": "上海入境需要签证吗？浦东、虹桥过境与杭州联程",
-      "entryIntro": "从浦东（PVG）或虹桥（SHA）入境，还要坐高铁去杭州？先核对护照和离境路线。"
+      "entryIntro": "从浦东（PVG）或虹桥（SHA）入境，还要坐高铁去杭州？先核对护照和离境路线。",
+      "transfer": "浦东到人民广场地铁2号线约70–90分钟、7–10元。虹桥T2进城约35–55分钟、5–8元。",
+      "booking": "豫园门票与外围商城分开。迪士尼购票证件须与护照相符。",
+      "diet": "生煎常有猪肉、小麦与芝麻。葱油拌面先问是否用猪油。",
+      "pitfall": "国庆假期不要把浦东与虹桥换乘排得太紧。"
     },
     "cover": {
       "author": "yizhan08more",
@@ -102,7 +110,28 @@
         "name": "Jinling East Road Ferry",
         "nameZh": "金陵东路渡口"
       }
-    ]
+    ],
+    "gallery": [
+      {
+        "author": "broquitos",
+        "source": "https://www.needpix.com/photo/1030183/shanghai-skyscrapers-china-skyline-business-cityscape-shanghai-tower-building-downtown",
+        "en": "Faceted glass and steel in Shanghai",
+        "zh": "上海玻璃与金属立面"
+      },
+      {
+        "author": "Gintonic",
+        "source": "https://www.needpix.com/photo/941472/shanghai-shanghai-disneyland-china",
+        "en": "Shanghai Disney Resort entrance plaza",
+        "zh": "上海迪士尼度假区入口广场"
+      }
+    ],
+    "lon": 121.47,
+    "lat": 31.23,
+    "labelX": 641,
+    "labelY": 403,
+    "tone": "#195687",
+    "taxi": "上海邮政总局大楼",
+    "priceTier": 2
   },
   {
     "slug": "beijing",
@@ -114,7 +143,7 @@
     "budget": "160–320",
     "source": "https://intl.dpm.org.cn/visit.html",
     "next": "xian",
-    "modified": "2026-12-25",
+    "modified": "2026-12-26",
     "stops": [
       {
         "name": "Palace Museum",
@@ -158,7 +187,11 @@
       "visitorQuestion": "Which part of the Great Wall is best for a first visit?",
       "visitorAnswer": "Mutianyu has wooded ridges and lift options that save some climbing. Badaling has a high-speed rail station. Compare return connections before choosing. Both sections still involve steep steps and uneven surfaces.",
       "seoTitle": "Beijing Layover Visa Rules | PEK, PKX & Great Wall Trips",
-      "entryIntro": "Leaving PEK or PKX to see the Great Wall? On 24-hour transit you need a temporary entry permit to leave the restricted area."
+      "entryIntro": "Leaving PEK or PKX to see the Great Wall? On 24-hour transit you need a temporary entry permit to leave the restricted area.",
+      "transfer": "PEK → Dongzhimen express, 30–45 min, ¥25–30. PKX → Caoqiao express, 20–30 min, ¥35–50.",
+      "booking": "Book the Palace Museum online with your passport in advance. Check the separate Tian’anmen Square reservation if crossing it.",
+      "diet": "Duck wraps contain wheat and the sauce often contains soy. Ask for plain greens without oyster sauce.",
+      "pitfall": "A long layover still needs a return buffer for traffic at the Wall. Avoid peak holiday mornings."
     },
     "zh": {
       "theme": "故宫、胡同与长城",
@@ -177,7 +210,11 @@
       "visitorQuestion": "第一次去长城选哪一段？",
       "visitorAnswer": "慕田峪山林景色好，可用缆车节省部分体力。八达岭有高铁站。先比较回程交通，两段长城都有陡阶和不平整路面。",
       "seoTitle": "北京转机能去长城吗？首都、大兴机场过境免签指南",
-      "entryIntro": "首都（PEK）或大兴（PKX）转机想去长城？使用24小时过境免签离开口岸限定区域须先获临时入境许可。"
+      "entryIntro": "首都（PEK）或大兴（PKX）转机想去长城？使用24小时过境免签离开口岸限定区域须先获临时入境许可。",
+      "transfer": "首都机场快轨至东直门约30–45分钟、25–30元。大兴机场线至草桥约20–30分钟、35–50元。",
+      "booking": "故宫提前用护照网上预约。经过天安门广场另核预约。",
+      "diet": "烤鸭饼含小麦，酱料常含大豆。素菜可要求清炒不放蚝油。",
+      "pitfall": "长时间转机也得给长城回程留出堵车时间，避开节假日高峰。"
     },
     "cover": {
       "author": "Jack78",
@@ -207,7 +244,28 @@
         "name": "Beihai Park East Gate",
         "nameZh": "北海公园东门"
       }
-    ]
+    ],
+    "gallery": [
+      {
+        "author": "Jack78",
+        "source": "https://www.needpix.com/photo/584511/china-pekin-forbidden-city-beijing-architecture-beijing-roof",
+        "en": "Glazed figures along a palace roof",
+        "zh": "故宫屋脊琉璃走兽"
+      },
+      {
+        "author": "kira8055",
+        "source": "https://www.needpix.com/photo/330953/metro-rail-transit-beijing-subway-line-4-line-beijing",
+        "en": "Beijing subway platform",
+        "zh": "北京地铁站台"
+      }
+    ],
+    "lon": 116.4,
+    "lat": 39.9,
+    "labelX": 498,
+    "labelY": 211,
+    "tone": "#93382a",
+    "taxi": "景山公园南门",
+    "priceTier": 2
   },
   {
     "slug": "chongqing",
@@ -219,7 +277,7 @@
     "budget": "120–260",
     "source": "https://www.ichongqing.info/tourism/",
     "next": "chengdu",
-    "modified": "2026-12-25",
+    "modified": "2026-12-26",
     "stops": [
       {
         "name": "Hongya Cave",
@@ -263,7 +321,11 @@
       "visitorQuestion": "How do I get the Hongya Cave night photo?",
       "visitorAnswer": "For a wide view, leave Grand Theatre station and walk to the public riverside path. Use the signed viewpoints and check crowd controls. You can see the lit buildings without joining the queue inside.",
       "seoTitle": "Chongqing Visa & Transit Rules | CKG to Chengdu by Train",
-      "entryIntro": "Landing at Chongqing Jiangbei (CKG) and taking the train to Chengdu? Check both stops and your international exit port."
+      "entryIntro": "Landing at Chongqing Jiangbei (CKG) and taking the train to Chengdu? Check both stops and your international exit port.",
+      "transfer": "CKG → Zengjiayan · Line 10, 40–60 min, ¥5–9.",
+      "booking": "For a river cruise, confirm the exact pier on your ticket. Ask at the operator’s counter about passport tickets.",
+      "diet": "Hotpot often uses beef fat. Ask for a separate vegetable broth and check sesame and peanut dips.",
+      "pitfall": "Summer is hot. At Hongya Cave confirm the street level before calling a car."
     },
     "zh": {
       "theme": "两江之间的立体山城",
@@ -282,7 +344,11 @@
       "visitorQuestion": "怎么拍洪崖洞夜景？",
       "visitorAnswer": "想拍全景，可从大剧院站走到公共滨江步道，按现场导引选择观景点，留意人流管控。看灯光外景无需排队进楼。",
       "seoTitle": "重庆江北机场过境免签｜重庆到成都高铁行程",
-      "entryIntro": "从重庆江北机场（CKG）入境，再坐高铁去成都？核对两地活动范围和国际离境口岸。"
+      "entryIntro": "从重庆江北机场（CKG）入境，再坐高铁去成都？核对两地活动范围和国际离境口岸。",
+      "transfer": "江北机场至曾家岩地铁10号线约40–60分钟、5–9元。",
+      "booking": "两江游看准船票码头，持护照购票先询船公司柜台。",
+      "diet": "火锅常用牛油。可问独立素汤锅，注意芝麻和花生蘸料。",
+      "pitfall": "盛夏炎热。洪崖洞打车先看自己在哪一层。"
     },
     "cover": {
       "author": "Gaffey",
@@ -312,7 +378,28 @@
         "name": "Hongya Cave upper level",
         "nameZh": "洪崖洞沧白路入口"
       }
-    ]
+    ],
+    "gallery": [
+      {
+        "author": "frankzhang0711",
+        "source": "https://www.needpix.com/photo/1035352/chongqing-small-surface-china-chongqing-chongqing-noodles",
+        "en": "Chongqing noodles with chilli and scallions",
+        "zh": "撒上辣椒和葱花的重庆小面"
+      },
+      {
+        "author": "xiaosong",
+        "source": "https://www.needpix.com/photo/341434/chongqing-old-boat-riverside",
+        "en": "Working boats on the river",
+        "zh": "重庆江边的船只"
+      }
+    ],
+    "lon": 106.55,
+    "lat": 29.56,
+    "labelX": 112,
+    "labelY": 478,
+    "tone": "#9c4123",
+    "taxi": "李子坝站",
+    "priceTier": 0
   },
   {
     "slug": "chengdu",
@@ -324,7 +411,7 @@
     "budget": "120–260",
     "source": "https://www.panda.org.cn/en/service/ticket/",
     "next": "chongqing",
-    "modified": "2026-12-25",
+    "modified": "2026-12-26",
     "stops": [
       {
         "name": "Chengdu Panda Base",
@@ -368,7 +455,11 @@
       "visitorQuestion": "How do I improve my chances of seeing active pandas?",
       "visitorAnswer": "Choose a cool morning and head to the outdoor enclosures first. In hot weather check the indoor areas. Pandas sleep for hours, so leave time for more than one enclosure. Never tap the glass or use flash.",
       "seoTitle": "Chengdu Visa-Free Transit | TFU, CTU & Sichuan Travel Limits",
-      "entryIntro": "Flying into TFU or CTU? The 240-hour route covers Chengdu and Leshan. Jiuzhaigou is outside the permitted area."
+      "entryIntro": "Flying into TFU or CTU? The 240-hour route covers Chengdu and Leshan. Jiuzhaigou is outside the permitted area.",
+      "transfer": "TFU → South Station · Line 18, 45–70 min, ¥10–15. CTU → South Station · Line 10 plus transfer, 30–50 min, ¥5–10.",
+      "booking": "Choose the Panda Base gate and slot before booking with your passport. Do not assume you can buy a ticket on arrival.",
+      "diet": "Dandan noodles may contain pork, sesame, peanuts and chilli. Ask for plain vegetables without meat stock.",
+      "pitfall": "For hot afternoons plan a teahouse, not a second panda visit."
     },
     "zh": {
       "theme": "早看熊猫，午后喝茶",
@@ -387,7 +478,11 @@
       "visitorQuestion": "怎么看到活动中的熊猫？",
       "visitorAnswer": "选凉爽的上午，先去室外场地。天热可多看看室内馆。熊猫睡眠时间长，多留几个场馆的时间。请勿敲玻璃或使用闪光灯。",
       "seoTitle": "成都天府、双流机场过境免签｜四川11市与九寨沟限制",
-      "entryIntro": "天府（TFU）和双流（CTU）均列入过境名单。240小时过境可到成都和乐山，九寨沟不在允许范围内。"
+      "entryIntro": "天府（TFU）和双流（CTU）均列入过境名单。240小时过境可到成都和乐山，九寨沟不在允许范围内。",
+      "transfer": "天府机场至火车南站地铁18号线约45–70分钟、10–15元。双流乘10号线换乘约30–50分钟、5–10元。",
+      "booking": "选好熊猫基地入口和时段再用护照订票，不要依赖现场票。",
+      "diet": "担担面可能含猪肉、芝麻、花生和辣椒。清炒蔬菜可要求不用肉汤。",
+      "pitfall": "炎热午后留给茶馆，早晨去看熊猫。"
     },
     "cover": {
       "author": "einszweifrei",
@@ -417,7 +512,28 @@
         "name": "Wide and Narrow Alleys",
         "nameZh": "宽窄巷子"
       }
-    ]
+    ],
+    "gallery": [
+      {
+        "author": "sharonang",
+        "source": "https://www.needpix.com/photo/298889/mask-costume-china-cultural-show-colorful-face-face-changing-ancient",
+        "en": "Painted opera masks in Chengdu",
+        "zh": "成都戏曲脸谱"
+      },
+      {
+        "author": "StockSnap",
+        "source": "https://www.needpix.com/photo/348132/opera-house-lights-dark-night-entertainment-neon-signs-chinese-chengdu",
+        "en": "Neon lights at a theatre entrance",
+        "zh": "成都剧场入口灯光"
+      }
+    ],
+    "lon": 104.07,
+    "lat": 30.67,
+    "labelX": 85,
+    "labelY": 408,
+    "tone": "#28603b",
+    "taxi": "成都市人民公园",
+    "priceTier": 0
   },
   {
     "slug": "hangzhou",
@@ -429,7 +545,7 @@
     "budget": "140–290",
     "source": "https://www.ehangzhou.gov.cn/2026-12/02/c_299873.htm",
     "next": "shanghai",
-    "modified": "2026-12-25",
+    "modified": "2026-12-26",
     "stops": [
       {
         "name": "West Lake",
@@ -473,7 +589,11 @@
       "visitorQuestion": "Can I visit Hangzhou as a day trip from Shanghai?",
       "visitorAnswer": "Yes. Choose an early train and reserve your return. For a relaxed day, pick the north shore of West Lake and one tea stop. Leave the canal and the hills for another visit if your train departs early.",
       "seoTitle": "Hangzhou Visa & Transit Rules | HGH to Shanghai via West Lake",
-      "entryIntro": "Arriving at Hangzhou Xiaoshan (HGH) for West Lake and flying out of Shanghai? Compare visa-free visits with eligible onward transit."
+      "entryIntro": "Arriving at Hangzhou Xiaoshan (HGH) for West Lake and flying out of Shanghai? Compare visa-free visits with eligible onward transit.",
+      "transfer": "HGH → Longxiangqiao · Metro 1, 55–75 min, ¥7–12.",
+      "booking": "West Lake shoreline walks need no boat ticket. Check the pier, island access and return point before paying.",
+      "diet": "Longjing shrimp contains shellfish and may use egg white. Ask for seasonal greens instead.",
+      "pitfall": "During spring tea season allow extra road time around Longjing Village."
     },
     "zh": {
       "theme": "西湖烟雨与龙井茶山",
@@ -492,7 +612,11 @@
       "visitorQuestion": "从上海出发一天能玩杭州吗？",
       "visitorAnswer": "可以。选早班车并订好返程。轻松一点就逛西湖北岸，再选一处喝茶。回程早的话，运河和茶山留到下次。",
       "seoTitle": "杭州萧山机场过境免签｜西湖游览与上海离境",
-      "entryIntro": "萧山机场（HGH）入境游西湖、再从上海离境？按护照和前后站区分一般免签和过境免签。"
+      "entryIntro": "萧山机场（HGH）入境游西湖、再从上海离境？按护照和前后站区分一般免签和过境免签。",
+      "transfer": "萧山机场至龙翔桥地铁1号线约55–75分钟、7–12元。",
+      "booking": "走西湖岸边无需买船票。购票前核对码头、登岛范围和返程点。",
+      "diet": "龙井虾仁含甲壳类，可能用蛋清。可另点时令蔬菜。",
+      "pitfall": "春茶季给龙井村附近的道路拥堵留时间。"
     },
     "cover": {
       "author": "tobbo",
@@ -522,7 +646,28 @@
         "name": "Quyuan Garden",
         "nameZh": "曲院风荷"
       }
-    ]
+    ],
+    "gallery": [
+      {
+        "author": "jiemo",
+        "source": "https://www.needpix.com/photo/268972/hangzhou-hefang-street",
+        "en": "Rooftops along Hefang Street",
+        "zh": "河坊街屋顶"
+      },
+      {
+        "author": "lailailaiki",
+        "source": "https://www.needpix.com/photo/449649/lotus-hangzhou-west-lake-pond",
+        "en": "Summer lotus on West Lake",
+        "zh": "西湖夏荷"
+      }
+    ],
+    "lon": 120.16,
+    "lat": 30.27,
+    "labelX": 614,
+    "labelY": 474,
+    "tone": "#216865",
+    "taxi": "断桥残雪",
+    "priceTier": 1
   },
   {
     "slug": "guangzhou",
@@ -534,7 +679,7 @@
     "budget": "140–300",
     "source": "https://www.cantonfair.org.cn/en-US",
     "next": "shenzhen",
-    "modified": "2026-12-25",
+    "modified": "2026-12-26",
     "stops": [
       {
         "name": "Chen Clan Ancestral Hall",
@@ -578,7 +723,11 @@
       "visitorQuestion": "Where can I see Canton Tower without buying a tower ticket?",
       "visitorAnswer": "Walk south through Huacheng Square between the library and the opera house. The riverfront promenade frames the tower across the water. Arrive before dusk for both the skyline and the reflections after dark.",
       "seoTitle": "Guangzhou Visa Rules | Canton Fair & Baiyun Airport Transit",
-      "entryIntro": "Visiting the Canton Fair via Baiyun (CAN)? Check business entry first. A Hainan transfer has separate time and location limits."
+      "entryIntro": "Visiting the Canton Fair via Baiyun (CAN)? Check business entry first. A Hainan transfer has separate time and location limits.",
+      "transfer": "CAN → Tiyu Xilu · Line 3, 45–65 min, ¥7–12.",
+      "booking": "Pre-register for the correct Canton Fair phase with your passport. A buyer badge does not grant entry to China.",
+      "diet": "Har gow contains shrimp. Steamed greens may have oyster sauce or lard, so ask for plain vegetables.",
+      "pitfall": "Hotel rates can rise during Canton Fair. Confirm cancellation terms first."
     },
     "zh": {
       "theme": "珠江两岸的早茶与商都",
@@ -597,7 +746,11 @@
       "visitorQuestion": "不买登塔票，哪里看广州塔？",
       "visitorAnswer": "从广州图书馆和大剧院之间沿花城广场向南走，江边步道正对广州塔。黄昏前到，先看天际线，入夜再看江面倒影。",
       "seoTitle": "广州广交会入境与白云机场过境免签｜海南中转限制",
-      "entryIntro": "经白云机场（CAN）参加广交会？先核对商务入境条件。前往海南的中转另有时间和地域限制。"
+      "entryIntro": "经白云机场（CAN）参加广交会？先核对商务入境条件。前往海南的中转另有时间和地域限制。",
+      "transfer": "白云机场至体育西路地铁3号线约45–65分钟、7–12元。",
+      "booking": "用护照预登记对应广交会展期，采购商证不能代替入境资格。",
+      "diet": "虾饺含虾，白灼菜心可能加蚝油或猪油，可要求清淡不加酱。",
+      "pitfall": "广交会期间房价易涨，先看取消条款。"
     },
     "cover": {
       "author": "wshant",
@@ -627,7 +780,28 @@
         "name": "Yongqing Fang",
         "nameZh": "永庆坊"
       }
-    ]
+    ],
+    "gallery": [
+      {
+        "author": "12019",
+        "source": "https://www.needpix.com/photo/123171/guangzhou-china-opera-house-night-evening-light-lighting-silhouettes-modern",
+        "en": "Lights on the Pearl River",
+        "zh": "珠江边的灯光"
+      },
+      {
+        "author": "rajiv63",
+        "source": "https://www.needpix.com/photo/172467/pagoda-temple-guangzhou-architecture-building-landmark-city-historic-architecture-design",
+        "en": "A pagoda under the trees",
+        "zh": "广州树荫下的塔"
+      }
+    ],
+    "lon": 113.26,
+    "lat": 23.13,
+    "labelX": 246,
+    "labelY": 644,
+    "tone": "#825117",
+    "taxi": "长寿路站",
+    "priceTier": 1
   },
   {
     "slug": "shenzhen",
@@ -639,7 +813,7 @@
     "budget": "140–320",
     "source": "https://www.szmc.net/szmc_en/Tickets_and_Fares/Ticket_Types/",
     "next": "guangzhou",
-    "modified": "2026-12-25",
+    "modified": "2026-12-26",
     "stops": [
       {
         "name": "Huaqiangbei",
@@ -683,7 +857,11 @@
       "visitorQuestion": "Can I buy just one item at Huaqiangbei?",
       "visitorAnswer": "Some stalls sell single units and others take wholesale orders. Bring a photo or the exact model number. Confirm the retail price, test compatibility and ask where the warranty applies before you pay.",
       "seoTitle": "Shenzhen Visa Rules from Hong Kong | 240-Hour Transit & SZX",
-      "entryIntro": "Hong Kong → Shenzhen → Hong Kong fails the third-region rule for 240-hour transit. Check whether your passport allows a regular visit."
+      "entryIntro": "Hong Kong → Shenzhen → Hong Kong fails the third-region rule for 240-hour transit. Check whether your passport allows a regular visit.",
+      "transfer": "SZX → Futian · Metro 11 standard car, 35–55 min, ¥7–12.",
+      "booking": "For West Kowloon trains, book against your travel document and allow time for both border controls.",
+      "diet": "Rice rolls can contain shrimp or pork. Ask for plain rolls and check soy sauce ingredients.",
+      "pitfall": "Crossings have different hours. Recheck the exact checkpoint before an evening return."
     },
     "zh": {
       "theme": "从电子市场到海湾步道",
@@ -702,7 +880,11 @@
       "visitorQuestion": "华强北能只买一件吗？",
       "visitorAnswer": "有的柜台可以零售，有的只做批发。带上照片或准确型号，先问单件价格，付款前试一下是否兼容，并问清保修范围。",
       "seoTitle": "香港去深圳需要签证吗？往返香港与240小时过境",
-      "entryIntro": "香港→深圳→香港不满足240小时过境的第三地要求。请按护照核对一般入境方式。"
+      "entryIntro": "香港→深圳→香港不满足240小时过境的第三地要求。请按护照核对一般入境方式。",
+      "transfer": "宝安机场至福田地铁11号线普通车厢约35–55分钟、7–12元。",
+      "booking": "西九龙高铁按旅行证件购票，预留两地通关时间。",
+      "diet": "肠粉可包虾或猪肉。可点斋肠，另核酱油成分。",
+      "pitfall": "各口岸通关时间不同，夜间返程前核实具体口岸。"
     },
     "cover": {
       "author": "anthonychong",
@@ -732,7 +914,28 @@
         "name": "Sea World Culture and Arts Center",
         "nameZh": "海上世界文化艺术中心"
       }
-    ]
+    ],
+    "gallery": [
+      {
+        "author": "davidz",
+        "source": "https://www.needpix.com/photo/128223/luohu-shenzhen-railway-station-railroad-station-train-transport-transportation",
+        "en": "The railway station in Luohu",
+        "zh": "罗湖的深圳火车站"
+      },
+      {
+        "author": "ken19991210",
+        "source": "https://www.needpix.com/photo/219953/light-traffic-shenzhen-night-cars",
+        "en": "Traffic trails in Shenzhen",
+        "zh": "深圳街头车灯轨迹"
+      }
+    ],
+    "lon": 114.06,
+    "lat": 22.54,
+    "labelX": 466,
+    "labelY": 645,
+    "tone": "#245c78",
+    "taxi": "水湾站",
+    "priceTier": 2
   },
   {
     "slug": "xian",
@@ -744,7 +947,7 @@
     "budget": "120–260",
     "source": "https://www.bmy.com.cn/guide.html",
     "next": "beijing",
-    "modified": "2026-12-25",
+    "modified": "2026-12-26",
     "stops": [
       {
         "name": "Terracotta Warriors",
@@ -788,7 +991,11 @@
       "visitorQuestion": "Can I visit the Terracotta Warriors without a tour?",
       "visitorAnswer": "Yes. Reserve with your passport and bring the same document. Start with Pit 1 for the scale of the army, then look for differences in armour and hairstyles in the other exhibits. A guide or audio tour helps put the excavations in context.",
       "seoTitle": "Xi’an Visa-Free Transit | XIY, Terracotta Army & Mount Hua",
-      "entryIntro": "Landing at Xi’an Xianyang (XIY)? Check the permitted area for the Terracotta Army and a Mount Hua day trip."
+      "entryIntro": "Landing at Xi’an Xianyang (XIY)? Check the permitted area for the Terracotta Army and a Mount Hua day trip.",
+      "transfer": "XIY → North Station · airport metro, 35–55 min, ¥7–12. Allow another transfer for the Bell Tower.",
+      "booking": "Use the official Terracotta Army reservation channel. Enter the name exactly as on the passport and bring the original.",
+      "diet": "Wide noodles contain wheat and often chilli oil. Check for meat broth when ordering a vegetable bowl.",
+      "pitfall": "Leave a half day for Lintong. The museum is far from the city wall."
     },
     "zh": {
       "theme": "兵马俑与古城墙",
@@ -807,7 +1014,11 @@
       "visitorQuestion": "不跟团能自己去看兵马俑吗？",
       "visitorAnswer": "可以。用护照预约并带同一本护照入馆。先到一号坑看军阵规模，再去其他展区比较铠甲和发髻的细节。可以请讲解员或用语音导览了解发掘背景。",
       "seoTitle": "西安过境免签｜咸阳机场、兵马俑和华山行程",
-      "entryIntro": "从西安咸阳机场（XIY）入境？先核对兵马俑和华山一日游是否在允许活动范围内。"
+      "entryIntro": "从西安咸阳机场（XIY）入境？先核对兵马俑和华山一日游是否在允许活动范围内。",
+      "transfer": "咸阳机场至北站地铁约35–55分钟、7–12元。钟楼另需换乘。",
+      "booking": "用兵马俑官方预约渠道，按护照录入姓名并带原件。",
+      "diet": "宽面含小麦，常用辣油。点素面时先问是否用肉汤。",
+      "pitfall": "临潼至少留半天，博物馆离城墙较远。"
     },
     "cover": {
       "author": "Jack78",
@@ -837,7 +1048,28 @@
         "name": "Drum Tower",
         "nameZh": "西安鼓楼"
       }
-    ]
+    ],
+    "gallery": [
+      {
+        "author": "liuyangy",
+        "source": "https://www.needpix.com/photo/317803/the-ancient-city-of-xian-13-dynasties-city-gate-the-city-walls-yongning-gate",
+        "en": "A gate in Xi’an’s city wall",
+        "zh": "西安城墙城门"
+      },
+      {
+        "author": "adybert",
+        "source": "https://www.needpix.com/photo/107440/china-architecture-pagoda-red-lamps-roof-top-roofs-xian",
+        "en": "Traditional tower and sweeping eaves",
+        "zh": "西安古楼飞檐"
+      }
+    ],
+    "lon": 108.94,
+    "lat": 34.34,
+    "labelX": 182,
+    "labelY": 338,
+    "tone": "#874635",
+    "taxi": "西安城墙永宁门",
+    "priceTier": 0
   },
   {
     "slug": "zhangjiajie",
@@ -848,8 +1080,8 @@
     "days": 3,
     "budget": "180–380",
     "source": "https://www.enghunan.gov.cn/hneng/Tourism/TourHunan/Zhangjiajie_1/index.html",
-    "next": "chongqing",
-    "modified": "2026-12-25",
+    "next": "changsha",
+    "modified": "2026-12-26",
     "stops": [
       {
         "name": "Zhangjiajie National Forest Park",
@@ -893,7 +1125,11 @@
       "visitorQuestion": "Where are the “Avatar” mountains, and what if it’s foggy?",
       "visitorAnswer": "Look for the Yuanjiajie viewpoints in the national forest park. If fog hides the peaks, try a lower stream trail when it is open and safe. Check the day’s notices before riding up. Tianmen Mountain and the Grand Canyon glass bridge are separate sights.",
       "seoTitle": "Zhangjiajie Transit Visa Rules | DYG & Changsha Connections",
-      "entryIntro": "Flying to Zhangjiajie (DYG) or coming by train from Changsha? Check your mainland entry port before booking the parks."
+      "entryIntro": "Flying to Zhangjiajie (DYG) or coming by train from Changsha? Check your mainland entry port before booking the parks.",
+      "transfer": "DYG → downtown · taxi, 15–30 min, ¥25–50. Wulingyuan costs more and takes longer.",
+      "booking": "Check the exact forest park gate and passport slot. Tianmen Mountain needs a separate booking and route choice.",
+      "diet": "Sanxiaguo may include offal, pork and chilli. Request tofu cooked in a clean pan without stock.",
+      "pitfall": "Fog can close viewpoints. Keep a valley walk as the wet-weather option."
     },
     "zh": {
       "theme": "云雾里的砂岩峰林",
@@ -912,7 +1148,11 @@
       "visitorQuestion": "在哪儿看像《阿凡达》悬浮山的峰林？大雾天怎么办？",
       "visitorAnswer": "在国家森林公园内找袁家界的观景点。如果大雾挡住了山峰，且低处溪谷步道开放、安全，可改走溪谷。上山前先查当天公告。天门山和大峡谷玻璃桥是另外两处景点。",
       "seoTitle": "张家界过境免签｜荷花机场、长沙入境与湖南活动范围",
-      "entryIntro": "直飞张家界荷花机场（DYG），或从长沙乘高铁？预订景区前先确认大陆入境口岸。"
+      "entryIntro": "直飞张家界荷花机场（DYG），或从长沙乘高铁？预订景区前先确认大陆入境口岸。",
+      "transfer": "荷花机场至市区出租车约15–30分钟、25–50元，去武陵源更远。",
+      "booking": "森林公园核实入口与护照预约时段。天门山另订票并选路线。",
+      "diet": "三下锅可能有内脏、猪肉和辣椒。可要求另锅素烧豆腐。",
+      "pitfall": "大雾遮挡观景台时改走谷底步道，先查开放情况。"
     },
     "cover": {
       "author": "btosold",
@@ -942,7 +1182,28 @@
         "name": "Golden Whip Stream",
         "nameZh": "金鞭溪"
       }
-    ]
+    ],
+    "gallery": [
+      {
+        "author": "bzdsm",
+        "source": "https://www.needpix.com/photo/540993/zhangjiajie-monkey",
+        "en": "Macaque in the mountain forest",
+        "zh": "张家界山林中的猕猴"
+      },
+      {
+        "author": "bzdsm",
+        "source": "https://www.needpix.com/photo/540994/zhangjiajie-the-world-bridge",
+        "en": "A forest pool in Zhangjiajie",
+        "zh": "张家界林间水潭"
+      }
+    ],
+    "lon": 110.48,
+    "lat": 29.12,
+    "labelX": 294,
+    "labelY": 412,
+    "tone": "#3d5f48",
+    "taxi": "张家界国家森林公园南门",
+    "priceTier": 1
   },
   {
     "slug": "sanya",
@@ -953,8 +1214,8 @@
     "days": 3,
     "budget": "160–360",
     "source": "https://www.nia.gov.cn/n741440/n741542/c1832135/content.html",
-    "next": "guangzhou",
-    "modified": "2026-12-25",
+    "next": "haikou",
+    "modified": "2026-12-26",
     "stops": [
       {
         "name": "Sanya Bay",
@@ -998,7 +1259,11 @@
       "visitorQuestion": "Which beach works best without a car?",
       "visitorAnswer": "Try Dadonghai if you want to walk from a hotel to the beach and dinner. For Yalong Bay, check the hotel’s exact beach access and return transport first. Follow lifeguard instructions even when the sea looks calm.",
       "seoTitle": "Sanya Visa Requirements | 30-Day Hainan Waiver & SYX Transit",
-      "entryIntro": "Going to Sanya (SYX)? The 30-day Hainan waiver covers the island. Add Shanghai or Beijing only with a separate basis for entry."
+      "entryIntro": "Going to Sanya (SYX)? The 30-day Hainan waiver covers the island. Add Shanghai or Beijing only with a separate basis for entry.",
+      "transfer": "SYX → Sanya Bay · taxi, 20–40 min, ¥30–65. Allow more for Haitang Bay.",
+      "booking": "For island boats ask the operator about passport check-in, sea conditions and last return before buying.",
+      "diet": "Seafood kitchens often share pans. Check shellfish contact and agree on price by weight before ordering.",
+      "pitfall": "Lunar New Year is busy. Book refundable rooms and check beach flags daily."
     },
     "zh": {
       "theme": "椰林海岸与岛屿清晨",
@@ -1017,7 +1282,11 @@
       "visitorQuestion": "不租车去哪个海滩更方便？",
       "visitorAnswer": "想从酒店步行到沙滩和餐厅，可以选大东海。去亚龙湾先看酒店到沙滩的实际步行路线和返程交通。海面看似平静也要遵从救生员指示。",
       "seoTitle": "三亚免签入境条件｜海南30天免签与凤凰机场过境",
-      "entryIntro": "飞三亚凤凰机场（SYX）？海南30天区域免签只覆盖海南，前往上海或北京须另有适用的入境依据。"
+      "entryIntro": "飞三亚凤凰机场（SYX）？海南30天区域免签只覆盖海南，前往上海或北京须另有适用的入境依据。",
+      "transfer": "凤凰机场到三亚湾出租车约20–40分钟、30–65元。海棠湾更远。",
+      "booking": "海岛船票先问护照检票方式、海况及末班返程。",
+      "diet": "海鲜档常共用锅具，确认甲壳类接触风险及称重价格。",
+      "pitfall": "春节人多，优先订可退酒店并每天留意泳区旗帜。"
     },
     "cover": {
       "author": "duxing_77",
@@ -1047,6 +1316,831 @@
         "name": "First Market",
         "nameZh": "三亚第一市场"
       }
-    ]
+    ],
+    "gallery": [
+      {
+        "author": "12019",
+        "source": "https://www.needpix.com/photo/75681/ship-hainan-china-skyline-ocean-liner-hdr-sky-clouds-cities",
+        "en": "The waterfront on Phoenix Island",
+        "zh": "凤凰岛海滨"
+      },
+      {
+        "author": "rulilixiaoli",
+        "source": "https://www.needpix.com/photo/510339/yacht-bay-sanya",
+        "en": "Boats moored in a Sanya marina",
+        "zh": "三亚游艇码头"
+      }
+    ],
+    "lon": 109.51,
+    "lat": 18.25,
+    "labelX": 187,
+    "labelY": 751,
+    "tone": "#00697a",
+    "taxi": "海月广场",
+    "priceTier": 2
+  },
+  {
+    "slug": "harbin",
+    "name": "Harbin",
+    "nameZh": "哈尔滨",
+    "province": "黑龙江",
+    "airports": "HRB",
+    "days": 3,
+    "budget": "140–320",
+    "next": "beijing",
+    "interests": "outdoors culture food",
+    "source": "https://www.harbin.gov.cn/",
+    "en": {
+      "seoTitle": "Harbin Visa-Free Transit | HRB, Ice Festival & Snow Town",
+      "entryIntro": "Flying into HRB? In Heilongjiang the 240-hour transit area covers Harbin city only.",
+      "theme": "Ice castles & old bakeries",
+      "intro": "Buy a loaf of dalieba on Central Street. Cross the Songhua to see ice towers turn blue and violet.",
+      "season": "Dec–Feb for ice, Jun–Aug for walks",
+      "note": "Check winter park opening notices before buying flights. Dates depend on temperature.",
+      "sourceName": "Harbin municipal notices",
+      "arrival": "The airport is west of the centre. Save your hotel name in Chinese and choose a shuttle stop within walking distance in snow.",
+      "question": "Can I add China Snow Town on a Harbin transit?",
+      "answer": "No. Snow Town is in Hailin, outside Harbin. Check a nationwide waiver or a visa before booking a bus there.",
+      "experienceTitle": "A church square and a walk to the river",
+      "experience": "Start by the domes of St Sophia. Follow the pedestrian street past old façades and duck into a bakery before the river wind picks up.",
+      "dish": "Guobaorou",
+      "food": "Thin pieces of pork are fried crisp and tossed in a sweet vinegar glaze. Eat the first slice as soon as it lands.",
+      "stay": "Stay near Central Street for quick warm-up breaks. A room by the metro helps for trips across the river.",
+      "visitorQuestion": "How do I keep my phone working in the cold?",
+      "visitorAnswer": "Keep it in an inside pocket, bring a power bank and save tickets offline. Take indoor breaks before you feel numb.",
+      "transfer": "HRB → Central Street · shuttle plus walk, 60–100 min, ¥20–35.",
+      "booking": "Use the seasonal park’s official ticket channel. Check overseas document support with the visitor centre before queuing.",
+      "diet": "Guobaorou contains pork, and the coating may contain egg or wheat. Ask for potato strips without meat.",
+      "pitfall": "At the winter festival, schedule warm indoor breaks and extra airport time after snow."
+    },
+    "zh": {
+      "seoTitle": "哈尔滨过境免签｜太平机场、冰雪节与雪乡",
+      "entryIntro": "飞抵太平机场？黑龙江省的240小时过境活动范围限哈尔滨市。",
+      "theme": "冰灯与俄式面包房",
+      "intro": "在中央大街买个大列巴，再过松花江，看冰塔亮起蓝紫色的灯。",
+      "season": "12至2月赏冰，6至8月散步",
+      "note": "订机票前确认冰雪园区开园公告，日期受气温影响。",
+      "sourceName": "哈尔滨市政府公告",
+      "arrival": "机场在市区西侧。存好酒店中文名，选好雪天也能步行到酒店的大巴站。",
+      "question": "哈尔滨过境能顺便去雪乡吗？",
+      "answer": "不能。中国雪乡在海林市，超出哈尔滨市范围。订车前请核实全国性免签或签证。",
+      "experienceTitle": "从教堂广场走到江边",
+      "experience": "从圣索菲亚教堂出发，沿步行街看老建筑，进面包房暖身后再去吹江风。",
+      "dish": "锅包肉",
+      "food": "薄猪肉片炸脆，裹上糖醋汁，趁热吃最酥脆。",
+      "stay": "住中央大街方便回屋取暖。去江北看夜景可住地铁附近。",
+      "visitorQuestion": "低温下手机容易关机怎么办？",
+      "visitorAnswer": "把手机放内侧口袋，带充电宝并离线保存票券。别等手脚麻木才进屋取暖。",
+      "transfer": "太平机场到中央大街大巴加步行约60–100分钟、20–35元。",
+      "booking": "用当季冰雪园区官方渠道购票，排队前先向游客中心确认护照购票方式。",
+      "diet": "锅包肉含猪肉，挂糊可能含鸡蛋或小麦。可点不加肉的土豆丝。",
+      "pitfall": "冰雪节安排室内取暖，降雪后提前去机场。"
+    },
+    "stops": [
+      {
+        "name": "Central Street",
+        "nameZh": "中央大街",
+        "planEn": "Start with the shops and finish at the river before dark.",
+        "planZh": "从沿街老店逛到江边，天黑前返回。",
+        "en": "Use marked winter paths.",
+        "zh": "冬天只走开放步道。"
+      },
+      {
+        "name": "Sun Island",
+        "nameZh": "太阳岛",
+        "planEn": "Look for snow sculptures in winter or walk in the park in summer.",
+        "planZh": "冬季看雪雕，夏季去公园散步。",
+        "en": "Confirm exhibition dates.",
+        "zh": "核对展期。"
+      },
+      {
+        "name": "Harbin Ice and Snow World",
+        "nameZh": "哈尔滨冰雪大世界",
+        "planEn": "Arrive before dusk for the changing lights. In summer visit the opera house grounds.",
+        "planZh": "冰雪季日落前进园看亮灯。夏天改逛大剧院周边。",
+        "en": "Leave time for the queue to the metro.",
+        "zh": "预留排队回地铁站的时间。"
+      }
+    ],
+    "modified": "2026-12-26",
+    "phrase": "请问锅包肉的酱汁能少放糖吗？",
+    "phraseEn": "Could you use less sugar in the sauce?",
+    "waypoints": [
+      {
+        "name": "Saint Sophia Cathedral",
+        "nameZh": "圣索菲亚教堂"
+      },
+      {
+        "name": "Central Street",
+        "nameZh": "中央大街"
+      },
+      {
+        "name": "Flood Control Monument",
+        "nameZh": "防洪纪念塔"
+      }
+    ],
+    "gallery": [
+      {
+        "author": "Flauschmeister_C",
+        "source": "https://www.needpix.com/photo/750468/china-harbin",
+        "en": "A delivery tricycle on a snowy street",
+        "zh": "雪中送货三轮车"
+      },
+      {
+        "author": "winstone2000",
+        "source": "https://www.needpix.com/photo/943731/harbin-ice-and-snow-world",
+        "en": "Blue ice sculptures after dark",
+        "zh": "夜色中的冰雕"
+      }
+    ],
+    "cover": {
+      "author": "marcmooney",
+      "source": "https://www.needpix.com/photo/840116/china-harbin-ice-tourism-festival",
+      "en": "Illuminated ice towers in Harbin",
+      "zh": "哈尔滨冰塔夜景"
+    },
+    "scene": {
+      "author": "snowingzhang",
+      "source": "https://www.needpix.com/photo/250601/harbin-sofia-church-building",
+      "en": "Doves by Saint Sophia Cathedral",
+      "zh": "圣索菲亚教堂旁的鸽子"
+    },
+    "lon": 126.64,
+    "lat": 45.76,
+    "labelX": 694,
+    "labelY": 77,
+    "tone": "#215787",
+    "taxi": "圣索菲亚教堂",
+    "priceTier": 1
+  },
+  {
+    "slug": "haikou",
+    "name": "Haikou",
+    "nameZh": "海口",
+    "province": "海南",
+    "airports": "HAK",
+    "days": 2,
+    "budget": "110–260",
+    "next": "sanya",
+    "interests": "coast culture food",
+    "source": "https://en.hainan.gov.cn/",
+    "en": {
+      "seoTitle": "Haikou Visa-Free Entry | HAK, Hainan & the Train to Sanya",
+      "entryIntro": "Flying to Meilan (HAK)? Check the 30-day Hainan waiver for an island trip including Sanya.",
+      "theme": "Arcades & island markets",
+      "intro": "Explore the tiled shopfronts of the old port before the midday heat. Try coconut milk over beans and fruit.",
+      "season": "Nov–Mar",
+      "note": "Check typhoon notices before taking a ferry. The Hainan exemption alone does not cover a ferry trip to Guangdong.",
+      "sourceName": "Hainan international services",
+      "arrival": "Meilan railway station serves the airport. Haikou East is a different station.",
+      "question": "Can I fly into Haikou and leave from Sanya?",
+      "answer": "Eligible Hainan visitors can use open Hainan ports for both legs. Stay within Hainan. Separate rules govern Baiyun transfers from February 1, 2027.",
+      "experienceTitle": "Shade under the old trading houses",
+      "experience": "Walk Zhongshan Road, look for carved balconies and follow shaded side streets to a local tea house.",
+      "dish": "Coconut qingbuliang",
+      "food": "Pick beans, fruit and jelly. Ask whether the base is coconut water or richer coconut milk.",
+      "stay": "Stay in Longhua by the arcades for snacks or near Haikou East for an early train.",
+      "visitorQuestion": "Is Haikou a beach resort like Sanya?",
+      "visitorAnswer": "Give Haikou a morning for markets and old streets. For several beach days compare Sanya bays and check swimming areas.",
+      "transfer": "HAK → Qilou · taxi, 35–60 min, ¥55–95.",
+      "booking": "Check the Hainan Museum booking notice. Ask visitor services about passport registration before relying on a walk-in ticket.",
+      "diet": "Desserts may contain peanuts, dairy and coconut. Order fruit separately if you need to inspect ingredients.",
+      "pitfall": "Typhoons may disrupt island trains and ferries. Avoid a tight same-day flight."
+    },
+    "zh": {
+      "seoTitle": "海口免签入境｜美兰机场、海南环岛高铁与三亚",
+      "entryIntro": "飞海口美兰机场？可查海南30天区域免签，坐高铁去三亚仍在省内。",
+      "theme": "骑楼巷子与南洋早市",
+      "intro": "趁天气还凉快看老港口的花砖店面，再吃碗椰奶清补凉。",
+      "season": "11月至次年3月",
+      "note": "乘船前看台风通告。仅凭海南区域免签不能坐船前往广东游玩。",
+      "sourceName": "海南国际服务门户",
+      "arrival": "美兰站接驳机场，海口东站是另一座车站。",
+      "question": "能从海口入境、三亚出境吗？",
+      "answer": "符合条件者可从海南开放口岸进出，活动限省内。2027年2月1日起白云机场中转另有规定。",
+      "experienceTitle": "在老商铺骑楼下乘凉",
+      "experience": "沿中山路抬头看雕花阳台，顺背阴小巷找一家老爸茶店歇脚。",
+      "dish": "椰奶清补凉",
+      "food": "选豆子、水果和凉粉。先问清是清爽的椰子水还是浓郁的椰奶。",
+      "stay": "吃小吃可住龙华区骑楼附近，赶早班高铁可住海口东站附近。",
+      "visitorQuestion": "海口适合像三亚一样住海边吗？",
+      "visitorAnswer": "留一个早晨逛海口市集和老街。想连续几天下海，可比较三亚各海湾并确认开放泳区。",
+      "transfer": "美兰机场至骑楼老街出租车约35–60分钟、55–95元。",
+      "booking": "查海南省博物馆预约公告，先问护照登记能否现场办理。",
+      "diet": "清补凉可能含花生、奶与椰子。需确认配料时可另点水果。",
+      "pitfall": "台风可能影响环岛列车和轮渡，避免紧接当天航班。"
+    },
+    "stops": [
+      {
+        "name": "Qilou Old Street",
+        "nameZh": "骑楼老街",
+        "planEn": "Explore the arcades and walk by the clock tower.",
+        "planZh": "逛骑楼，傍晚去钟楼散步。",
+        "en": "Wet stone can be slippery.",
+        "zh": "雨后石板路易滑。"
+      },
+      {
+        "name": "Hainan Museum",
+        "nameZh": "海南省博物馆",
+        "planEn": "Start with maritime history and end at Evergreen Park.",
+        "planZh": "从海洋历史展开始，傍晚去万绿园。",
+        "en": "Check passport booking and last entry.",
+        "zh": "核对护照预约和停止入馆时间。"
+      },
+      {
+        "name": "Holiday Beach",
+        "nameZh": "假日海滩",
+        "planEn": "Walk the west coast at sunset in fine weather.",
+        "planZh": "天气允许时沿西海岸看日落。",
+        "en": "Observe beach flags and alerts.",
+        "zh": "留意海滩旗帜和气象预警。"
+      }
+    ],
+    "modified": "2026-12-26",
+    "phrase": "请给我一碗椰奶清补凉，少冰。",
+    "phraseEn": "One coconut milk dessert with less ice, please.",
+    "waypoints": [
+      {
+        "name": "Bell Tower",
+        "nameZh": "海口钟楼"
+      },
+      {
+        "name": "Zhongshan Road",
+        "nameZh": "中山路"
+      },
+      {
+        "name": "Qilou Street",
+        "nameZh": "骑楼老街"
+      }
+    ],
+    "gallery": [
+      {
+        "author": "12019",
+        "source": "https://www.needpix.com/photo/62615/haikou-china-bikes-bicycles-transportation-urban-city-cities-row",
+        "en": "Shared bicycles on a Haikou street",
+        "zh": "海口路边的共享单车"
+      },
+      {
+        "author": "12019",
+        "source": "https://www.needpix.com/photo/70707/haikou-china-boats-ships-bay-harbor-river-water-reflections",
+        "en": "Colourful boats in the harbour",
+        "zh": "海口港彩色渔船"
+      }
+    ],
+    "cover": {
+      "author": "12019",
+      "source": "https://www.needpix.com/photo/78674/haikou-china-buildings-architecture-shops-cafe-people-city-cities",
+      "en": "Shaded arcades in Haikou",
+      "zh": "海口骑楼街道"
+    },
+    "scene": {
+      "author": "12019",
+      "source": "https://www.needpix.com/photo/70708/haikou-china-city-bay-harbor-water-ships-boats-skyline",
+      "en": "Haikou port from above",
+      "zh": "俯瞰海口港"
+    },
+    "lon": 110.32,
+    "lat": 20.03,
+    "labelX": 374,
+    "labelY": 712,
+    "tone": "#076653",
+    "taxi": "海口钟楼",
+    "priceTier": 0
+  },
+  {
+    "slug": "guilin",
+    "name": "Guilin",
+    "nameZh": "桂林",
+    "province": "广西",
+    "airports": "KWL",
+    "days": 3,
+    "budget": "140–310",
+    "next": "changsha",
+    "interests": "outdoors food culture",
+    "source": "https://www.liriver.com.cn/",
+    "en": {
+      "seoTitle": "Guilin Visa Rules | Li River, Yangshuo & ASEAN Group Entry",
+      "entryIntro": "Compare three entry options at Guilin Liangjiang (KWL). The six-day ASEAN route requires an organised group.",
+      "theme": "Karst peaks & river boats",
+      "intro": "Start with rice noodles and follow the Li River past bamboo banks and limestone towers to Yangshuo.",
+      "season": "Apr–May or Sep–Oct",
+      "note": "Confirm the sailing pier and disembarkation point before selecting a hotel.",
+      "sourceName": "Li River scenic area",
+      "arrival": "Choose central Guilin or Yangshuo before boarding an airport bus. Yangshuo railway station is near Xingping.",
+      "question": "Does the six-day waiver cover a solo ASEAN visitor?",
+      "answer": "No. At least two eligible travelers must enter and exit as a group at Guilin airport under a Chinese travel agency. Stay inside Guilin. Independent visitors need another entry basis.",
+      "experienceTitle": "A river bend and two pagodas",
+      "experience": "Walk from Elephant Trunk Hill to Shan Lake. Save the last stretch for reflections as the pagodas light up.",
+      "dish": "Guilin rice noodles",
+      "food": "Mix dry noodles with braised meat and brine first. Try the broth separately before adding pickled beans.",
+      "stay": "Stay near the Two Rivers and Four Lakes for walks or in Yangshuo for an early cycle ride.",
+      "visitorQuestion": "Do I need a round-trip river cruise?",
+      "visitorAnswer": "Many cruises run one way. Arrange a return by road or a night in Yangshuo.",
+      "transfer": "KWL → city centre · shuttle, 50–80 min, ¥20–35.",
+      "booking": "Confirm passport details and departure pier with the cruise operator. Ask if a road transfer to the boat is included.",
+      "diet": "Rice noodles may use pork brine and peanuts. Ask for fresh greens with plain rice and no meat sauce.",
+      "pitfall": "Rain and changing river levels can affect sailings. Recheck the night before."
+    },
+    "zh": {
+      "seoTitle": "桂林签证与免签｜阳朔、漓江及东盟旅游团6天政策",
+      "entryIntro": "桂林两江机场可核对三类路径。东盟6天政策须旅行社组团，自由行另查一般入境或过境。",
+      "theme": "漓江画卷与喀斯特峰林",
+      "intro": "从一碗米粉开始，沿漓江看翠竹与石峰，一路到阳朔。",
+      "season": "4至5月或9至10月",
+      "note": "选酒店前确认登船码头和下船地点。",
+      "sourceName": "漓江景区官网",
+      "arrival": "机场上车前分清桂林市区和阳朔。阳朔高铁站靠近兴坪。",
+      "question": "东盟护照一个人去桂林能用6天免签吗？",
+      "answer": "不可以。须由境内旅行社组织接待，符合条件的旅客至少2人，从桂林机场团进团出，限桂林市内。自由行须另有入境依据。",
+      "experienceTitle": "江湾与湖边双塔",
+      "experience": "从象鼻山沿江走向杉湖，把最后一段留给亮灯后的双塔倒影。",
+      "dish": "桂林米粉",
+      "food": "先把卤肉和卤水拌入米粉，单独尝口汤，再加酸豆角。",
+      "stay": "住两江四湖旁方便散步，早起骑行可住阳朔。",
+      "visitorQuestion": "漓江游船要买往返票吗？",
+      "visitorAnswer": "不少游船是单程。先安排汽车返程或在阳朔过夜。",
+      "transfer": "两江机场到市区大巴约50–80分钟、20–35元。",
+      "booking": "向游船运营方核对护照信息、码头与是否含接车。",
+      "diet": "米粉常用肉卤和花生，可问白饭配清炒时蔬，不用肉汁。",
+      "pitfall": "雨季水位变化会影响开航，前一晚再核实。"
+    },
+    "stops": [
+      {
+        "name": "Elephant Trunk Hill",
+        "nameZh": "象鼻山",
+        "planEn": "Take a riverside walk, then visit the lakes at dusk.",
+        "planZh": "沿江散步，亮灯后逛湖边。",
+        "en": "Check the gate on your reservation.",
+        "zh": "留意预约入口。"
+      },
+      {
+        "name": "Li River",
+        "nameZh": "漓江",
+        "planEn": "Travel to Yangshuo by boat and explore the lanes before dinner.",
+        "planZh": "乘船到阳朔，晚饭前逛小巷。",
+        "en": "Confirm sailings when water levels change.",
+        "zh": "水位变化时确认是否开航。"
+      },
+      {
+        "name": "Yulong River",
+        "nameZh": "遇龙河",
+        "planEn": "Cycle a short stretch and stop in a village for lunch.",
+        "planZh": "沿河骑行，在村里吃午饭。",
+        "en": "Confirm rafting rules for children and older visitors.",
+        "zh": "核对竹筏对儿童和长者的限制。"
+      }
+    ],
+    "modified": "2026-12-26",
+    "phrase": "请给我一碗卤菜粉，辣椒另放。",
+    "phraseEn": "Rice noodles with braised toppings, chilli on the side, please.",
+    "waypoints": [
+      {
+        "name": "Elephant Trunk Hill",
+        "nameZh": "象鼻山"
+      },
+      {
+        "name": "Shan Lake",
+        "nameZh": "杉湖"
+      },
+      {
+        "name": "Sun and Moon Pagodas",
+        "nameZh": "日月双塔"
+      }
+    ],
+    "gallery": [
+      {
+        "author": "judithscharnowski",
+        "source": "https://www.needpix.com/photo/549393/china-guilin-travel-asia-chinese-guangxi-river-scenery-nature",
+        "en": "Bamboo raft on the river",
+        "zh": "桂林江上竹筏"
+      },
+      {
+        "author": "xing419",
+        "source": "https://www.needpix.com/photo/272675/cormorant-animal-guangxi-guilin",
+        "en": "A cormorant in Guilin",
+        "zh": "桂林鸬鹚"
+      }
+    ],
+    "cover": {
+      "author": "chiangbing0",
+      "source": "https://www.needpix.com/photo/453320/china-guilin-scenery-mountain",
+      "en": "A bend in the Li River among karst peaks",
+      "zh": "峰林间蜿蜒的漓江"
+    },
+    "scene": {
+      "author": "tonytao",
+      "source": "https://www.needpix.com/photo/306997/ancient-tower-stupa-lake-night-view",
+      "en": "Pagodas reflected in Shan Lake",
+      "zh": "杉湖双塔倒影"
+    },
+    "lon": 110.29,
+    "lat": 25.27,
+    "labelX": 213,
+    "labelY": 587,
+    "tone": "#386152",
+    "taxi": "象鼻山",
+    "priceTier": 0
+  },
+  {
+    "slug": "suzhou",
+    "name": "Suzhou",
+    "nameZh": "苏州",
+    "province": "江苏",
+    "airports": "PVG · SHA · WUX",
+    "days": 2,
+    "budget": "130–280",
+    "next": "hangzhou",
+    "interests": "culture food outdoors",
+    "source": "https://english.suzhou.gov.cn/",
+    "en": {
+      "seoTitle": "Suzhou from Shanghai | Visa-Free Transit, Gardens & Trains",
+      "entryIntro": "Taking the train from Shanghai? Suzhou is within the Jiangsu area for 240-hour transit. Choose your actual mainland entry port separately.",
+      "theme": "Canal lanes & classical gardens",
+      "intro": "Look through a garden window, then hear the soft slap of water against an old stone bridge on Pingjiang Road.",
+      "season": "Mar–May or Sep–Nov",
+      "note": "The Humble Administrator’s Garden and Suzhou Museum have separate entrances and reservations. Match the museum branch to your plan.",
+      "sourceName": "Suzhou municipal guide",
+      "arrival": "Use a train from Shanghai or a coach from Wuxi airport. Suzhou Station is closer to the old town than Suzhou North.",
+      "question": "Can I visit Suzhou on a Shanghai layover?",
+      "answer": "For eligible 240-hour transit, Shanghai and Jiangsu are both in scope. A Suzhou train cannot replace your international onward ticket. On 24-hour transit you need permission to leave the restricted area.",
+      "experienceTitle": "A garden gate to a canal bridge",
+      "experience": "Start on Northeast Street, pass the museum entrance and head south along Pingjiang Road before the crowds arrive.",
+      "dish": "Suzhou red broth noodles",
+      "food": "Try braised pork or river shrimp. A topping served separately keeps its texture until you mix it in.",
+      "stay": "Try Lindun Road for old streets or the industrial park for Jinji Lake evenings.",
+      "visitorQuestion": "Which garden should I book first?",
+      "visitorAnswer": "Choose the Humble Administrator’s Garden for broad water views or the Master of the Nets for compact courtyards. Give one garden a whole morning.",
+      "transfer": "WUX → Suzhou old town · taxi, 45–80 min, ¥110–200. Shanghai airport transfers need additional time.",
+      "booking": "Choose the Main Building for Suzhou Museum near the garden. Check passport booking with the museum before the trip.",
+      "diet": "Noodles contain wheat and often meat stock or shrimp. Ask whether a mushroom broth is fully vegetarian.",
+      "pitfall": "Garden slots fill on holidays. Leave time for queues on the narrow canal lanes."
+    },
+    "zh": {
+      "seoTitle": "从上海免签去苏州｜过境范围、园林与高铁车站",
+      "entryIntro": "从上海坐高铁来苏州？苏州属于240小时过境允许的江苏区域，入境口岸请按实际行程另选。",
+      "theme": "白墙黛瓦与园林花窗",
+      "intro": "透过花窗看一方园林，沿平江路听水声轻拍石桥。",
+      "season": "3至5月或9至11月",
+      "note": "拙政园和苏州博物馆入口与预约分开。预约博物馆时先核对馆区。",
+      "sourceName": "苏州市政府英文门户",
+      "arrival": "可从上海乘火车或从无锡机场换大巴。苏州站比苏州北站更靠近古城。",
+      "question": "上海转机期间可以去苏州吗？",
+      "answer": "符合240小时过境条件时，上海和江苏都在范围内。高铁票不能替代国际后续客票。24小时过境离开限定区域须另获临时入境许可。",
+      "experienceTitle": "从园林门口走到水巷石桥",
+      "experience": "从东北街园林入口出发，走过博物馆门口，趁人潮未到沿平江路南行。",
+      "dish": "苏式红汤面",
+      "food": "试试焖肉或虾仁浇头。让店家把浇头分开盛，吃时再拌入面中。",
+      "stay": "临顿路一带方便逛老街，想看金鸡湖夜景可住园区。",
+      "visitorQuestion": "第一次去苏州选哪座园林？",
+      "visitorAnswer": "看水景选拙政园，喜欢精巧庭院选网师园。留一整个上午细逛一座。",
+      "transfer": "苏南硕放机场到苏州古城出租车约45–80分钟、110–200元。上海机场换乘另计。",
+      "booking": "拙政园旁的是苏州博物馆本馆，出发前向馆方确认护照预约。",
+      "diet": "面条含小麦，常有肉汤或虾。菌菇汤底也要确认是否全素。",
+      "pitfall": "节假日园林名额紧张，狭窄河巷易拥挤。"
+    },
+    "stops": [
+      {
+        "name": "Humble Administrator’s Garden",
+        "nameZh": "拙政园",
+        "planEn": "Book the morning, then follow the canals to Pingjiang Road.",
+        "planZh": "预约早场，沿水巷去平江路。",
+        "en": "Check each visitor’s passport details.",
+        "zh": "核实每位游客护照资料。"
+      },
+      {
+        "name": "Tiger Hill",
+        "nameZh": "虎丘",
+        "planEn": "Climb to the leaning pagoda, then see the lanterns on Shantang Street.",
+        "planZh": "登山看斜塔，傍晚赏山塘街灯笼。",
+        "en": "Wear shoes with grip.",
+        "zh": "古台阶适合穿防滑鞋。"
+      },
+      {
+        "name": "Jinji Lake",
+        "nameZh": "金鸡湖",
+        "planEn": "Swap one old town evening for a lakeside walk.",
+        "planZh": "换个晚上到湖边散步。",
+        "en": "Choose one shore to avoid a long detour.",
+        "zh": "选定一侧湖岸，避免长距离绕行。"
+      }
+    ],
+    "modified": "2026-12-26",
+    "phrase": "请来一碗红汤面，浇头另放。",
+    "phraseEn": "Red broth noodles with the topping on the side, please.",
+    "waypoints": [
+      {
+        "name": "Humble Administrator’s Garden",
+        "nameZh": "拙政园"
+      },
+      {
+        "name": "Suzhou Museum Main Building",
+        "nameZh": "苏州博物馆本馆"
+      },
+      {
+        "name": "Pingjiang Road",
+        "nameZh": "平江路"
+      }
+    ],
+    "gallery": [
+      {
+        "author": "sunnysky_2008",
+        "source": "https://www.needpix.com/photo/462156/the-ancient-town-jiangnan",
+        "en": "Lanterns along a Jiangnan canal",
+        "zh": "江南河畔灯笼"
+      },
+      {
+        "author": "DEZALB",
+        "source": "https://www.needpix.com/photo/430661/suzhou-china-tradition",
+        "en": "Trees shading an old canal",
+        "zh": "老水巷的绿荫"
+      }
+    ],
+    "cover": {
+      "author": "DEZALB",
+      "source": "https://www.needpix.com/photo/430660/suzhou-china-tradition",
+      "en": "Suzhou canal and stone arch bridge",
+      "zh": "苏州水巷与石拱桥"
+    },
+    "scene": {
+      "author": "standy",
+      "source": "https://www.needpix.com/photo/361647/suzhou-carved-building-window",
+      "en": "Lattice windows and coloured glass",
+      "zh": "苏州彩色玻璃花窗"
+    },
+    "lon": 120.58,
+    "lat": 31.3,
+    "labelX": 444,
+    "labelY": 347,
+    "tone": "#445454",
+    "taxi": "拙政园",
+    "priceTier": 1
+  },
+  {
+    "slug": "kunming",
+    "name": "Kunming",
+    "nameZh": "昆明",
+    "province": "云南",
+    "airports": "KMG",
+    "days": 3,
+    "budget": "120–280",
+    "next": "guilin",
+    "interests": "outdoors culture food",
+    "source": "https://www.kunming.cn/en/",
+    "en": {
+      "seoTitle": "Kunming Visa-Free Transit | KMG to Dali & Lijiang",
+      "entryIntro": "Entering via Kunming Changshui (KMG)? Check which parts of Yunnan your 240-hour transit covers before booking trains to Dali or Lijiang.",
+      "theme": "Spring light & limestone spires",
+      "intro": "Take your first day slowly at Green Lake, then walk between the limestone pinnacles of the Stone Forest.",
+      "season": "Mar–May or Oct–Nov",
+      "note": "Kunming South is well outside the historic centre. In the hills carry a layer for sudden changes in weather.",
+      "sourceName": "InKunming local news",
+      "arrival": "Take Line 6 from the airport and change at East Coach Station for Line 3 toward the centre. Check the last connection after a late flight.",
+      "question": "Can I continue to Dali and Lijiang on 240-hour transit?",
+      "answer": "Both are listed in Yunnan. Shangri-La in Diqing is outside the nine approved areas. Check the entire journey including intermediate stops.",
+      "experienceTitle": "A lakeside morning and a university street",
+      "experience": "Circle the lotus ponds, stop at the former military academy and climb toward Wenlin Street for a Yunnan coffee.",
+      "dish": "Crossing-the-bridge rice noodles",
+      "food": "Oil keeps the broth extremely hot. Let the server show you the order for cooking each ingredient before adding the noodles.",
+      "stay": "Green Lake suits slow mornings. Choose a station hotel only after checking which station your train uses.",
+      "visitorQuestion": "Can I see the Stone Forest in half a day?",
+      "visitorAnswer": "Allow most of a day from central Kunming. The rail stop, visitor centre and scenic paths are separate parts of the journey.",
+      "transfer": "KMG → Dongfeng Square · Metro 6 and 3, 45–65 min, ¥5–10.",
+      "booking": "Ask the Stone Forest visitor centre about passport tickets and check which shuttle segments are included.",
+      "diet": "Rice noodle soup can contain poultry, fish and egg. Ask for a separate vegetable broth and fully cooked toppings.",
+      "pitfall": "Sun exposure is strong at altitude even in cool weather. Carry a hat and water."
+    },
+    "zh": {
+      "seoTitle": "昆明长水机场过境免签｜大理、丽江与云南活动范围",
+      "entryIntro": "从昆明长水机场入境？买大理、丽江火车票前，先核对云南240小时过境活动范围。",
+      "theme": "春城湖畔与石林奇峰",
+      "intro": "第一天在翠湖慢慢走，适应海拔后去石林穿行于石峰之间。",
+      "season": "3至5月或10至11月",
+      "note": "昆明南站离老城较远。山区天气变化快，记得带外套。",
+      "sourceName": "昆明信息港英文版",
+      "arrival": "从机场乘6号线，到东部汽车站换3号线进市区。晚班机要核对末班换乘时间。",
+      "question": "240小时过境能去大理、丽江吗？",
+      "answer": "大理、丽江均在云南允许范围内。迪庆州香格里拉不在列明的9个市州内，订票前请逐段核对途经地。",
+      "experienceTitle": "翠湖晨光与校园小巷",
+      "experience": "沿荷塘绕湖，看看陆军讲武堂旧址，走上文林街喝杯云南咖啡。",
+      "dish": "过桥米线",
+      "food": "浮油下的汤温很高。先请店员示范下料顺序，等食材熟透再下米线。",
+      "stay": "翠湖适合慢逛。住火车站附近先检查车票站名。",
+      "visitorQuestion": "石林能只安排半天吗？",
+      "visitorAnswer": "从市区出发建议留大半天。火车站、游客中心和景区步道之间还需接驳。",
+      "transfer": "长水机场至东风广场地铁6号线转3号线约45–65分钟、5–10元。",
+      "booking": "向石林游客中心确认护照购票方式和门票所含接驳范围。",
+      "diet": "米线汤底可含禽肉、鱼和蛋。可问独立素汤并将配菜煮熟。",
+      "pitfall": "高原凉天也要防晒，带好帽子与水。"
+    },
+    "stops": [
+      {
+        "name": "Green Lake Park",
+        "nameZh": "翠湖公园",
+        "planEn": "Walk beside the ponds and explore the old streets after lunch.",
+        "planZh": "上午沿池塘走，午后逛老街。",
+        "en": "Pace yourself at altitude.",
+        "zh": "刚到高原先放慢节奏。"
+      },
+      {
+        "name": "Stone Forest",
+        "nameZh": "石林风景区",
+        "planEn": "Follow a signed loop through the limestone and keep time for the return shuttle.",
+        "planZh": "沿标识穿过石林，预留回程接驳时间。",
+        "en": "Pack water and sun protection.",
+        "zh": "带水并做好防晒。"
+      },
+      {
+        "name": "Dianchi Lake",
+        "nameZh": "滇池海埂大坝",
+        "planEn": "Walk the waterfront and visit the Western Hills if skies are clear.",
+        "planZh": "沿湖散步，晴天可搭配西山。",
+        "en": "Check cable car operations before crossing.",
+        "zh": "过湖前确认索道运行。"
+      }
+    ],
+    "modified": "2026-12-26",
+    "phrase": "请帮我把米线配料煮熟，谢谢。",
+    "phraseEn": "Could you help me cook the toppings through, please?",
+    "waypoints": [
+      {
+        "name": "Green Lake Park",
+        "nameZh": "翠湖公园"
+      },
+      {
+        "name": "Military Academy",
+        "nameZh": "云南陆军讲武堂旧址"
+      },
+      {
+        "name": "Wenlin Street",
+        "nameZh": "文林街"
+      }
+    ],
+    "gallery": [
+      {
+        "author": "hbieser",
+        "source": "https://www.needpix.com/photo/465539/china-kunming-west-mountain",
+        "en": "Painted detail at the Western Hills",
+        "zh": "西山彩绘细节"
+      },
+      {
+        "author": "hbieser",
+        "source": "https://www.needpix.com/photo/345429/rock-rock-needles-rock-formations-china-kunming-stone-forest-stones-landscape-limestone",
+        "en": "A narrow gap in the stone towers",
+        "zh": "石林岩峰之间"
+      }
+    ],
+    "cover": {
+      "author": "hbieser",
+      "source": "https://www.needpix.com/photo/345412/china-kunming",
+      "en": "Limestone pinnacles in the Stone Forest",
+      "zh": "昆明石林峰丛"
+    },
+    "scene": {
+      "author": "MsPuff",
+      "source": "https://www.needpix.com/photo/439377/dianchi-lake-in-yunnan-province",
+      "en": "A jetty on Dianchi Lake",
+      "zh": "滇池栈桥"
+    },
+    "lon": 102.71,
+    "lat": 25.04,
+    "labelX": 80,
+    "labelY": 535,
+    "tone": "#775283",
+    "taxi": "翠湖公园",
+    "priceTier": 0
+  },
+  {
+    "slug": "changsha",
+    "name": "Changsha",
+    "nameZh": "长沙",
+    "province": "湖南",
+    "airports": "CSX",
+    "days": 2,
+    "budget": "120–260",
+    "next": "zhangjiajie",
+    "interests": "skyline culture food",
+    "source": "https://www.hnmuseum.com/en",
+    "en": {
+      "seoTitle": "Changsha Visa-Free Transit | CSX to Zhangjiajie by Train",
+      "entryIntro": "Landing at Huanghua (CSX) for Zhangjiajie? Check the Hunan travel area and book the right Changsha railway station.",
+      "theme": "Xiang River nights & chilli kitchens",
+      "intro": "Spend the afternoon among old courtyards below Yuelu Mountain and watch the skyline light up from the Xiang River.",
+      "season": "Mar–Apr or Oct–Nov",
+      "note": "Check the museum reservation calendar and bring the original passport used to book.",
+      "sourceName": "Hunan Museum",
+      "arrival": "The airport maglev goes to Changsha South. Line 6 runs toward the city. Check the full departure station name before buying an onward train.",
+      "question": "Does my Changsha entry cover Zhangjiajie too?",
+      "answer": "Both are within the Hunan travel area. Your rail ticket covers a domestic leg. Keep a confirmed onward ticket to another country or region within the same stay limit.",
+      "experienceTitle": "From a riverside pavilion to a night market",
+      "experience": "Begin by Du Fu Pavilion in daylight, take a taxi to the old lanes at Chaozong Street and finish with a snack near Wuyi Square.",
+      "dish": "Hunan stir-fried pork",
+      "food": "The green peppers are a main ingredient. For a milder meal order steamed eggs or plain greens as well.",
+      "stay": "Choose a side street off Wuyi Square for food and metro access. For quiet evenings try the west bank near university cafés.",
+      "visitorQuestion": "Is Orange Isle a quick stop between trains?",
+      "visitorAnswer": "The island is long. Allow for the walk to its southern end, entry checks and the ride back. With a short gap stay near your station.",
+      "transfer": "CSX → Changsha South · maglev, 25–40 min, ¥18–25 plus waiting time.",
+      "booking": "Check the Hunan Museum booking calendar and passport channel. Orange Isle may have separate access controls.",
+      "diet": "Stir-fried pork is spicy and may contain soy. Ask for greens without chilli, lard or oyster sauce.",
+      "pitfall": "Crowds can change metro access on festival nights. Check your return station first."
+    },
+    "zh": {
+      "seoTitle": "长沙入境去张家界｜黄花机场过境免签与高铁",
+      "entryIntro": "从黄花机场入境去张家界？核对湖南活动范围，买票时分清长沙的几个火车站。",
+      "theme": "湘江夜色与湘菜辣香",
+      "intro": "下午在岳麓山下看院落，傍晚去湘江边等城市亮灯。",
+      "season": "3至4月或10至11月",
+      "note": "查看博物院预约日历并带上订票所用的护照原件。",
+      "sourceName": "湖南博物院",
+      "arrival": "机场磁浮到长沙南站，地铁6号线进市区。订联程前核对下一程的完整出发站名。",
+      "question": "长沙过境入境也能去张家界吗？",
+      "answer": "两地均在湖南允许范围内。高铁票只是国内段，仍须持同一停留期限内前往第三国或地区的已确认后续客票。",
+      "experienceTitle": "从江边楼阁逛到夜市",
+      "experience": "天亮时从杜甫江阁出发，搭车到潮宗街钻老巷，最后到五一广场附近吃夜宵。",
+      "dish": "辣椒炒肉",
+      "food": "青椒是主料。怕辣可以搭配蒸蛋或清炒时蔬。",
+      "stay": "五一广场旁的小街方便夜宵和地铁出行，想清静可住河西高校咖啡馆附近。",
+      "visitorQuestion": "两班火车之间能快速逛橘子洲吗？",
+      "visitorAnswer": "洲头距离较远，还要算上入园核验和返程。换乘间隔短时建议留在车站附近。",
+      "transfer": "黄花机场至长沙南站磁浮约25–40分钟、18–25元，候车另计。",
+      "booking": "核实湖南博物院预约日历和护照渠道，橘子洲另外核对入园限制。",
+      "diet": "辣椒炒肉较辣，可能含大豆。清炒蔬菜可要求不放辣椒、猪油和蚝油。",
+      "pitfall": "节庆夜间地铁进出可能调整，提前查回程站。"
+    },
+    "stops": [
+      {
+        "name": "Hunan Museum",
+        "nameZh": "湖南博物院",
+        "planEn": "Start with the Mawangdui collection and take an evening river walk.",
+        "planZh": "上午看马王堆展览，晚上江边散步。",
+        "en": "Book ahead and carry your passport.",
+        "zh": "提前预约并带护照原件。"
+      },
+      {
+        "name": "Yuelu Academy",
+        "nameZh": "岳麓书院",
+        "planEn": "Visit the courtyards and walk up toward Aiwan Pavilion before lunch.",
+        "planZh": "逛书院庭院，午饭前走去爱晚亭。",
+        "en": "Check academy and mountain access separately.",
+        "zh": "分别核对书院与山岳景区入场要求。"
+      },
+      {
+        "name": "Orange Isle",
+        "nameZh": "橘子洲",
+        "planEn": "Choose a cooler morning for the river trail.",
+        "planZh": "挑凉爽的早晨走江边步道。",
+        "en": "Check the reservation and metro notices.",
+        "zh": "核对预约和地铁运营公告。"
+      }
+    ],
+    "modified": "2026-12-26",
+    "phrase": "我不太能吃辣，请推荐一道不放辣椒的菜。",
+    "phraseEn": "Could you recommend a dish made without chilli?",
+    "waypoints": [
+      {
+        "name": "Du Fu Pavilion",
+        "nameZh": "杜甫江阁"
+      },
+      {
+        "name": "Chaozong Street",
+        "nameZh": "潮宗街"
+      },
+      {
+        "name": "Wuyi Square",
+        "nameZh": "五一广场"
+      }
+    ],
+    "gallery": [
+      {
+        "author": "davidz",
+        "source": "https://www.needpix.com/photo/128216/high-speed-train-changsha-train-railway-station-gaotie-railway-station-train-tracks-transport",
+        "en": "A high-speed train at a Changsha platform",
+        "zh": "长沙站台旁的高铁列车"
+      },
+      {
+        "author": "lawrence2014ben",
+        "source": "https://www.needpix.com/photo/637855/changsha-train-station-street-photography-tower-clock",
+        "en": "Clock tower at Changsha railway station",
+        "zh": "长沙火车站钟楼"
+      }
+    ],
+    "cover": {
+      "author": "Jingdashu",
+      "source": "https://www.needpix.com/photo/792338/changsha-big-bird",
+      "en": "A bridge across the Xiang River",
+      "zh": "长沙湘江大桥与江面"
+    },
+    "scene": {
+      "author": "user1497528130",
+      "source": "https://www.needpix.com/photo/1199725/changsha-hunan-university",
+      "en": "Tiled roofs at Hunan University",
+      "zh": "湖南大学校园瓦檐"
+    },
+    "lon": 112.94,
+    "lat": 28.23,
+    "labelX": 448,
+    "labelY": 538,
+    "tone": "#943745",
+    "taxi": "杜甫江阁",
+    "priceTier": 0
   }
 ]

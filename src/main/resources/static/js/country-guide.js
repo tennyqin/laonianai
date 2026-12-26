@@ -51,7 +51,8 @@
         const input = {passport: get('passport').value, tripType: mode === 'transit' ? 'transit' : 'stay'};
         if (mode === 'transit') {
             Object.assign(input, {
-                transitArrival: get('transitArrival').value, transitDeparture: get('transitDeparture').value,
+                transitArrival: get('transitArrival').value.trim().replace(' ', 'T'),
+            transitDeparture: get('transitDeparture').value.trim().replace(' ', 'T'),
                 origin: get('origin').value, destination: get('destination').value, onward: get('onward').checked
             });
             return input;

@@ -16,7 +16,11 @@
     var checkLongTransit = page.selectedEntryMode === 'transit240';
 
     function tr(en, cn) { return zh ? cn : en; }
-    function value(id) { return byId(id)?.value || ''; }
+    function value(id) {
+        var field = byId(id);
+        var raw = field?.value || '';
+        return field?.getAttribute('type') === 'datetime-local' ? raw.trim().replace(' ', 'T') : raw;
+    }
     function checked(id) { return byId(id)?.checked === true; }
     function tripType() { return tripForm?.querySelector('input[name="tripType"]:checked')?.value || ''; }
     function connectionLength() {
@@ -48,6 +52,8 @@
         if (!tripForm) return;
         var stay = tripType() === 'stay';
         var transit = tripType() === 'transit';
+        setFields('hainan-choice', stay);
+        if (byId('regional-entry')) byId('regional-entry').checked = checkHainan;
         setFields('visit-fields', stay);
         setFields('stay-days-field', stay && !useDepartureDate);
         setFields('departureDateField', stay && useDepartureDate);
@@ -120,12 +126,14 @@
         target.replaceChildren(); target.className = 'result ' + (reply.status === 'eligible' ? 'ok' : reply.status === 'ineligible' || reply.status === 'invalid' ? 'bad' : 'warn');
         target.style.display = 'block';
         target.tabIndex = -1;
-        target.focus({preventScroll:true});
-        target.scrollIntoView({block:'nearest',behavior:'smooth'});
         addText(target, 'h3', titles[reply.status]);
-        addText(target, 'p', zh ? reply.messageZh : reply.messageEn);
-        if (reply.recommendedRoute && routeLabels[route]) addText(target, 'p', tr('Route checked: ', '本次核对路径：') + routeLabels[route]);
-        if (reply.indicativeLatestDeparture) addText(target,'p',tr('Indicative final day, subject to admission: ', '基础条件满足并获准入境时的参考最后停留日：') + reply.indicativeLatestDeparture + tr(' (China time)', '（中国时间）'));
+        if (reply.reason === 'transit24_port_check') {
+            addText(target, 'p', tr('Your connection meets the time and onward-route checks. Check these details before you travel.', '中转时间和第三地条件符合基础要求。出发前请继续确认以下事项。'));
+        } else {
+            addText(target, 'p', zh ? reply.messageZh : reply.messageEn);
+        }
+        if (reply.recommendedRoute && routeLabels[route] && reply.status !== 'eligible') addText(target, 'p', tr('Route checked: ', '本次核对路径：') + routeLabels[route]);
+        if (reply.indicativeLatestDeparture && !Object.values(reply.portReference || {}).includes('unknown')) addText(target,'p',tr('Indicative final day, subject to admission: ', '基础条件满足并获准入境时的参考最后停留日：') + reply.indicativeLatestDeparture + tr(' (China time)', '（中国时间）'));
         var reference = reply.portReference;
         if (reference) {
             for (var field of ['entry','exit']) {
@@ -179,7 +187,6 @@
                 byId('passport').focus();
             });
         }
-        if (reply.verifiedAsOf) addText(target,'p',tr('Rules last checked: ', '规则最近核对：') + reply.verifiedAsOf);
         if (reply.countingStart) addText(target, 'p', tr('Day 1: ', '第1天：') + reply.countingStart);
         if (reply.plannedDeparture) addText(target, 'p', tr('Planned departure: ', '计划离境日期：') + reply.plannedDeparture);
         if (reply.latestDeparture) {
@@ -196,15 +203,16 @@
                 ? '从免签停留的任意一日向前核对' + reply.cumulativeWindowDays + '日，累计免签停留不得超过' + reply.cumulativeDays + '日。持签证、居留证件等签证证件或APEC商旅卡停留的时间不计入。请核对历史记录和本次剩余额度。'
                 : 'For any day of your visa-free stay, look back ' + reply.cumulativeWindowDays + ' days. Visa-free stays must total no more than ' + reply.cumulativeDays + ' days. Time covered by a visa, residence document or APEC Business Travel Card is excluded. Check your stay history and remaining allowance.');
         }
+        if (reply.verifiedAsOf && !page.generalTransit) addText(target, 'small', tr('Rules last checked · ', '规则最近核对 · ') + reply.verifiedAsOf);
         var links = document.createElement('div'); links.className = 'links'; target.appendChild(links);
         if (reply.cumulativeDays && byId('stay-plan-form')) addLink(links,'#stay-calculator',tr('Calculate remaining days','计算剩余停留天数'),'article_calculator_jump');
-        if (reply.officialSource) addLink(links, reply.officialSource, tr('Verify the official source', '核对官方来源'), 'official_source_click');
+        if (reply.officialSource && !page.generalTransit) addLink(links, reply.officialSource, tr('Verify the official source', '核对官方来源'), 'official_source_click');
         if (reply.countingSource) addLink(links, reply.countingSource, route === 'hainan' ? tr('NIA stay calculation', '移民局停留计时规定') : tr('Official transit timing explanation', '官方过境计时说明（英文）'), 'official_source_click');
         if (reply.cumulativeSource) addLink(links, reply.cumulativeSource, tr('Official cumulative-stay explanation (Chinese)', '官方累计停留计时说明'), 'official_source_click');
         var policy = route === 'transit240' && page.longTransitListed ? 'transit' : route === 'hainan' && reply.officialSource ? 'hainan' : null;
         addLink(links, page.generalTransit ? '/visa-guide?lang=' + page.lang : '/country/' + encodeURIComponent(page.code) + (policy ? '/' + policy : '') + '?lang=' + page.lang, page.generalTransit ? tr('Visa options if this connection does not fit', '不符合时查看签证路径') : tr('Review country rules', '查看国家规则'), 'next_step_click');
         if(['pending', 'ineligible'].includes(reply.status) && !page.generalTransit)addLink(links,'/visa-guide?lang='+page.lang,tr('Check visa options','查看签证路径'),'next_step_click');
-        if(route === 'transit24')addLink(links,'/articles/leave-airport-china-24-hour-transit?lang='+page.lang,tr('Can I leave the airport?','可以离开机场吗？'),'next_step_click');
+        if(route === 'transit24' && !page.generalTransit)addLink(links,'/articles/leave-airport-china-24-hour-transit?lang='+page.lang,tr('Can I leave the airport?','可以离开机场吗？'),'next_step_click');
         if (policy === 'transit') {
             addLink(links, '/transit-ports?lang=' + page.lang, tr('Look up ports and permitted areas', '查询适用口岸和活动区域'), 'next_step_click');
             addLink(links, '/articles/multi-city-travel-240-hour-china-transit?lang=' + page.lang, tr('Check travel between cities', '核对多城市活动范围'), 'next_step_click');
@@ -214,6 +222,8 @@
             addLink(links, '/articles/return-onward-ticket-china-visafree?lang=' + page.lang, tr('Ticket preparation', '客票准备'), 'next_step_click');
             addLink(links, '/articles/24h-accommodation-registration-china?lang=' + page.lang, tr('Accommodation registration', '住宿登记'), 'next_step_click');
         }
+        target.focus({preventScroll:true});
+        target.scrollIntoView({block:'start'});
     }
 
     async function submit(tool) {
@@ -294,6 +304,11 @@
     if (tripForm) {
         tripForm.addEventListener('input', function (event) {
             invalidate('check');
+            if (event.target.id === 'regional-entry') {
+                checkHainan = event.target.checked;
+                byId('hainanOnly').checked = false;
+                byId('baiyunTransfer').value = 'none';
+            }
             if (event.target.name === 'tripType') {
                 checkHainan = checkHainan && tripType() === 'stay';
                 checkLongTransit = checkLongTransit && tripType() === 'transit';
@@ -338,10 +353,14 @@
         var checker = byId('eligibility-checker');
         checker.addEventListener('input', function () {
             page.code = value('nationality');
+            byId('short-time-hint').hidden = Number(value('days')) <= 24;
             invalidate('check');
             startCheck();
         });
-        checkButton.addEventListener('click', function () {
+        var shortForm = byId('short-connection');
+        shortForm.hidden = false;
+        shortForm.addEventListener('submit', function (event) {
+            event.preventDefault();
             startCheck();
             submit('check');
         });

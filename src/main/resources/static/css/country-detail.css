@@ -1,4 +1,4 @@
-﻿/** country‑detail.css 优化版，对齐首页绿色高端极简风格 修复非法软连字符、移动端、a11y、动画 **/
+/** country‑detail.css 优化版，对齐首页绿色高端极简风格 修复非法软连字符、移动端、a11y、动画 **/
 * {
     margin: 0;
     padding: 0;
@@ -28,7 +28,7 @@ body {
     color: #6B7280;
 }
 .breadcrumb a {
-    color: #059669;
+    color: #047453;
     text-decoration: none;
     transition: color .2s ease;
 }
@@ -203,7 +203,7 @@ body {
 }
 .faq-toggle {
     font-size: 20px;
-    color:#059669;
+    color:#047453;
     font-weight:bold;
     line-height:1;
     user-select:none;

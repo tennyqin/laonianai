@@ -9,15 +9,67 @@
         <div><h1 th:text="${zh?'下一站，去哪里？':'Where in China next?'}"></h1>
             <p th:text="${zh?'按兴趣挑选目的地，查入境条件，安排住处、吃喝和游玩路线。':'Pick a city, check entry rules and plan where to go, eat and stay.'}"></p>
         </div>
-        <label class="city-search" hidden><span th:text="${zh?'城市、景点、美食或机场代码':'City, sight, food or airport code'}"></span>
-            <input id="city-search" type="search" aria-controls="city-deck" th:placeholder="${zh?'上海、长城、火锅、PVG':'Shanghai, pandas, hotpot, PVG'}">
-        </label>
     </div>
     <nav class="city-jumps">
+        <a href="#visa-map" th:text="${zh?'按护照看地图 ↓':'Visa map by passport ↓'}"></a>
+        <a href="#city-search-heading" th:text="${zh?'浏览城市 ↓':'Browse cities ↓'}"></a>
         <a href="#routes" th:text="${zh?'跨城路线 ↓':'Multi-city trips ↓'}"></a>
         <a href="#updates" th:text="${zh?'出行提示 ↓':'Travel updates ↓'}"></a>
         <a th:href="@{/transit-ports(lang=${lang})}" th:text="${zh?'全部过境口岸 →':'All transit ports →'}"></a>
     </nav>
+    <section class="visa-atlas" id="visa-map">
+        <div class="atlas-info">
+            <div class="city-kicker" th:text="${zh?'入境方式地图':'Visa map'}"></div>
+            <h2 th:text="${zh?'我的护照可以去哪些城市？':'Where can I go with my passport?'}"></h2>
+            <form action="/cities#visa-map" method="get" data-action="city_map_submit" data-tool-task="map">
+                <input type="hidden" name="lang" th:value="${lang}">
+                <label for="map-country" th:text="${zh?'普通护照国籍':'Ordinary passport nationality'}"></label>
+                <div class="city-form">
+                    <select id="map-country" name="country" required>
+                        <option value="" th:text="${zh?'选择国籍':'Select passport'}"></option>
+                        <option th:each="p:${passports}" th:value="${p.key}" th:selected="${code==p.key}" th:text="${p.value}"></option>
+                        <option value="other" th:selected="${code=='other'}" th:text="${zh?'未列出':'Other nationality'}"></option>
+                    </select>
+                    <button class="search-btn" th:text="${zh?'查看地图':'Show map'}"></button>
+                </div>
+            </form>
+            <p th:if="${selected}"><strong th:text="${code=='other'?(zh?'其他护照':'Other passport'):passportName}"></strong>
+                <a class="clear-passport" th:href="@{/cities(lang=${lang})}+'#visa-map'" th:text="${zh?'清除':'Clear'}"></a></p>
+            <ul class="map-key">
+                <li class="general" th:text="${zh?'一般免签或双边互免':'General or bilateral waiver'}"></li>
+                <li class="transit" th:text="${zh?'240小时过境，须有第三地行程':'240-hour transit to a third country or region'}"></li>
+                <li class="regional" th:text="${zh?'海南区域或桂林指定团体政策':'Hainan regional or Guilin group route'}"></li>
+                <li class="review" th:text="${zh?'另查签证和其他豁免':'Check visas or other exemptions'}"></li>
+            </ul>
+            <small th:text="${zh?'每城按上方顺序显示首个可查路径。地图仅示意目的地，不表示口岸或获准区域边界。点击城市看全部条件及附近行程。':'The map shows the first listed option above for each destination. Points show cities, not entry ports or legal boundaries. Select a city for all options and nearby trips.'}"></small>
+            <details class="map-list"><summary th:text="${zh?'按城市查看文字列表和允许范围':'Text list and permitted transit areas'}"></summary>
+                <div th:each="c:${cities}">
+                    <a th:href="${selected==true} ? @{/city/{slug}(slug=${c.slug},lang=${lang},country=${code})}+'#entry' : @{/city/{slug}(slug=${c.slug},lang=${lang})}+'#entry'" th:text="${c.display(lang)}" data-action="city_map_open" th:attr="data-city=${c.slug}"></a>
+                    <span th:if="${selected}" th:text="${markers[c.slug]=='general'?(zh?'一般免签或互免':'General or mutual'):markers[c.slug]=='transit'?(zh?'过境':'Transit'):markers[c.slug]=='regional'?(zh?'区域或团体':'Regional or group'):(zh?'另查签证':'Check visa')}"></span>
+                    <small th:text="${(zh?'240小时区域 · ':'240-hour area · ')+@cityGuideService.area(c,lang)}"></small>
+                </div>
+            </details>
+            <small><a href="https://www.naturalearthdata.com/" th:text="${zh?'海岸线数据 · Natural Earth':'Coastlines · Natural Earth'}"></a> · <span th:text="${verified}"></span></small>
+        </div>
+        <button id="map-size" type="button" hidden class="map-size" aria-controls="map-canvas" aria-expanded="false" th:text="${zh?'放大地图':'Enlarge map'}"></button>
+        <div class="map-viewport" id="map-canvas" role="region" tabindex="0" th:aria-label="${zh?'目的地地图':'Destination map'}">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 816" role="group" th:aria-label="${zh?'中国旅行城市示意图':'Travel destinations in China'}">
+                <image href="/cities/coast.webp" width="800" height="816"/>
+                <g th:each="c:${cities}" th:class="${markers[c.slug]}">
+                    <line th:attr="x1=${c.x()},y1=${c.y()},x2=${c.labelX},y2=${c.labelY}"/>
+                    <a th:href="${selected==true} ? @{/city/{slug}(slug=${c.slug},lang=${lang},country=${code})}+'#entry' : @{/city/{slug}(slug=${c.slug},lang=${lang})}+'#entry'" data-action="city_map_open" th:attr="data-city=${c.slug}">
+                        <circle r="8" th:attr="cx=${c.x()},cy=${c.y()}"/>
+                        <rect rx="12" height="46" th:attr="width=${zh?108:c.name.length()*14+34},x=${c.labelX-(zh?54:c.name.length()*7+17)},y=${c.labelY-23}"/>
+                        <text text-anchor="middle" th:attr="x=${c.labelX},y=${c.labelY+9}" th:text="${c.display(lang)}"></text>
+                    </a>
+                </g>
+            </svg>
+        </div>
+    </section>
+    <h2 id="city-search-heading" th:text="${zh?'按兴趣选城市':'Explore by interest'}"></h2>
+        <label class="city-search" hidden><span th:text="${zh?'城市、景点、美食或机场代码':'City, sight, food or airport code'}"></span>
+            <input id="city-search" type="search" aria-controls="city-deck" th:placeholder="${zh?'上海、长城、火锅、PVG':'Shanghai, pandas, hotpot, PVG'}">
+        </label>
     <div class="city-filters" hidden role="group" th:aria-label="${zh?'按旅行兴趣筛选':'Filter by interest'}">
         <button type="button" data-interest="" aria-pressed="true" th:text="${zh?'全部城市':'All cities'}"></button>
         <button type="button" data-interest="food" aria-pressed="false" th:text="${zh?'美食与茶':'Food & tea'}"></button>
@@ -35,22 +87,9 @@
         <button type="button" id="city-reset" th:text="${zh?'清除筛选':'Clear filters'}"></button>
     </p>
     <section class="city-section" id="routes">
-        <h2 th:text="${zh?'坐高铁，串起两座城':'Two cities by rail'}"></h2>
-        <p th:text="${zh?'以下为行程建议。240小时过境免签须核对国籍、口岸、沿途区域和前往第三地的已确认客票。跨省不会重新计时。':'For 240-hour transit, check nationality, ports, every region crossed and confirmed onward travel to a third country or region. The clock continues across provinces.'}"></p>
-        <div class="city-pairs">
-            <article>
-                <h3><a th:href="@{/city/shanghai(lang=${lang})}" th:text="${zh?'上海':'Shanghai'}"></a> → <a th:href="@{/city/hangzhou(lang=${lang})}" th:text="${zh?'杭州':'Hangzhou'}"></a></h3>
-                <p th:text="${zh?'4天。先逛外滩和豫园，从上海虹桥站到杭州东站，余下两天游西湖和龙井。留意虹桥站与浦东机场之间的距离。':'4 days. Start with the Bund and Yu Garden. Take a train from Shanghai Hongqiao to Hangzhou East and spend two days by West Lake and the tea fields. Allow extra time from Pudong airport.'}"></p>
-            </article>
-            <article>
-                <h3><a th:href="@{/city/chengdu(lang=${lang})}" th:text="${zh?'成都':'Chengdu'}"></a> → <a th:href="@{/city/chongqing(lang=${lang})}" th:text="${zh?'重庆':'Chongqing'}"></a></h3>
-                <p th:text="${zh?'5天。成都前两天看熊猫、逛茶馆。第三天从成都东站出发，抵达重庆看夜景。后两天体验单轨和古镇。九寨沟超出四川过境免签范围。':'5 days. See pandas and teahouses on days 1–2. Leave Chengdu East on day 3 for Chongqing at dusk. Spend two days on the monorail and in Ciqikou. Jiuzhaigou falls outside the transit area.'}"></p>
-            </article>
-            <article>
-                <h3><a th:href="@{/city/guangzhou(lang=${lang})}" th:text="${zh?'广州':'Guangzhou'}"></a> → <a th:href="@{/city/shenzhen(lang=${lang})}" th:text="${zh?'深圳':'Shenzhen'}"></a></h3>
-                <p th:text="${zh?'3天。广州吃早茶、逛沙面。第二天从广州南站到深圳北站，傍晚去深圳湾。第三天逛华强北。若往返香港，先核对第三地要求。':'3 days. Start with dim sum and Shamian. Travel from Guangzhou South to Shenzhen North on day 2 for a sunset walk by the bay. Visit Huaqiangbei on day 3. A round trip from Hong Kong fails the third-region test.'}"></p>
-            </article>
-        </div>
+        <h2 th:text="${zh?'热门中国旅行路线':'Popular China travel routes'}"></h2>
+        <p th:text="${zh?'选一条路线，核对分日安排、交通换乘与免签要求。境内跨城不重新计算停留天数。':'Choose a route for day plans, train connections and a passport check. The stay limit continues across mainland cities.'}"></p>
+        <div th:replace="~{common/trip :: routes}"></div>
         <a class="text-link" href="https://www.12306.cn/en/index.html" th:text="${zh?'中国铁路12306时刻与购票 ↗':'Train times and tickets on China Railway 12306 ↗'}"></a>
     </section>
     <section class="city-section" id="updates">

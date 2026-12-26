@@ -108,3 +108,29 @@ test('checker can attribute the previous city page without leaking the query or 
     page.document.referrer = 'https://example.com/city/sanya';
     assert.equal(page.track('checker_start').entry_page_kind, undefined);
 });
+
+test('itinerary events keep the referring guide but omit form and query values', () => {
+    const page = analytics();
+    page.document.referrer = 'https://chinavisamap.com/routes/haikou-sanya?lang=en&country=us#city-trip';
+    page.document.body.dataset = { pageKind:'city', contentId:'haikou' };
+    const event = page.track('city_trip_complete', {
+        route:'multi_city', tool_task:'city_trip', result_reason:'pending',
+        entryDate:'2027-09-01', origin:'JP', destination:'KR', cities:['private'], entryPort:'private'
+    });
+    assert.equal(event.entry_page_kind, 'itinerary');
+    assert.equal(event.entry_content_id, 'haikou-sanya');
+    assert.equal(event.city_slug, 'haikou');
+    assert.equal(event.tool_task, 'city_trip');
+    assert.doesNotMatch(JSON.stringify(event), /JP|KR|private|country=|2027-09|#city-trip/);
+});
+
+test('map and itinerary links identify the destination once', () => {
+    const page = analytics();
+    page.document.body.dataset = { pageKind:'cities' };
+    const map = page.click('/city/harbin', 'city_map_open', {city:'harbin'});
+    assert.equal(map.length, 1);
+    assert.equal(map[0][2].city_slug, 'harbin');
+    const trip = page.click('/routes/chengdu-chongqing','itinerary_open',{route:'chengdu-chongqing'});
+    assert.equal(trip.length, 1);
+    assert.equal(trip[0][2].route,'chengdu-chongqing');
+});

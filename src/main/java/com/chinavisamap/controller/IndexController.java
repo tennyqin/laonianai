@@ -73,7 +73,7 @@ public class IndexController {
         }
         model.addAttribute("featuredCountries", featured);
 
-        String siteName = String.valueOf(allData.getOrDefault("siteName", "China Visa Free Guide 2026"));
+        String siteName = String.valueOf(allData.getOrDefault("siteName", "ChinaVisaMap"));
         String title = "zh".equals(currentLang)
                 ? String.valueOf(allData.getOrDefault("siteTitleZh", "2026中国免签政策指南"))
                 : String.valueOf(allData.getOrDefault("siteTitle", "China Visa-Free Policy 2026"));

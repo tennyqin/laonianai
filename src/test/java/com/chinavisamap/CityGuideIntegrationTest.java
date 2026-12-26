@@ -34,7 +34,7 @@ class CityGuideIntegrationTest {
     @Test void bilingualCityPagesAreDiscoverableAndUnique() throws Exception {
         String sitemap = page("/sitemap.xml");
         Set<String> titles = new HashSet<>();
-        assertEquals(10, cities.all().size());
+        assertEquals(16, cities.all().size());
         for (String lang : Arrays.asList("en", "zh")) {
             String hub = page("/cities?lang=" + lang);
             assertTrue(sitemap.contains("/cities?lang=" + lang));
@@ -59,6 +59,12 @@ class CityGuideIntegrationTest {
                 assertTrue(html.contains("src=\"" + photos + "-local.webp\""));
                 assertTrue(html.contains("alt=\"" + city.scene.alt(lang) + "\""));
                 assertTrue(html.contains(city.cover.source) && html.contains(city.scene.source));
+                assertTrue(html.contains("data-local=") && html.contains("id=\"trip-country\""));
+                Set<String> sources = new HashSet<>(Arrays.asList(city.cover.source, city.scene.source));
+                for (CityGuideService.Photo photo : city.gallery) {
+                    assertTrue(html.contains(photo.source));
+                    assertTrue(sources.add(photo.source), city.slug + " repeats a photo");
+                }
                 assertTrue(html.contains("data-place=\"" + city.phrase + "\""));
                 assertTrue(html.contains(city.phraseEn));
                 assertEquals(3, city.waypoints.size());
@@ -74,7 +80,7 @@ class CityGuideIntegrationTest {
                 }
                 JsonNode graph = mapper.readTree((String)response.getModelAndView().getModel().get("structuredData"));
                 assertEquals(city.cover.alt(lang), graph.at("/@graph/0/primaryImageOfPage/caption").asText());
-                assertEquals(2, graph.at("/@graph/0/image").size());
+                assertEquals(4, graph.at("/@graph/0/image").size());
                 assertEquals(city.scene.source, graph.at("/@graph/0/image/1/isBasedOn").asText());
                 assertTrue(titles.add(graph.at("/@graph/0/name").asText()));
                 assertEquals(3, graph.at("/@graph/0/mainEntity/includesAttraction").size());

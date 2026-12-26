@@ -17,6 +17,18 @@ public class CityGuideService {
         public String slug, name, nameZh, province, airports, budget, source, next, modified;
         public String phrase, phraseEn, interests;
         public Photo cover, scene;
+        public List<Photo> gallery;
+        public String tone, taxi;
+        public double lon, lat;
+        public int labelX, labelY, priceTier;
+
+        public boolean hainan() { return "海南".equals(province); }
+        public int x() { return (int)Math.round((lon - 96) * 20); }
+        public int y() { return (int)Math.round((49 - lat) * 24); }
+        public String hotel(int level) {
+            String[][] ranges = {{"120–240","260–500","650+"},{"160–320","350–680","850+"},{"220–400","480–900","1100+"}};
+            return ranges[priceTier][level];
+        }
         public int days;
         public Map<String, String> en, zh;
         public List<Stop> stops;
@@ -37,6 +49,25 @@ public class CityGuideService {
             for (Place waypoint : waypoints) terms.add(waypoint.name).add(waypoint.nameZh);
             return terms.add(en.get("theme")).add(zh.get("theme")).add(en.get("dish")).add(zh.get("dish")).toString();
         }
+    }
+
+    public static class Route {
+        public String slug, days;
+        public List<String> stops, articles;
+        public Map<String,String> en, zh;
+        public Map<String,String> copy(String lang) { return "zh".equals(lang) ? zh : en; }
+        public String title(String lang) { return copy(lang).get("title"); }
+    }
+    private final Map<String,Route> routes = new LinkedHashMap<>();
+    public Collection<Route> routes() { return Collections.unmodifiableCollection(routes.values()); }
+    public Route route(String slug) { return routes.get(slug); }
+
+    public List<Route> routesForArticle(String article) {
+        List<Route> related = new ArrayList<>();
+        for (Route route : routes.values()) {
+            if (route.articles.contains(article)) related.add(route);
+        }
+        return related;
     }
 
     public static class Photo {
@@ -73,13 +104,25 @@ public class CityGuideService {
                 LocalDate.parse(city.modified);
                 if (!city.slug.matches("[a-z-]+") || cities.put(city.slug, city) != null
                         || !provinces.containsKey(city.province) || city.stops.isEmpty()
-                        || !city.en.keySet().equals(city.zh.keySet()) || cityPorts(city, "en").isEmpty()
+                        || !city.en.keySet().equals(city.zh.keySet()) || (cityPorts(city, "en").isEmpty() && !"suzhou".equals(city.slug))
+                        || !city.tone.matches("#[0-9a-f]{6}") || city.priceTier < 0 || city.priceTier > 2
+                        || city.x()<0 || city.x()>800 || city.y()<0 || city.y()>816
                         || !hasText(city.phrase, city.phraseEn, city.interests)
                         || city.waypoints == null || city.waypoints.isEmpty()
                         || city.waypoints.stream().anyMatch(p -> !hasText(p.name, p.nameZh))
                         || city.stops.stream().anyMatch(s -> !hasText(s.name, s.nameZh, s.en, s.zh, s.planEn, s.planZh))
                         || !validCopy(city.en) || !validCopy(city.zh) || !validPhotos(city)) {
                     throw new IllegalStateException("Invalid city data: " + city.slug);
+                }
+            }
+        }
+        try (InputStream input = new ClassPathResource("city-routes.json").getInputStream()) {
+            for (Route route : mapper.readValue(input, Route[].class)) {
+                if (!route.slug.matches("[a-z-]+") || routes.put(route.slug,route)!=null ||
+                        route.articles == null || route.stops.size()<2 || !cities.keySet().containsAll(route.stops) ||
+                        !route.en.keySet().equals(route.zh.keySet()) || !route.en.keySet().containsAll(route.stops) ||
+                        !route.en.keySet().containsAll(Arrays.asList("title","question","answer","transport"))) {
+                    throw new IllegalStateException("Invalid itinerary " + route.slug);
                 }
             }
         }
@@ -94,12 +137,13 @@ public class CityGuideService {
 
     private static boolean validCopy(Map<String, String> copy) {
         return copy.keySet().containsAll(Arrays.asList("experienceTitle", "experience", "dish", "food",
-                "stay", "visitorQuestion", "visitorAnswer", "seoTitle", "entryIntro")) && copy.values().stream().allMatch(StringUtils::hasText);
+                "stay", "visitorQuestion", "visitorAnswer", "seoTitle", "entryIntro", "transfer", "booking", "diet", "pitfall")) && copy.values().stream().allMatch(StringUtils::hasText);
     }
 
     private static boolean validPhotos(City city) {
         if (city.cover == null || !city.cover.valid() || city.scene == null || !city.scene.valid()) return false;
-        for (String suffix : Arrays.asList(".webp", "-card.webp", "-local.webp")) {
+        if (city.gallery == null || city.gallery.size()!=2 || !city.gallery.stream().allMatch(Photo::valid)) return false;
+        for (String suffix : Arrays.asList(".webp", "-card.webp", "-local.webp", "-view1.webp", "-view2.webp")) {
             if (!new ClassPathResource("static/cities/" + city.slug + suffix).exists()) return false;
         }
         return true;
@@ -125,6 +169,39 @@ public class CityGuideService {
         AIRPORTS.put("张家界荷花","DYG");
         AIRPORTS.put("三亚凤凰","SYX");
         AIRPORTS.put("海口美兰","HAK");
+        AIRPORTS.put("哈尔滨太平","HRB");
+        AIRPORTS.put("长沙黄花","CSX");
+        AIRPORTS.put("昆明长水","KMG");
+        AIRPORTS.put("桂林两江","KWL");
+        AIRPORTS.put("苏南硕放","WUX");
+        AIRPORTS.put("天津滨海","TSN");
+        AIRPORTS.put("石家庄正定","SJW");
+        AIRPORTS.put("沈阳桃仙","SHE");
+        AIRPORTS.put("大连周水子","DLC");
+        AIRPORTS.put("南京禄口","NKG");
+        AIRPORTS.put("扬州泰州","YTY");
+        AIRPORTS.put("宁波栎社","NGB");
+        AIRPORTS.put("温州龙湾","WNZ");
+        AIRPORTS.put("义乌","YIW");
+        AIRPORTS.put("合肥新桥","HFE");
+        AIRPORTS.put("黄山屯溪","TXN");
+        AIRPORTS.put("福州长乐","FOC");
+        AIRPORTS.put("厦门高崎","XMN");
+        AIRPORTS.put("泉州晋江","JJN");
+        AIRPORTS.put("武夷山","WUS");
+        AIRPORTS.put("济南遥墙","TNA");
+        AIRPORTS.put("青岛胶东","TAO");
+        AIRPORTS.put("烟台蓬莱","YNT");
+        AIRPORTS.put("威海大水泊","WEH");
+        AIRPORTS.put("郑州新郑","CGO");
+        AIRPORTS.put("武汉天河","WUH");
+        AIRPORTS.put("揭阳潮汕","SWA");
+        AIRPORTS.put("贵阳龙洞堡","KWE");
+        AIRPORTS.put("太原武宿","TYN");
+        AIRPORTS.put("南昌昌北","KHN");
+        AIRPORTS.put("南宁吴圩","NNG");
+        AIRPORTS.put("北海福成","BHY");
+        AIRPORTS.put("丽江三义","LJG");
     }
 
     public Map<String,String> portChoices(String lang) {
@@ -134,12 +211,18 @@ public class CityGuideService {
             String[] translations = row.get("portsEn").split(", ");
             if (names.length != translations.length) throw new IllegalStateException("Unpaired transit ports");
             for (int i=0; i<names.length; i++) {
-                String airport = AIRPORTS.get(names[i].replace("国际机场口岸", ""));
+                String airport = AIRPORTS.get(names[i].replaceFirst("(国际)?机场口岸$", ""));
                 String label = "zh".equals(lang) ? names[i] : translations[i];
                 options.put(names[i], airport == null ? label : airport + " · " + label);
             }
         }
         return options;
+    }
+
+    public List<City> guidesIn(String province) {
+        List<City> result = new ArrayList<>();
+        for (City city : all()) if (province.equals(city.province)) result.add(city);
+        return result;
     }
 
     public Map<String,String> areaChoices(String lang) {

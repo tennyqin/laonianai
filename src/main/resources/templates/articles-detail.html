@@ -11,14 +11,14 @@
     <link rel="alternate" hreflang="en" th:href="${hreflang['en']}">
     <link rel="alternate" hreflang="zh" th:href="${hreflang['zh']}">
     <link rel="alternate" hreflang="x-default" th:href="${hreflang['x-default']}">
-    <link rel="stylesheet" href="/css/index.css?20261107-review">
-    <link rel="stylesheet" href="/css/country-detail.css?20260905">
+    <link rel="stylesheet" href="/css/index.css?v=20261226c">
+    <link rel="stylesheet" href="/css/country-detail.css?v=20261226b">
     <link rel="stylesheet" href="/css/footer.css?20260905">
-    <link rel="stylesheet" href="/css/art-detail.css?20260905">
-    <link rel="stylesheet" href="/css/stay.css?v=20261225" th:if="${article['id']=='calculate-visafree-stay-days-china' or article['id']=='china-visafree-multiple-entry-rules'}">
-    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="/css/art-detail.css?v=20261226b">
+    <link rel="stylesheet" href="/css/stay.css?v=20261226b" th:if="${article['id']=='calculate-visafree-stay-days-china' or article['id']=='china-visafree-multiple-entry-rules'}">
     <div th:replace="~{common/ga :: google-analytics}"></div>
 <style>.related-article-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card .related-article{display:block;border:1px solid #e5e7eb;border-radius:12px;padding:14px;text-decoration:none;color:#1f2937;background:#fbfdfc}.related-article strong{display:block;line-height:1.5;margin-bottom:5px}.related-article small{display:block;color:#64748b;line-height:1.5}@media(max-width:640px){.related-article-list{grid-template-columns:1fr}}</style>
+    <th:block th:replace="~{common/header :: styles}"></th:block>
 </head>
 <body data-page-kind="article" th:attr="data-content-id=${article.id}">
 <div th:replace="~{common/header :: site-header}"></div>
@@ -67,6 +67,27 @@
         <style>.article-task{margin:18px 0;padding:18px;border:1px solid #a7f3d0;border-radius:12px;background:#f0fdf4;line-height:1.7;scroll-margin-top:90px}.article-task a{display:inline-block;margin:5px 20px 5px 0;color:#047857;font-weight:700;min-height:30px}.article-task a.article-primary-tool{display:block;width:fit-content;max-width:100%;box-sizing:border-box;padding:11px 16px;border-radius:9px;background:#047857;color:#fff;text-decoration:none}.article-task p{margin:8px 0}</style>
         <div class="article-content" th:utext="${lang == 'en' ? article.contentEn : article.contentZh}"></div>
     </div>
+    <th:block th:with="plans=${@cityGuideService.routesForArticle(article['id'])},zh=${lang=='zh'}">
+        <section class="card" th:if="${!plans.isEmpty() or article['id']=='asean-guilin-six-day-group-visa-free'}">
+            <h2 th:text="${zh?'按目的地规划行程':'Plan your trip by destination'}"></h2>
+            <div class="related-article-list">
+                <a th:each="plan:${plans}" class="related-article" data-action="itinerary_open" th:attr="data-route=${plan.slug}"
+                   th:href="@{/routes/{slug}(slug=${plan.slug},lang=${lang})}">
+                    <strong th:text="${plan.title(lang)}"></strong>
+                    <small th:text="${plan.copy(lang).question}"></small>
+                </a>
+                <a th:if="${article['id']=='asean-guilin-six-day-group-visa-free'}" class="related-article"
+                   th:href="@{/city/guilin(lang=${lang})}" data-action="city_open" data-city="guilin">
+                    <strong th:text="${zh?'桂林与阳朔':'Guilin and Yangshuo'}"></strong>
+                    <small th:text="${zh?'核对入境方式、两江机场接驳与漓江游船码头。':'Check entry options, transfers from KWL and Li River cruise piers.'}"></small>
+                </a>
+                <a class="related-article" th:href="@{/cities(lang=${lang})}+'#visa-map'" data-action="city_map_view">
+                    <strong th:text="${zh?'按护照看城市地图':'Visa map by passport'}"></strong>
+                    <small th:text="${zh?'比较各城市可查的免签路径和允许过境范围。':'Compare city entry options and permitted transit areas.'}"></small>
+                </a>
+            </div>
+        </section>
+    </th:block>
     <div class="card" th:if="${relatedCountryNames != null and !relatedCountryNames.isEmpty()}">
         <h3 th:text="${lang == 'en' ? 'Visa policy guides for this article' : '本文相关的国家签证指南'}" style="margin: 4px 4px 12px 4px;"></h3>
         <div class="related-article-list">

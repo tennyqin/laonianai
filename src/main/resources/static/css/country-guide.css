@@ -2,7 +2,7 @@
   color-scheme: light;
   --ink: #162c28;
   --muted: #47615a;
-  --brand: #137159;
+  --brand: #006e56;
   --brand-deep: #0d5946;
   --paper: #f5f8f5;
   --line: #d8e3de;
@@ -26,7 +26,8 @@ section[id] { scroll-margin-top: 16px; }
 .guide-width { width: min(calc(100% - 40px), 880px); margin-inline: auto; }
 .guide-header { background: #fff; border-bottom: 1px solid var(--line); }
 .header-row { min-height: 66px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0 20px; }
-.guide-brand { color: var(--ink); font-size: 1.12rem; font-weight: 750; text-decoration: none; }
+.guide-brand { display: inline-flex; align-items: center; gap: 7px; color: #103932; font: 700 21px/1.25 "Segoe UI", sans-serif; letter-spacing: -.8px; text-decoration: none; min-height: 48px; }
+.guide-brand em { color: var(--brand); font-style: normal; }
 .header-links, .language-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; }
 .header-links a, .language-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: 0.925rem; }
 .guide-hero { padding: clamp(24px, 4vw, 54px) 0 clamp(24px, 4vw, 45px); background: var(--hero); }

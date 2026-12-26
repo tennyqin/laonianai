@@ -1,0 +1,76 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<section th:fragment="trip" id="city-trip" class="city-section itinerary" th:with="zh=${lang=='zh'}">
+    <div class="city-kicker" th:text="${zh?'行程核对 · 中国大陆':'Trip checker · Mainland China'}"></div>
+    <h2 th:text="${zh?'这条路线可以免签吗？':'Can I travel this route visa-free?'}"></h2>
+    <p th:text="${zh?'适用于持普通护照来华旅游。请选择紧邻中国大陆的前后两站，香港、澳门和台湾按不同地区选择。':'For visitors travelling on ordinary passports for tourism. Select the two stops immediately before and after mainland China. Hong Kong, Macao and Taiwan are separate choices.'}"></p>
+    <form id="multi-trip" hidden>
+        <div class="journey-grid">
+            <label><span th:text="${zh?'普通护照国籍':'Passport nationality'}"></span>
+                <select id="trip-country" required>
+                    <option value="" th:text="${zh?'选择国籍':'Select passport'}"></option>
+                    <option th:each="p:${passports}" th:value="${p.key}" th:selected="${code==p.key}" th:text="${p.value}"></option>
+                    <option value="other" th:selected="${code=='other'}" th:text="${zh?'未列出':'Other nationality'}"></option>
+                </select>
+            </label>
+            <label th:each="field:${ {'origin','destination'} }">
+                <span th:text="${field=='origin'?(zh?'前一国家或地区':'Arriving from'):(zh?'下一国家或地区':'Leaving for')}"></span>
+                <select th:id="${'trip-'+field}" required>
+                    <option value="" th:text="${zh?'选择国家或地区':'Country or region'}"></option>
+                    <option th:each="p:${regions}" th:value="${p.key}" th:selected="${field=='destination' and route!=null and route.slug.endsWith('hong-kong') and p.key=='HK'}" th:text="${p.value}"></option>
+                </select>
+            </label>
+        </div>
+        <fieldset class="journey-stops">
+            <legend th:text="${zh?'大陆停留城市，按行程顺序选择':'Mainland stops · Select in travel order'}"></legend>
+            <div class="stop-list">
+                <label th:each="c:${stopOptions}"><input type="checkbox" name="stop" th:value="${c.slug}" th:checked="${preset.contains(c.slug)}"><span th:text="${c.display(lang)}"></span></label>
+            </div>
+            <details class="journey-sides"><summary th:text="${zh?'加选周边目的地（含九寨沟、雪乡、大理等）':'Add side trips including Jiuzhaigou, Snow Town and Dali'}"></summary>
+                <div class="stop-list"><label th:each="p:${sideTrips}"><input type="checkbox" name="stop" th:value="${p.key}"><span th:text="${p.value}"></span></label></div>
+            </details>
+        </fieldset>
+        <div class="journey-grid">
+            <label><span th:text="${zh?'入境日（中国当地时间）':'Entry date in China'}"></span>
+                <input id="trip-date" type="date" placeholder="YYYY-MM-DD" required th:value="${today}" max="2100-12-31"></label>
+            <label><span th:text="${zh?'离境日（可选，自动计算天数）':'Departure date (optional, counts days)'}"></span>
+                <input id="trip-leave" type="date" placeholder="YYYY-MM-DD" max="2100-12-31" aria-describedby="trip-timing"></label>
+            <label><span th:text="${zh?'大陆停留天数（次日为第1天）':'Days from the day after entry'}"></span>
+                <input aria-describedby="trip-timing" id="trip-days" type="number" min="1" max="365" step="1" required th:value="${suggestedDays}"></label>
+        </div>
+        <small id="trip-timing" th:text="${zh?'按中国大陆当地日期填一次连续行程，或留空离境日直接填写天数。互免按协定另计。当天离境请用完整护照查询，24小时内转机可用短时过境工具。':'Use mainland China dates for one continuous stay. Leave departure blank to enter days instead. Bilateral agreements may count differently. For same-day trips use the full passport checker or the 24-hour connection tool.'}"></small>
+        <div class="journey-grid port-options">
+            <label th:each="field:${ {'entryPort','exitPort'} }">
+                <span th:text="${field=='entryPort'?(zh?'过境入境口岸（可选）':'Transit entry port (optional)'):(zh?'过境出境口岸（可选）':'Transit exit port (optional)')}"></span>
+                <select th:id="${'trip-'+field}">
+                    <option value="" th:text="${zh?'尚未确定':'Undecided'}"></option>
+                    <option th:each="p:${portChoices}" th:value="${p.key}" th:text="${p.value}"></option>
+                    <option th:if="${field=='exitPort'}" value="guangdong-other" th:text="${zh?'广东其他对外开放口岸':'Another open port in Guangdong'}"></option>
+                    <option value="other" th:text="${zh?'不在名单内':'Not listed'}"></option>
+                </select>
+            </label>
+        </div>
+        <label class="journey-check"><input id="trip-valid" type="checkbox"><span th:text="${zh?'我的普通护照全程有效，已核实相应入境方式的剩余有效期要求。':'My ordinary passport is valid for this trip and meets the remaining validity requirement for my entry route.'}"></span></label>
+        <label class="journey-check"><input id="trip-ticket" type="checkbox"><span th:text="${zh?'我持有已确认日期和座位的后续国际联程客票。':'I have a confirmed onward international ticket with a fixed date and seat.'}"></span></label>
+        <label class="journey-check" id="trip-island" hidden><input id="trip-hainan" type="checkbox"><span th:text="${zh?'全程限海南并从海南开放口岸直接进出。':'My entire mainland stay is in Hainan with entry and exit directly through open Hainan ports.'}"></span></label>
+        <button class="search-btn" type="submit" th:text="${zh?'比较入境方式':'Compare my entry options'}"></button>
+        <div id="journey-result" hidden tabindex="-1" role="status" aria-live="polite"></div>
+    </form>
+    <noscript><a th:href="@{/(lang=${lang})}" th:text="${zh?'按护照查看完整政策，交互查询需开启 JavaScript。':'Review rules by passport. Enable JavaScript for trip comparison.'}"></a></noscript>
+    <small th:text="${zh?'只核对所选地点，未自动检查沿途经停、绕行、班次或实际获准期限。准入以边检决定为准。':'Only selected stops are checked. Verify all intermediate stops, detours and schedules separately. Border inspection decides admission and length of stay.'}"></small>
+    <nav class="city-jumps"><a th:href="@{/transit-ports(lang=${lang})}" th:text="${zh?'65个口岸与活动范围':'65 ports & travel areas'}"></a>
+        <a th:href="${zh?'https://www.nia.gov.cn/n741440/n741577/c1731205/content.html':'https://en.nia.gov.cn/n147418/n147463/c183412/content.html'}" th:text="${zh?'移民局过境原文 ↗':'Official NIA transit rules ↗'}"></a>
+        <a th:href="@{/transit-check(lang=${lang})}" th:text="${zh?'核对24小时过境':'24-hour connections'}"></a>
+        <a th:href="@{/articles/multi-city-travel-240-hour-china-transit(lang=${lang})}" th:text="${zh?'跨城过境规则':'Multi-city transit rules'}"></a></nav>
+    <script defer src="/js/city-trip.js?v=20261226b"></script>
+</section>
+<div th:fragment="routes" class="route-cards" th:with="zh=${lang=='zh'}">
+    <a class="route-card" th:each="plan:${routes}" th:href="${selected==true} ? @{/routes/{slug}(slug=${plan.slug},lang=${lang},country=${code})} : @{/routes/{slug}(slug=${plan.slug},lang=${lang})}"
+       data-action="itinerary_open" th:attr="data-route=${plan.slug}">
+        <img th:src="|/cities/${plan.stops[0]}-card.webp|" alt="" width="576" height="320" loading="lazy">
+        <div><small th:text="${plan.days+(zh?'天':' days')}"></small><strong th:text="${plan.title(lang)}"></strong>
+            <span th:text="${plan.copy(lang).question}"></span></div>
+    </a>
+</div>
+</body></html>

@@ -18,15 +18,15 @@
             <label class="stay-js" hidden th:if="${fixed==null}">
                 <span th:text="${zh?'本次入境方式':'Entry route'}"></span>
                 <select id="plan-mode">
-                    <option value="direct" th:text="${zh?'一般入境（单方面或互免）':'General visit or bilateral waiver'}"></option>
+                    <option value="direct" th:text="${zh?'一般免签或互免':'General or bilateral'}"></option>
                     <option value="transit240" th:text="${zh?'240小时过境':'240-hour transit'}"></option>
-                    <option value="hainan" th:text="${zh?'海南区域免签（直达）':'Hainan only, direct via Hainan ports'}"></option>
+                    <option value="hainan" th:text="${zh?'直达海南免签':'Hainan only (direct)'}"></option>
                 </select>
             </label>
             <label hidden class="stay-js"><span th:text="${zh?'入境日（中国时间）':'Entry date in China'}"></span>
-                <input type="date" id="plan-entry" disabled required max="2100-12-31"></label>
+                <input type="date" placeholder="YYYY-MM-DD" id="plan-entry" disabled required max="2100-12-31"></label>
             <label hidden class="stay-js"><span th:text="${zh?'计划离境日（可选）':'Planned departure (optional)'}"></span>
-                <input type="date" id="plan-exit" max="2100-12-31"></label>
+                <input type="date" placeholder="YYYY-MM-DD" id="plan-exit" max="2100-12-31"></label>
         </div>
         <p id="plan-context" hidden></p>
         <fieldset id="plan-history" hidden disabled>
@@ -43,6 +43,6 @@
     </form>
     <div id="stay-result" hidden role="status" aria-live="polite" tabindex="-1"></div>
     <small th:text="${zh?'以中国当地日期计算，仅供行程规划。最终以边检核准的入境和停留期限为准。':'Uses China local dates. Your admission and actual stay limit are determined at border inspection.'}"></small>
-    <script defer src="/js/stay.js?v=20261225"></script>
+    <script defer src="/js/stay.js?v=20261226b"></script>
 </div>
 </body></html>

@@ -8,6 +8,8 @@ import org.springframework.stereotype.Service;
 import java.util.Collections;
 import java.util.Map;
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.util.Locale;
 
 /**
  * Single source for site-level verification/update metadata.
@@ -32,6 +34,12 @@ public class SiteMetadataService {
     public String lastVerified() {
         String value = text("siteDataLastVerified");
         return value.isEmpty() ? "2026-09-13" : value;
+    }
+
+    public String verificationLabel(String lang) {
+        LocalDate date = LocalDate.parse(lastVerified());
+        String pattern = "zh".equals(lang) ? "yyyy年M月d日" : "MMM d, yyyy";
+        return date.format(DateTimeFormatter.ofPattern(pattern, Locale.ENGLISH));
     }
 
     public String contentLastModified() {

@@ -1,96 +1,71 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <th:block th:fragment="styles">
+        <link rel="icon" href="/brand.svg" type="image/svg+xml">
+        <link rel="stylesheet" href="/css/site.css?v=20261226c">
+        <noscript><style>
+            @media(max-width:1000px) {
+                .site-header { position:static }
+                .site-header-inner { flex-wrap:wrap }
+                .site-nav-toggle { display:none }
+                .site-nav { display:flex; position:static; width:100%; order:3; box-shadow:none; max-height:none }
+            }
+        </style></noscript>
+        <script src="/js/navigation.js?v=20261226c" defer></script>
+    </th:block>
+</head>
 <body>
-<header th:fragment="site-header" class="site-header">
-    <a class="skip-link" href="#main-content" th:text="${lang=='en'?'Skip to main content':'跳至正文'}"></a>
+<header th:fragment="site-header" class="site-header" th:with="zh=${lang=='zh'},path=${#request.requestURI}">
+    <a class="skip-link" href="#main-content" th:text="${zh?'跳至正文':'Skip to main content'}"></a>
     <div class="site-header-inner">
-        <a class="site-logo" th:href="@{/(lang=${lang})}" aria-label="China Visa Free Guide">China Visa Free Guide</a>
+        <a class="site-logo" th:href="@{/(lang=${lang})}" th:aria-label="${zh?'ChinaVisaMap 首页':'ChinaVisaMap home'}">
+            <img src="/brand.svg" alt="" width="40" height="42">
+            <span>China<em>Visa</em>Map</span>
+        </a>
         <button class="site-nav-toggle" type="button" aria-expanded="false" aria-controls="site-primary-nav">
-            <span></span><span></span><span></span>
-            <span class="sr-only" th:text="${lang=='en'?'Open menu':'打开菜单'}"></span>
+            <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg>
+            <span class="sr-only" th:text="${zh?'打开菜单':'Open menu'}"></span>
         </button>
-        <nav id="site-primary-nav" class="site-nav" aria-label="Primary navigation">
-            <a th:href="@{/(lang=${lang})}" th:classappend="${#request.requestURI=='/'?'active':''}" th:text="${lang=='en'?'Home':'首页'}"></a>
-
-            <!-- The homepage already has the policy section tabs directly below the header.
-                 Keep the global policy links on all other pages so they return to the
-                 corresponding section of the homepage without duplicating the tabs on home. -->
-            <th:block th:if="${#request.requestURI != '/'}">
-                <a th:href="${'/?lang=' + lang + '#unilateral'}"
-                   th:classappend="${type=='unilateral'?'active':''}"
-                   th:text="${lang=='en'?'Unilateral':'单方面免签'}"></a>
-                <a th:href="${'/?lang=' + lang + '#mutual'}"
-                   th:classappend="${type=='mutual'?'active':''}"
-                   th:text="${lang=='en'?'Mutual':'互免签证'}"></a>
-                <a th:href="${'/?lang=' + lang + '#transit'}"
-                   th:classappend="${type=='transit'?'active':''}"
-                   th:text="${lang=='en'?'Transit':'过境免签'}"></a>
-                <a th:href="${'/?lang=' + lang + '#hainan'}"
-                   th:classappend="${type=='hainan'?'active':''}"
-                   th:text="${lang=='en'?'Hainan':'海南免签'}"></a>
-            </th:block>
-
-            <a th:href="@{/transit-check(lang=${lang})}" th:classappend="${#request.requestURI=='/transit-check'?'active':''}" th:text="${lang=='en'?'24-hour Check':'24小时检查'}"></a>
-            <a th:href="@{/visa-guide(lang=${lang})}" th:classappend="${#request.requestURI=='/visa-guide'?'active':''}" th:text="${lang=='en'?'Visa Guide':'签证指南'}"></a>
-            <a th:href="@{/cities(lang=${lang})}" th:classappend="${#request.requestURI=='/cities' or #request.requestURI.startsWith('/city/')?'active':''}" th:text="${lang=='en'?'Cities':'城市指南'}"></a>
-            <a th:href="@{/articles(lang=${lang})}" th:classappend="${#request.requestURI.startsWith('/articles')?'active':''}" th:text="${lang=='en'?'Travel Guides':'旅行指南'}"></a>
-            <div class="site-lang mobile-lang" aria-label="Language">
-                <a th:href="${city != null and selected == true} ? @{${#request.requestURI}(lang='en',country=${code})} + '#entry' : @{${#request.requestURI}(lang='en')}" th:classappend="${lang=='en'?'active':''}">EN</a>
-                <span aria-hidden="true">|</span>
-                <a th:href="${city != null and selected == true} ? @{${#request.requestURI}(lang='zh',country=${code})} + '#entry' : @{${#request.requestURI}(lang='zh')}" th:classappend="${lang=='zh'?'active':''}">中文</a>
-            </div>
+        <nav id="site-primary-nav" class="site-nav" th:aria-label="${zh?'网站导航':'Primary navigation'}">
+            <details class="site-group" th:classappend="${path=='/visa-guide' or path.startsWith('/country/')?'active':''}">
+                <summary th:text="${zh?'签证与免签':'Visa rules'}"></summary>
+                <div class="nav-panel">
+                    <a th:href="@{/(lang=${lang})}+'#trip-start-title'" th:text="${zh?'按护照查询':'Check by passport'}"></a>
+                    <a th:href="@{/(lang=${lang})}+'#comparison'" th:text="${zh?'比较免签政策':'Compare visa-free options'}"></a>
+                    <a th:href="@{/(lang=${lang})}+'#unilateral'" th:text="${zh?'单方面免签':'Unilateral visa exemption'}"></a>
+                    <a th:href="@{/(lang=${lang})}+'#mutual'" th:text="${zh?'互免签证':'Mutual visa exemption'}"></a>
+                    <a th:href="@{/(lang=${lang})}+'#hainan'" th:text="${zh?'海南30天免签':'Hainan 30-day exemption'}"></a>
+                    <a th:href="@{/(lang=${lang})}+'#group-visa-free'" th:text="${zh?'旅游团区域免签':'Tour group exemptions'}"></a>
+                    <a th:href="@{/visa-guide(lang=${lang})}" th:text="${zh?'签证申请指南':'Visa application guide'}"></a>
+                    <a th:href="@{/about(lang=${lang})}" th:text="${zh?'来源与核验':'Sources & verification'}"></a>
+                </div>
+            </details>
+            <details class="site-group" th:classappend="${path.startsWith('/transit-')?'active':''}">
+                <summary th:text="${zh?'过境免签':'Transit'}"></summary>
+                <div class="nav-panel">
+                    <a th:href="@{/transit-check(lang=${lang})}" th:text="${zh?'查询24小时过境':'24-hour transit checker'}"></a>
+                    <a th:href="@{/(lang=${lang})}+'#transit'" th:text="${zh?'240小时过境条件':'240-hour transit rules'}"></a>
+                    <a th:href="@{/transit-ports(lang=${lang})}" th:text="${zh?'过境口岸与活动范围':'Ports & permitted areas'}"></a>
+                </div>
+            </details>
+            <a th:href="@{/cities(lang=${lang})}" th:classappend="${path=='/cities' or path.startsWith('/city/')?'active':''}" th:text="${zh?'城市指南':'City guides'}"></a>
+            <a th:href="@{/cities(lang=${lang})}+'#routes'" th:classappend="${path.startsWith('/routes/')?'active':''}" th:text="${zh?'跨城路线':'Itineraries'}"></a>
+            <a th:href="@{/articles(lang=${lang})}" th:classappend="${path.startsWith('/articles')?'active':''}" th:text="${zh?'旅行攻略':'Travel tips'}"></a>
         </nav>
-        <div class="site-lang desktop-lang" aria-label="Language">
-            <a th:href="${city != null and selected == true} ? @{${#request.requestURI}(lang='en',country=${code})} + '#entry' : @{${#request.requestURI}(lang='en')}" th:classappend="${lang=='en'?'active':''}">EN</a>
-            <span aria-hidden="true">|</span>
-            <a th:href="${city != null and selected == true} ? @{${#request.requestURI}(lang='zh',country=${code})} + '#entry' : @{${#request.requestURI}(lang='zh')}" th:classappend="${lang=='zh'?'active':''}">中文</a>
-        </div>
+        <details class="site-lang">
+            <summary th:aria-label="${zh?'切换语言':'Change language'}">
+                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M2.5 12h19"/>
+                </svg>
+                <span th:text="${zh?'中文':'English'}"></span><span class="lang-short" th:text="${zh?'中文':'EN'}"></span>
+            </summary>
+            <div class="nav-panel">
+                <a th:href="${selected == true and (city != null or markers != null or route != null)} ? @{${#request.requestURI}(lang='en',country=${code})} + ${city!=null?'#entry':markers!=null?'#visa-map':'#city-trip'} : @{${#request.requestURI}(lang='en')}" th:classappend="${lang=='en'?'active':''}" lang="en" hreflang="en">English</a>
+                <a th:href="${selected == true and (city != null or markers != null or route != null)} ? @{${#request.requestURI}(lang='zh',country=${code})} + ${city!=null?'#entry':markers!=null?'#visa-map':'#city-trip'} : @{${#request.requestURI}(lang='zh')}" th:classappend="${lang=='zh'?'active':''}" lang="zh" hreflang="zh">中文</a>
+            </div>
+        </details>
     </div>
-    <style>
-        .site-header{background:#fff;border-bottom:1px solid #e5e7eb;position:sticky;top:0;z-index:1000;box-shadow:0 1px 3px rgba(0,0,0,.04)}
-        .skip-link{position:fixed;left:12px;top:0;transform:translateY(-120%);padding:10px 16px;background:#064e3b;color:#fff;border-radius:0 0 8px 8px;z-index:1100}
-        .skip-link:focus{transform:translateY(0)}
-        a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #047857;outline-offset:3px}
-        @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
-        .site-header-inner{max-width:1180px;margin:0 auto;min-height:62px;padding:0 18px;display:flex;align-items:center;gap:22px}
-        .site-logo{font-weight:850;color:#064e3b;text-decoration:none;white-space:nowrap;font-size:16px}
-        .site-nav{display:flex;align-items:center;gap:4px;flex:1}
-        .site-nav>a{color:#374151;text-decoration:none;font-size:14px;font-weight:650;padding:9px 7px;border-radius:9px;white-space:nowrap;transition:.18s}
-        .site-nav>a:hover,.site-nav>a.active{color:#047857;background:#ecfdf5}
-        .site-lang{display:flex;align-items:center;gap:5px;white-space:nowrap}
-        .site-lang a{color:#6b7280;text-decoration:none;font-size:13px;font-weight:700;padding:7px 8px;border-radius:7px}
-        .site-lang a:hover,.site-lang a.active{color:#047857;background:#ecfdf5}
-        .mobile-lang,.site-nav-toggle{display:none}
-        .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-        @media(max-width:1100px){
-            .site-header-inner{min-height:58px;padding:8px 14px;gap:10px;position:relative}
-            .site-logo{font-size:15px;overflow:hidden;text-overflow:ellipsis;max-width:calc(100% - 54px)}
-            .desktop-lang{display:none}
-            .site-nav-toggle{display:flex;margin-left:auto;width:42px;height:42px;border:1px solid #d1fae5;background:#ecfdf5;border-radius:10px;align-items:center;justify-content:center;flex-direction:column;gap:4px;cursor:pointer;color:#047857}
-            .site-nav-toggle span:not(.sr-only){display:block;width:18px;height:2px;background:#047857;border-radius:2px}
-            .site-nav{display:none;position:absolute;left:10px;right:10px;top:58px;background:#fff;border:1px solid #d1fae5;border-radius:14px;padding:8px;box-shadow:0 12px 30px rgba(6,78,59,.12);flex-direction:column;align-items:stretch;gap:3px}
-            .site-nav.open{display:flex;max-height:calc(100dvh - 70px);overflow-y:auto}
-            .site-nav>a{padding:12px 13px;font-size:14px}
-            .mobile-lang{display:flex;justify-content:center;border-top:1px solid #f0fdf4;margin-top:5px;padding-top:7px}
-        }
-        @media(min-width:1101px){.site-nav{overflow:visible}}
-    </style>
-    <noscript><style>@media(max-width:1100px){.site-header{position:static}.site-header-inner{flex-wrap:wrap}.site-nav{display:flex;position:static;width:100%;box-sizing:border-box}.site-nav-toggle{display:none}.home-route-tabs{position:static}}</style></noscript>
-    <script>
-        document.addEventListener('DOMContentLoaded',function(){
-            var btn=document.querySelector('.site-nav-toggle');
-            var nav=document.getElementById('site-primary-nav');
-            if(!btn||!nav)return;
-            btn.addEventListener('click',function(){
-                var open=nav.classList.toggle('open');
-                btn.setAttribute('aria-expanded',open?'true':'false');
-            });
-            function closeMenu(){nav.classList.remove('open');btn.setAttribute('aria-expanded','false');}
-            document.addEventListener('keydown',function(event){if(event.key==='Escape'&&nav.classList.contains('open')){closeMenu();btn.focus();}});
-            document.addEventListener('click',function(event){if(!nav.contains(event.target)&&!btn.contains(event.target))closeMenu();});
-            nav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');btn.setAttribute('aria-expanded','false');});});
-        });
-    </script>
     <!-- baidu hm  -->
     <script>
         var _hmt = _hmt || [];

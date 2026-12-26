@@ -62,6 +62,9 @@ public class SitemapController {
             addMultilingualUrl(xml, emittedUrls, "/city/" + city.slug, "city", city.modified);
         }
 
+        for (CityGuideService.Route route : cities.routes()) {
+            addMultilingualUrl(xml, emittedUrls, "/routes/" + route.slug, "route", cities.lastModified());
+        }
         Set<String> countryCodes = new TreeSet<>();
         addCanonicalCodes(countryCodes, unilateralMap.keySet());
         addCanonicalCodes(countryCodes, mutualMap.keySet());

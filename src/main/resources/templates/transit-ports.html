@@ -10,10 +10,11 @@
     <link rel="alternate" hreflang="en" th:href="${hreflang['en']}">
     <link rel="alternate" hreflang="zh" th:href="${hreflang['zh']}">
     <link rel="alternate" hreflang="x-default" th:href="${hreflang['x-default']}">
-    <link rel="stylesheet" href="/css/index.css?20261107-review">
+    <link rel="stylesheet" href="/css/index.css?v=20261226c">
     <link rel="stylesheet" href="/css/footer.css?20260906">
     <div th:replace="~{common/ga :: google-analytics}"></div>
     <style>.ports-page{max-width:1000px;line-height:1.65}.ports-page h1{line-height:1.2}.ports-page th[scope=row]{white-space:nowrap}</style>
+    <th:block th:replace="~{common/header :: styles}"></th:block>
 </head>
 <body data-page-kind="transit_ports">
 <div th:replace="~{common/header :: site-header}"></div>
@@ -22,6 +23,13 @@
     <p th:text="${lang=='en'?'China lists 65 entry ports in 24 provincial regions for 240-hour visa-free transit. Travelers can cross provincial boundaries within the permitted areas. In Guangdong, departure is allowed through any port open to foreign travelers.':'中国240小时过境免签适用24个省级地区的65个入境口岸。旅客可在允许停留活动的区域内跨省活动。广东省可从全省所有对外开放口岸出境。'}"></p>
     <p><a th:href="@{/(lang=${lang})} + '#transit'" th:text="${lang=='en'?'Check eligible passport nationalities':'查看适用护照国籍'}"></a></p>
     <p><a th:href="@{/cities(lang=${lang})}+'#routes'" th:text="${lang=='en'?'Explore city guides and multi-city routes →':'查看城市指南和跨城路线 →'}"></a></p>
+    <div id="port-search" hidden>
+        <label for="port-filter" th:text="${lang=='en'?'Find a city, port or airport code':'搜索城市、口岸或机场代码'}"></label>
+        <input id="port-filter" type="search" aria-controls="regions" th:placeholder="${lang=='en'?'Try PVG, Suzhou or Chengdu':'试试 PVG、苏州或成都'}">
+        <button type="button" th:text="${lang=='en'?'Clear':'清除'}"></button>
+        <small id="region-count" role="status"></small>
+    </div>
+    <script src="/js/ports.js?v=20261226" defer></script>
     <section id="transit-ports" aria-labelledby="transit-ports-title">
         <div class="table-wrap" tabindex="0" role="region" aria-labelledby="transit-ports-title">
             <table class="policy-table">
@@ -30,11 +38,21 @@
                     <th scope="col" th:text="${lang=='en'?'Eligible entry ports':'适用入境口岸'}"></th>
                     <th scope="col" th:text="${lang=='en'?'Permitted stay areas':'允许停留活动区域'}"></th>
                 </tr></thead>
-                <tbody><tr th:each="row : ${transitPorts}">
-                    <th scope="row" th:text="${lang=='en'?row.provinceEn:row.provinceZh}"></th>
-                    <td th:text="${lang=='en'?row.portsEn:row.portsZh}"></td>
-                    <td th:text="${lang=='en'?row.areaEn:row.areaZh}"></td>
-                </tr></tbody>
+                <tbody id="regions">
+                    <tr th:each="row : ${transitPorts}" th:attr="data-keywords=${row.provinceZh+' '+row.provinceEn+' '+row.portsZh+' '+row.portsEn+' '+row.areaZh+' '+row.areaEn}">
+                        <th scope="row" th:text="${lang=='en'?row.provinceEn:row.provinceZh}"></th>
+                        <td><b class="port-label" aria-hidden="true" th:text="${lang=='en'?'Eligible entry ports':'适用入境口岸'}"></b>
+                            <ul><li th:each="portKey : ${#strings.arraySplit(row.portsZh,'、')}" th:text="${portNames.get(portKey)}"></li></ul>
+                        </td>
+                        <td><b class="port-label" aria-hidden="true" th:text="${lang=='en'?'Permitted stay areas':'允许停留活动区域'}"></b>
+                            <span th:text="${lang=='en'?row.areaEn:row.areaZh}"></span>
+                            <div class="port-guides">
+                                <a th:each="c:${@cityGuideService.guidesIn(row.provinceZh)}" th:href="@{/city/{slug}(slug=${c.slug},lang=${lang})}+'#entry'"
+                                   data-action="city_open" th:attr="data-city=${c.slug},data-names=${c.name+' '+c.nameZh}" th:text="${c.display(lang)+(lang=='en'?' guide →':'指南 →')}"></a>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
             </table>
         </div>
         <p><a th:href="${lang=='en'?'https://en.nia.gov.cn/n147418/n147463/c183412/content.html':'https://www.nia.gov.cn/n741440/n741577/c1731205/content.html'}" th:text="${lang=='en'?'Published NIA port list':'国家移民管理局公布的口岸及活动区域表'}"></a></p>

@@ -106,7 +106,10 @@ class TravelPlannerIntegrationTest {
         assertTrue(out.at("/portReference/areaEn").asText().contains("Leshan"));
         assertFalse(out.at("/portReference/areaZh").asText().contains("九寨沟"));
         trip.put("entryPort","guangdong-other");
-        assertEquals("unknown",call("us",trip).at("/portReference/entry").asText());
+        JsonNode unknown = call("us",trip);
+        assertEquals("unknown",unknown.at("/portReference/entry").asText());
+        assertFalse(unknown.has("indicativeLatestDeparture"));
+        assertTrue(unknown.path("messageEn").asText().contains("could not be verified"));
         trip.put("destination","HK");
         assertEquals("not_third_country",call("us",trip).path("reason").asText());
     }

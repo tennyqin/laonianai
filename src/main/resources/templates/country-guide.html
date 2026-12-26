@@ -11,21 +11,22 @@
   <meta property="og:title" th:content="${copy.title}">
   <meta property="og:description" th:content="${copy.description}">
   <meta property="og:url" th:content="${canonical}">
-  <link rel="stylesheet" th:href="@{/css/country-guide.css(v='20261205-details')}">
+  <link rel="stylesheet" th:href="@{/css/country-guide.css(v='20261226c')}">
   <th:block th:replace="~{common/ga :: google-analytics}"></th:block>
-  <script defer th:src="@{/js/country-guide.js(v='20261220-hainan')}"></script>
+  <script defer th:src="@{/js/country-guide.js(v='20261226b')}"></script>
+  <link rel="icon" href="/brand.svg" type="image/svg+xml">
 </head>
 <body data-page-kind="country_guide" th:attr="data-country-code=${guide.code}">
   <header class="guide-header">
     <div class="guide-width header-row">
-      <a class="guide-brand" href="/">ChinaVisaMap</a>
+      <a class="guide-brand" href="/"><img src="/brand.svg" width="34" height="36" alt=""><span>China<em>Visa</em>Map</span></a>
       <nav th:aria-label="${copy.nav}" class="header-links">
         <a href="#checker" data-action="country_guide_checker_open" th:text="${copy.jump}"></a>
         <a href="#official-sources" th:text="${copy.sourcesJump}"></a>
       </nav>
     </div>
   </header>
-  <main>
+  <main id="main-content" tabindex="-1">
     <section class="guide-hero">
       <div class="guide-width">
         <p class="passport-label" th:text="${copy.ordinary}"></p>
@@ -65,8 +66,8 @@
                   <option th:each="purpose : ${guide.purposes}" th:value="${purpose.key}" th:text="${purpose.value}"></option>
                 </select>
               </label>
-              <label class="field"><span th:text="${copy.entry}"></span><input type="date" name="entryDate" data-required></label>
-              <label class="field"><span th:text="${copy.departure}"></span><input type="date" name="departureDate" data-required></label>
+              <label class="field"><span th:text="${copy.entry}"></span><input type="date" placeholder="YYYY-MM-DD" name="entryDate" data-required></label>
+              <label class="field"><span th:text="${copy.departure}"></span><input type="date" placeholder="YYYY-MM-DD" name="departureDate" data-required></label>
             </div>
             <label class="choice" id="passport-confirm"><input type="checkbox" name="passportValid"><span th:text="${copy.passportValid}"></span></label>
             <label id="baiyun-field" hidden>
@@ -83,8 +84,8 @@
 
           <fieldset id="transit-fields" hidden disabled>
             <div class="field-grid">
-              <label class="field"><span th:text="${copy.arrivalTime}"></span><input type="datetime-local" name="transitArrival" data-required></label>
-              <label class="field"><span th:text="${copy.departureTime}"></span><input type="datetime-local" name="transitDeparture" data-required></label>
+              <label class="field"><span th:text="${copy.arrivalTime}"></span><input type="datetime-local" placeholder="YYYY-MM-DD HH:mm" name="transitArrival" data-required></label>
+              <label class="field"><span th:text="${copy.departureTime}"></span><input type="datetime-local" placeholder="YYYY-MM-DD HH:mm" name="transitDeparture" data-required></label>
               <label class="field"><span th:text="${copy.origin}"></span>
                 <select name="origin" data-required>
                   <option value="" th:text="${copy.select}"></option>
@@ -115,8 +116,8 @@
               <template id="stay-template">
                 <div class="stay">
                   <div class="field-grid">
-                    <label class="field"><span th:text="${copy.historyEntry}"></span><input type="date" data-stay="entryDate" required></label>
-                    <label class="field"><span th:text="${copy.historyDeparture}"></span><input type="date" data-stay="departureDate" required></label>
+                    <label class="field"><span th:text="${copy.historyEntry}"></span><input type="date" placeholder="YYYY-MM-DD" data-stay="entryDate" required></label>
+                    <label class="field"><span th:text="${copy.historyDeparture}"></span><input type="date" placeholder="YYYY-MM-DD" data-stay="departureDate" required></label>
                   </div>
                   <button class="secondary-button remove-stay" type="button" th:text="${copy.removeStay}"></button>
                 </div>

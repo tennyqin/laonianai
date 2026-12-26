@@ -14,12 +14,12 @@ import java.util.*;
 public class TransitCheckController {
     private final PolicyRuleEngine rules;
     private final SeoService seo;
-    private final List<Map<String, String>> transitPorts;
+    private final CityGuideService cities;
 
     public TransitCheckController(PolicyRuleEngine rules, SeoService seo, CityGuideService cities) {
         this.rules = rules;
         this.seo = seo;
-        transitPorts = cities.transitPorts();
+        this.cities = cities;
     }
     @GetMapping("/transit-check")
     public String page(@RequestParam(defaultValue="en") String lang, Model model){
@@ -44,7 +44,8 @@ public class TransitCheckController {
         model.addAttribute("canonicalUrl", seo.canonical("/transit-ports", language));
         model.addAttribute("hreflang", seo.hreflang("/transit-ports"));
         model.addAttribute("lastVerified", rules.verifiedAsOf("transit"));
-        model.addAttribute("transitPorts", transitPorts);
+        model.addAttribute("transitPorts", cities.transitPorts());
+        model.addAttribute("portNames", cities.portChoices(language));
         return "transit-ports";
     }
 }

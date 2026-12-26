@@ -17,21 +17,22 @@
     <meta property="og:image:width" content="1152">
     <meta property="og:image:height" content="640">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="stylesheet" href="/css/index.css?20261107-review">
+    <link rel="stylesheet" href="/css/index.css?v=20261226c">
     <link rel="stylesheet" href="/css/footer.css?20260906">
-    <link rel="stylesheet" href="/css/cities.css?v=20261225">
+    <link rel="stylesheet" href="/css/cities.css?v=20261226c">
     <script type="application/ld+json" th:utext="${structuredData}"></script>
-    <script src="/js/cities.js?v=20261225" defer></script>
+    <script src="/js/cities.js?v=20261226b" defer></script>
     <th:block th:replace="~{common/ga :: google-analytics}"></th:block>
+    <th:block th:replace="~{common/header :: styles}"></th:block>
 </head>
 <body>
-<a th:fragment="card(c)" class="city-card" th:href="@{/city/{slug}(slug=${c.slug},lang=${lang})}"
-   th:attr="data-city=${c.slug},data-airports=${c.airports},data-interests=${c.interests},data-search=${c.searchTerms()}" data-action="city_open">
+<a th:fragment="card(c)" class="city-card" th:href="${selected==true} ? @{/city/{slug}(slug=${c.slug},lang=${lang},country=${code})} : @{/city/{slug}(slug=${c.slug},lang=${lang})}"
+   th:attr="style=|--tone:${c.tone}|,data-city=${c.slug},data-local=${c.nameZh},data-airports=${c.airports},data-interests=${c.interests},data-search=${c.searchTerms()}" data-action="city_open">
     <img th:src="@{/cities/{slug}-card.webp(slug=${c.slug})}" th:alt="${c.cover.alt(lang)}" width="576" height="320" loading="lazy" decoding="async">
     <div class="city-caption">
         <div><strong th:text="${c.display(lang)}"></strong> <span class="local" th:lang="${lang=='zh'?'en':'zh'}" th:text="${lang=='zh'?c.name:c.nameZh}"></span></div>
         <p th:text="${c.copy(lang).theme}"></p>
-        <small th:text="${c.days + (lang=='zh'?'天':' days') + '  ·  ' + c.airports}"></small>
+        <small th:text="${c.days + (lang=='zh'?'天':' days') + '  ·  ' + (c.slug=='suzhou'?(lang=='zh'?'周边机场 ':'Nearby '):'') + c.airports}"></small>
     </div>
 </a>
 </body>

@@ -1,5 +1,5 @@
 {
-  "siteName": "China Visa Free Guide",
+  "siteName": "ChinaVisaMap",
   "siteTitle": "China Visa-Free Entry by Passport | 30 Days & 240-Hour Transit",
   "siteTitleZh": "外国护照来华免签查询｜30天免签、互免与240小时过境",
   "siteDesc": "Check China visa-free entry by passport nationality. Compare 30-day visits, bilateral agreements, 240-hour transit and Hainan, with stay limits and official sources.",
@@ -7,10 +7,18 @@
   "lastUpdate": "Checked December 25, 2026 against the MFA and NIA lists, including the December 18 expansion of Hainan visa-free entry.",
   "lastUpdateZh": "2026年12月25日核对外交部和国家移民管理局名单，已纳入12月18日生效的海南免签扩围。",
   "siteDataLastVerified": "2026-12-25",
-  "siteContentLastModified": "2026-12-25",
+  "siteContentLastModified": "2026-12-26",
   "siteSitemapBaselineLastModified": "2026-11-01",
-  "heroTitle": "Check China visa-free entry by passport",
-  "heroTitleZh": "按护照国籍查询中国免签条件",
+  "heroTitle": "Can I visit China",
+  "heroAccent": "without a visa?",
+  "heroTitleZh": "来中国旅行",
+  "heroAccentZh": "我能免签吗？",
+  "featuredCities": [
+    {"slug": "shanghai", "en": "The Bund & skyline", "zh": "外滩与陆家嘴夜景"},
+    {"slug": "beijing", "en": "The Forbidden City", "zh": "故宫与皇城胡同"},
+    {"slug": "chengdu", "en": "Pandas & teahouses", "zh": "大熊猫与茶馆"},
+    {"slug": "suzhou", "en": "Canals & gardens", "zh": "水巷与园林"}
+  ],
   "heroDesc": "Choose your passport nationality, then check the stay limit, travel purpose and route for your trip.",
   "heroDescZh": "先选护照国籍，再按实际行程核对停留天数、出行事由和入境路径。",
   "unilateralTitle": "Unilateral 30-Day Visa-Free (50 Countries)",
@@ -1492,6 +1500,21 @@
   ],
   "taskGuides": [
     {
+      "id": "cash-mobile-payment-china-foreign-tourist",
+      "titleEn": "Paying by phone, card or cash",
+      "titleZh": "手机支付、银行卡与现金"
+    },
+    {
+      "id": "mobile-internet-sim-esim-china-travel",
+      "titleEn": "SIM cards, eSIMs and internet access",
+      "titleZh": "手机卡、eSIM 与上网"
+    },
+    {
+      "id": "public-transport-tips-china-subway-high-speed-rail",
+      "titleEn": "Taking the subway and high-speed trains",
+      "titleZh": "如何乘坐地铁和高铁"
+    },
+    {
       "id": "calculate-visafree-stay-days-china",
       "titleEn": "How do I count my visa-free days?",
       "titleZh": "免签停留天数怎么算？"
@@ -1523,11 +1546,11 @@
     "france"
   ],
   "pageContentLastModified": {
-    "/": "2026-12-25",
+    "/": "2026-12-26",
     "/country/thailand": "2026-12-25",
     "/country/my": "2026-12-25",
-    "/transit-check": "2026-12-13",
-    "/transit-ports": "2026-12-13",
+    "/transit-check": "2026-12-26",
+    "/transit-ports": "2026-12-26",
     "/about": "2026-12-25",
     "/country/suriname/mutual": "2026-12-12",
     "/country/france": "2026-12-25",
@@ -1732,7 +1755,7 @@
     "/country/tanzania": "2026-12-20",
     "/country/zambia/hainan": "2026-12-20",
     "/country/zambia": "2026-12-20",
-    "/visa-guide": "2026-12-20",
+    "/visa-guide": "2026-12-26",
     "/country/philippines": "2026-12-25",
     "/country/al": "2026-12-25",
     "/country/al/transit": "2026-12-25",

@@ -19,7 +19,7 @@
         try {
             var allowed=['country_code','route','language','result_status','result_reason','action','content_id','page_kind','tool_task','faq_index','city_slug'];
             var body=document.body ? document.body.dataset : {};
-            var safe={measurement_version:'20261225',language:document.documentElement.lang||'en'};
+            var safe={measurement_version:'20261226',language:document.documentElement.lang||'en'};
             // Preserve the immediately preceding site page in tool events, without
             // changing GA attribution or collecting a referrer query/form dates.
             if(document.referrer){
@@ -28,7 +28,9 @@
                     if(previous.origin===window.location.origin){
                         var article=previous.pathname.match(/^\/articles\/([a-z0-9-]{1,80})\/?$/);
                         var city=previous.pathname.match(/^\/city\/([a-z-]{1,60})\/?$/);
-                        if(city){safe.entry_page_kind='city';safe.entry_content_id=city[1];}
+                        var trip=previous.pathname.match(/^\/routes\/([a-z-]{1,80})\/?$/);
+                        if(trip){safe.entry_page_kind='itinerary';safe.entry_content_id=trip[1];}
+                        else if(city){safe.entry_page_kind='city';safe.entry_content_id=city[1];}
                         else if(previous.pathname==='/cities')safe.entry_page_kind='cities';
                         else if(article){safe.entry_page_kind='article';safe.entry_content_id=article[1];}
                         else if(previous.pathname==='/')safe.entry_page_kind='home';

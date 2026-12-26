@@ -17,3 +17,9 @@
 #stay-result .warning{color:#96410e}
 #stay-result a{display:inline-block;color:#00664d;font-weight:600;margin:6px 16px 0 0;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:620px){.stay-plan .stay-grid,.stay-row{grid-template-columns:minmax(0,1fr)}.stay-plan .stay-submit{width:100%}.stay-plan fieldset{padding:10px}}
+
+.stay-plan select{max-width:100%}
+@media(max-width:380px){
+ .article-task:has(.stay-plan){padding:12px}
+ .stay-plan .stay-grid{grid-template-columns:minmax(0,1fr)}
+}

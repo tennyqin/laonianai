@@ -172,14 +172,14 @@ public class PolicyRuleEngine {
             if(!purposes(r).contains(purpose)){deferred=result("pending","purpose_not_verified","The selected purpose is not verified under this unilateral rule.","所选事由尚未核实属于该单方面免签规则。",r);continue;}
             if(days>number(r.get("perEntryDays")))return result("ineligible","duration_exceeded","The stated stay exceeds the unilateral 30-day limit; check the appropriate visa route.","所填停留超过单方面30天上限，请核对相应签证路径。",r);
             if(!Boolean.TRUE.equals(input.get("passportValid")))return result("pending","passport_validity","Confirm that your ordinary passport remains valid for your intended stay.","请确认普通护照有效期覆盖拟在华停留时间。",r);
-            Map<String,Object> out=result("eligible","unilateral_basic_match","The entered date, purpose and duration match the recorded unilateral rule, based on your passport confirmation. This is a screening result, not guaranteed admission; recheck the official source before departure.","按你的护照确认，所填日期、事由和时长符合记录的单方面规则。此为基础筛查，不保证获准入境，出发前须再次核对官方信息。",r);
+            Map<String,Object> out=result("eligible","unilateral_basic_match","Your dates, travel purpose and passport confirmation match the 30-day rule. Border inspection decides whether to admit you and how long you can stay.","按你的护照确认，所填日期、事由和时长符合记录的单方面规则。此为基础筛查，不保证获准入境，出发前须再次核对官方信息。",r);
             if("next_day_calendar".equals(r.get("countingMethod"))) {
                 addUnilateralDeadline(out, entry, r);
                 out.put("plannedDeparture",entry.plusDays((int)days).toString());
             }
             return out;
         }
-        return deferred!=null?deferred:result("pending","no_direct_rule","No verified general direct route is available in this dataset for the trip. Check other routes or the visa guide.","当前数据未确认该行程的一般直接免签路径，请核对其他路径或签证指南。",null);
+        return deferred!=null?deferred:result("pending","no_direct_rule","No general visa waiver is confirmed for this visit. Check transit or regional exemptions, or review visa options.","当前数据未确认该行程的一般直接免签路径，请核对其他路径或签证指南。",null);
     }
 
     private Map<String, Object> evaluateHainan(Map<String, Object> input, Map<String, Object> rule,
@@ -306,12 +306,17 @@ public class PolicyRuleEngine {
             answer = evaluate(code, trip, false);
         }
         if ("port_area_unverified".equals(answer.get("reason"))) {
-            answer.put("messageEn", "Your nationality and stated onward route match the initial 240-hour transit checks. Confirm the remaining conditions below.");
+            answer.put("messageEn", "Your passport nationality and onward route meet the first two checks. Confirm the ports, travel area and documents below.");
             answer.put("messageZh", "国籍和所填后续路线符合240小时过境的基础条件。请继续核对下列条件。");
             answer.put("indicativeLatestDeparture", arrival.toLocalDate().plusDays(number(rule(longTransit).get("perEntryDays"))).toString());
             Map<String,String> checks = cityGuides.transitReference(text(input.get("entryPort")),
                     text(input.get("exitPort")), text(input.get("visitArea")));
             if (!checks.isEmpty()) answer.put("portReference",checks);
+            if (checks.containsValue("unknown")) {
+                answer.remove("indicativeLatestDeparture");
+                answer.put("messageEn", "A port or travel area you selected could not be verified. Check the official list or contact border inspection before booking.");
+                answer.put("messageZh", "所选口岸或停留地未能匹配。预订前请核对官方名单或咨询边检。");
+            }
         }
         if (shortConnection && "transit24_port_check".equals(answer.get("reason"))
                 && longTransit != null && available(rule(longTransit), arrival.toLocalDate())) {
@@ -368,7 +373,7 @@ public class PolicyRuleEngine {
         // ISO-2 values only. Select options are populated using Java's ISO country list.
         Set<String> codes=new HashSet<>(Arrays.asList(Locale.getISOCountries()));
         if(!codes.contains(a)||!codes.contains(c))return result("invalid","invalid_itinerary","Select recognized countries/regions.","请选择列表中的国家或地区。",null);
-        if(a.equals(c)||"CN".equals(a)||"CN".equals(c))return result("ineligible","not_third_country","The entered itinerary does not meet A→China→C with different preceding and onward countries/regions. Hong Kong and Macao are separate region choices.","所填路线不满足前后国家或地区不同的A→中国→C行程；香港、澳门按单独地区选择。",null);
+        if(a.equals(c)||"CN".equals(a)||"CN".equals(c))return result("ineligible","not_third_country","The stops immediately before and after mainland China must be in different countries or regions. A return to the same country or region does not qualify, even if you use different airports.","紧邻中国大陆的前后两站须属于不同国家或地区。即使更换机场，往返同一国家或地区也不符合第三地条件。",null);
         if(!Boolean.TRUE.equals(input.get("onward")))return result("pending","onward_required","A confirmed onward international ticket specifying the date and seat is required.","须有日期和座位已确定的国际联程客票。",null);
         return null;
     }

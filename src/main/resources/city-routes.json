@@ -1,0 +1,189 @@
+[
+  {
+    "slug": "shanghai-suzhou-hangzhou",
+    "days": "5–7",
+    "stops": [
+      "shanghai",
+      "suzhou",
+      "hangzhou"
+    ],
+    "en": {
+      "title": "Shanghai → Suzhou → Hangzhou",
+      "question": "Can I visit Suzhou and Hangzhou on a Shanghai transit?",
+      "answer": "Yes, if your transit qualifies. Shanghai, Jiangsu and Zhejiang are within the designated areas. Tokyo → Shanghai → Hangzhou → Seoul meets the third-region test. Returning to Tokyo fails it.",
+      "transport": "Take a train from Shanghai Hongqiao to Suzhou, then continue to Hangzhou East. Verify the exact stations, especially when starting at Pudong Airport.",
+      "shanghai": "Days 1–2 · Spend the first evening on the Bund and the next morning in Yu Garden.",
+      "suzhou": "Day 3 · Book a garden slot and walk Pingjiang Road after the day tours leave.",
+      "hangzhou": "Days 4–5 · Cycle by West Lake, then head to Longjing for tea. Add two nights for a slower trip."
+    },
+    "zh": {
+      "title": "上海 → 苏州 → 杭州",
+      "question": "上海过境可以去苏州和杭州吗？",
+      "answer": "符合过境条件时可以。上海、江苏、浙江均在允许范围内。东京入境上海、杭州飞首尔满足第三地要求，飞回东京则不满足。",
+      "transport": "上海虹桥站出发到苏州站，再往杭州东。浦东机场出发尤其要算上跨城换乘。",
+      "shanghai": "第1–2天 · 在外滩看夜景，次日上午逛豫园。",
+      "suzhou": "第3天 · 预约园林，等旅行团散去再走平江路。",
+      "hangzhou": "第4–5天 · 沿西湖骑行，去龙井喝茶。可再多住两晚慢游。"
+    },
+    "articles": [
+      "change-airports-china-visa-free-transit",
+      "two-mainland-stops-china-transit",
+      "multi-city-travel-240-hour-china-transit",
+      "japan-china-transit-2026"
+    ]
+  },
+  {
+    "slug": "beijing-xian-shanghai",
+    "days": "8–10",
+    "stops": [
+      "beijing",
+      "xian",
+      "shanghai"
+    ],
+    "en": {
+      "title": "Beijing → Xi’an → Shanghai",
+      "question": "Can I travel from Beijing to Shanghai via Xi’an visa-free?",
+      "answer": "Compare a nationwide waiver with transit. Seoul → Beijing and Shanghai → Osaka can meet the onward test. A return to Korea fails it. Check every connection, especially rail segments through partially covered provinces.",
+      "transport": "Compare direct domestic flights with Beijing West → Xi’an North → Shanghai Hongqiao trains. Ten days leaves little margin. Confirm the admitted deadline before booking.",
+      "beijing": "Days 1–3 · Alternate the Palace Museum and Great Wall with a quiet hutong walk.",
+      "xian": "Days 4–5 · Take one evening on the city wall and a morning for the Terracotta Army.",
+      "shanghai": "Days 6–8 · Leave time for the Bund, Pudong and the airport. Use extra days for sleep and galleries."
+    },
+    "zh": {
+      "title": "北京 → 西安 → 上海",
+      "question": "北京免签入境能经西安去上海吗？",
+      "answer": "比较全国性免签与过境。首尔飞北京、上海飞大阪可满足第三地要求。返回韩国则不满足。逐段核实途中地区，尤其只部分开放的省份。",
+      "transport": "比较国内直飞与北京西至西安北再到上海虹桥的高铁。十天行程缓冲小，先核实获准期限。",
+      "beijing": "第1–3天 · 故宫和长城分天游览，中间穿插胡同漫步。",
+      "xian": "第4–5天 · 傍晚登城墙，次日上午看兵马俑。",
+      "shanghai": "第6–8天 · 留时间给外滩、浦东和机场，多出的时间可休息或看展。"
+    },
+    "articles": [
+      "multi-city-travel-240-hour-china-transit",
+      "usa-china-transit-2026",
+      "public-transport-tips-china-subway-high-speed-rail"
+    ]
+  },
+  {
+    "slug": "chengdu-chongqing",
+    "days": "5–7",
+    "stops": [
+      "chengdu",
+      "chongqing"
+    ],
+    "en": {
+      "title": "Chengdu → Chongqing",
+      "question": "Can one 240-hour stay cover pandas and Chongqing hotpot?",
+      "answer": "Both cities are in scope. Japan → Chengdu → Chongqing → Japan fails the third-country test. A confirmed onward trip to Singapore can pass that test. Jiuzhaigou is outside the Sichuan area.",
+      "transport": "Compare trains from Chengdu East to Chongqing North or West. Confirm all intermediate stops and any ticket changes through the original seller.",
+      "chengdu": "Days 1–2 · Visit pandas early, linger over tea and leave the evening free for a Sichuan dinner.",
+      "chongqing": "Days 3–5 · Arrive before sunset, watch the monorail, then eat hotpot. Use spare days for a slower river walk."
+    },
+    "zh": {
+      "title": "成都 → 重庆",
+      "question": "看熊猫、吃重庆火锅，一次过境够吗？",
+      "answer": "两市均在范围内。日本出发经成都重庆返回日本不满足第三地要求，改为确认前往新加坡可满足该项。九寨沟超出四川允许区域。",
+      "transport": "成都东出发，比较重庆北与重庆西。核实途经站，改签请找原售票渠道。",
+      "chengdu": "第1–2天 · 早看熊猫，下午喝茶，晚餐品川菜。",
+      "chongqing": "第3–5天 · 日落前抵达，乘单轨吃火锅，余下时间沿江漫步。"
+    },
+    "articles": [
+      "multi-city-travel-240-hour-china-transit",
+      "public-transport-tips-china-subway-high-speed-rail"
+    ]
+  },
+  {
+    "slug": "guangzhou-shenzhen-hong-kong",
+    "days": "4–6",
+    "stops": [
+      "guangzhou",
+      "shenzhen"
+    ],
+    "en": {
+      "title": "Guangzhou → Shenzhen → Hong Kong",
+      "question": "Does Hong Kong count as an onward region?",
+      "answer": "Singapore → Guangzhou → Shenzhen → Hong Kong meets the different-region test. Hong Kong at both ends fails it. Check Hong Kong entry separately and hold a confirmed onward ticket. Guangdong allows exit via open ports.",
+      "transport": "Take a train from Guangzhou South to Shenzhen North and book the cross-border leg separately if needed. A mainland rail ticket alone cannot establish onward travel.",
+      "guangzhou": "Days 1–2 · Have morning dim sum, visit Shamian and watch the river lights.",
+      "shenzhen": "Days 3–4 · Visit Huaqiangbei, then allow time for border formalities. Add optional nights in Hong Kong after exit."
+    },
+    "zh": {
+      "title": "广州 → 深圳 → 香港",
+      "question": "香港可以作为过境的后续地区吗？",
+      "answer": "新加坡经广州、深圳到香港满足前后地区不同这一项，两端都是香港则不符合。另查香港准入并持已确认后续客票。广东可从对外开放口岸出境。",
+      "transport": "广州南至深圳北，必要时另订跨境段。仅境内火车票不能证明后续出境。",
+      "guangzhou": "第1–2天 · 饮早茶，走沙面，看珠江夜景。",
+      "shenzhen": "第3–4天 · 逛华强北，留足通关时间。离境后可在香港加住两晚。"
+    },
+    "articles": [
+      "difference-between-hongkong-macau-mainland-china-visa-rules",
+      "hong-kong-macao-guangdong-six-day-tour-group",
+      "two-mainland-stops-china-transit"
+    ]
+  },
+  {
+    "slug": "changsha-zhangjiajie",
+    "days": "4–5",
+    "stops": [
+      "changsha",
+      "zhangjiajie"
+    ],
+    "en": {
+      "title": "Changsha → Zhangjiajie",
+      "question": "Can I enter at Changsha and continue to the national park?",
+      "answer": "Hunan is covered. Both airports are listed. Confirm your actual international departure to a different country or region. A train to Zhangjiajie is domestic travel.",
+      "transport": "Choose a train to Zhangjiajie West. Check the Changsha departure station and allow a separate transfer to Wulingyuan. Keep a weather buffer before flying.",
+      "changsha": "Day 1 · Try a Hunan lunch and walk along the Xiang River in the evening.",
+      "zhangjiajie": "Days 2–4 · Transfer to Wulingyuan, explore the pillars and save Tianmen Mountain for a separate day if the weather holds."
+    },
+    "zh": {
+      "title": "长沙 → 张家界",
+      "question": "能从长沙入境再去张家界森林公园吗？",
+      "answer": "湖南全省在范围内。两座机场均在名单上，须核实前往不同国家或地区的国际后续航班。去张家界的火车只算国内段。",
+      "transport": "订到张家界西站，核实长沙出发站，另留转车去武陵源的时间。离境前留天气缓冲。",
+      "changsha": "第1天 · 午餐尝湘菜，傍晚沿湘江散步。",
+      "zhangjiajie": "第2–4天 · 换车到武陵源看峰林，天气好再单独安排一天游天门山。"
+    },
+    "articles": [
+      "public-transport-tips-china-subway-high-speed-rail",
+      "china-foreign-tourist-train-ticket-refund-change-rules"
+    ]
+  },
+  {
+    "slug": "haikou-sanya",
+    "days": "5–7",
+    "stops": [
+      "haikou",
+      "sanya"
+    ],
+    "en": {
+      "title": "Haikou → Sanya",
+      "question": "Can I use Hainan’s 30-day waiver for both cities?",
+      "answer": "For eligible passports, yes. Fly directly into Haikou and leave through an open Hainan port. A Shanghai side trip needs another basis. Baiyun transfers start February 1, 2027, each within 24 hours and limited to Guangzhou.",
+      "transport": "Compare island trains from Haikou East or Meilan to Sanya. Select the stop nearest your bay and check storm notices before a flight.",
+      "haikou": "Days 1–2 · Try tea under the arcades and visit the Hainan Museum.",
+      "sanya": "Days 3–5 · Settle near one bay for swimming and sunsets. Keep extra days for sea conditions."
+    },
+    "zh": {
+      "title": "海口 → 三亚",
+      "question": "海南30天免签能游海口和三亚吗？",
+      "answer": "符合条件时可以。直达海口并从海南开放口岸离境。去上海须另有入境依据。白云中转自2027年2月1日起实施，每次限24小时、限广州市内。",
+      "transport": "比较海口东或美兰至三亚的环岛列车。选靠近住宿海湾的车站，乘机前留意风暴预警。",
+      "haikou": "第1–2天 · 骑楼下喝老爸茶，参观海南省博物馆。",
+      "sanya": "第3–5天 · 选一个海湾住下，游泳看日落。多留时间应对海况。"
+    },
+    "articles": [
+      "korea-china-hainan-2026",
+      "usa-china-hainan-2026",
+      "malaysia-china-hainan-2026",
+      "thailand-china-hainan-2026",
+      "russia-china-hainan-2026",
+      "singapore-china-hainan-2026",
+      "australia-china-hainan-2026",
+      "uk-china-hainan-2026",
+      "canada-china-hainan-2026",
+      "hong-kong-macao-hainan-six-day-tour-group",
+      "hainan-visa-free-30-days-guangzhou-transfer"
+    ]
+  }
+]
