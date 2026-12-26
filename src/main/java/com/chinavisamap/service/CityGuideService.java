@@ -9,10 +9,13 @@ import org.springframework.util.StringUtils;
 import java.io.IOException;
 import java.io.InputStream;
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.*;
 
 @Service
 public class CityGuideService {
+    private static final DateTimeFormatter ENGLISH_DATE = DateTimeFormatter.ofPattern("MMM d, yyyy", Locale.ENGLISH);
+    private static final DateTimeFormatter CHINESE_DATE = DateTimeFormatter.ofPattern("yyyy年M月d日", Locale.CHINESE);
     public static class City {
         public String slug, name, nameZh, province, airports, budget, source, next, modified;
         public String phrase, phraseEn, interests;
@@ -40,6 +43,15 @@ public class CityGuideService {
 
         public Map<String, String> copy(String lang) {
             return "zh".equals(lang) ? zh : en;
+        }
+
+        public String modifiedDisplay(String lang) {
+            try {
+                LocalDate date = LocalDate.parse(modified);
+                return date.format("zh".equals(lang) ? CHINESE_DATE : ENGLISH_DATE);
+            } catch (RuntimeException ignored) {
+                return modified;
+            }
         }
 
         public String searchTerms() {
@@ -137,7 +149,8 @@ public class CityGuideService {
 
     private static boolean validCopy(Map<String, String> copy) {
         return copy.keySet().containsAll(Arrays.asList("experienceTitle", "experience", "dish", "food",
-                "stay", "visitorQuestion", "visitorAnswer", "seoTitle", "entryIntro", "transfer", "booking", "diet", "pitfall")) && copy.values().stream().allMatch(StringUtils::hasText);
+                "stay", "visitorQuestion", "visitorAnswer", "seoTitle", "entryIntro", "transfer", "booking", "diet", "pitfall",
+                "shortConnection", "longConnection", "dayFour", "dayFive")) && copy.values().stream().allMatch(StringUtils::hasText);
     }
 
     private static boolean validPhotos(City city) {

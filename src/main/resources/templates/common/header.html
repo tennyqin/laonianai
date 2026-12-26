@@ -12,7 +12,12 @@
                 .site-nav { display:flex; position:static; width:100%; order:3; box-shadow:none; max-height:none }
             }
         </style></noscript>
-        <script src="/js/navigation.js?v=20261226c" defer></script>
+        <script src="/js/navigation.js?v=20261226e" defer></script>
+        <link rel="stylesheet" href="/css/plan.css?v=1">
+        <link rel="stylesheet" href="/css/nationality-picker.css?v=1">
+        <script defer src="/js/plan.js?v=2"></script>
+        <script defer src="/js/continue-trip.js?v=2"></script>
+        <script defer src="/js/nationality-picker.js?v=1"></script>
     </th:block>
 </head>
 <body>
@@ -53,23 +58,28 @@
             <a th:href="@{/cities(lang=${lang})}+'#routes'" th:classappend="${path.startsWith('/routes/')?'active':''}" th:text="${zh?'跨城路线':'Itineraries'}"></a>
             <a th:href="@{/articles(lang=${lang})}" th:classappend="${path.startsWith('/articles')?'active':''}" th:text="${zh?'旅行攻略':'Travel tips'}"></a>
         </nav>
-        <details class="site-lang">
-            <summary th:aria-label="${zh?'切换语言':'Change language'}">
-                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                    <circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M2.5 12h19"/>
-                </svg>
-                <span th:text="${zh?'中文':'English'}"></span><span class="lang-short" th:text="${zh?'中文':'EN'}"></span>
-            </summary>
-            <div class="nav-panel">
-                <a th:href="${selected == true and (city != null or markers != null or route != null)} ? @{${#request.requestURI}(lang='en',country=${code})} + ${city!=null?'#entry':markers!=null?'#visa-map':'#city-trip'} : @{${#request.requestURI}(lang='en')}" th:classappend="${lang=='en'?'active':''}" lang="en" hreflang="en">English</a>
-                <a th:href="${selected == true and (city != null or markers != null or route != null)} ? @{${#request.requestURI}(lang='zh',country=${code})} + ${city!=null?'#entry':markers!=null?'#visa-map':'#city-trip'} : @{${#request.requestURI}(lang='zh')}" th:classappend="${lang=='zh'?'active':''}" lang="zh" hreflang="zh">中文</a>
-            </div>
-        </details>
+        <div class="site-actions">
+            <th:block th:replace="~{common/plan :: planner}"></th:block>
+            <th:block th:replace="~{common/share :: control}"></th:block>
+            <details class="site-lang">
+                <summary th:aria-label="${zh?'切换语言':'Change language'}">
+                    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M2.5 12h19"/>
+                    </svg>
+                    <span th:text="${zh?'中文':'English'}"></span><span class="lang-short" th:text="${zh?'中文':'EN'}"></span>
+                </summary>
+                <div class="nav-panel">
+                    <a th:href="${selected == true and (city != null or markers != null or route != null)} ? @{${#request.requestURI}(lang='en',country=${code})} + ${city!=null?'#entry':markers!=null?'#visa-map':'#city-trip'} : @{${#request.requestURI}(lang='en')}" th:classappend="${lang=='en'?'active':''}" lang="en" hreflang="en">English</a>
+                    <a th:href="${selected == true and (city != null or markers != null or route != null)} ? @{${#request.requestURI}(lang='zh',country=${code})} + ${city!=null?'#entry':markers!=null?'#visa-map':'#city-trip'} : @{${#request.requestURI}(lang='zh')}" th:classappend="${lang=='zh'?'active':''}" lang="zh" hreflang="zh">中文</a>
+                </div>
+            </details>
+        </div>
     </div>
-    <!-- baidu hm  -->
-    <script>
+    <!-- Keep previews out of both analytics properties. -->
+    <script th:if="${@environment.getProperty('analytics.enabled', 'true') == 'true'}">
         var _hmt = _hmt || [];
         (function() {
+          if (!['chinavisamap.com','www.chinavisamap.com'].includes(location.hostname)) return;
           var hm = document.createElement("script");
           hm.src = "https://hm.baidu.com/hm.js?86625237d467824600272e800e0fb950";
           var s = document.getElementsByTagName("script")[0];

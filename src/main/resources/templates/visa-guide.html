@@ -2,8 +2,9 @@
 <html th:lang="${lang}" xmlns:th="http://www.thymeleaf.org">
 <head>
 <meta charset="UTF-8">
-<title th:text="${lang == 'en' ? vg.meta.pageTitleEn : vg.meta.pageTitleZh}"></title>
-<meta th:content="${lang == 'en' ? vg.meta.pageDescEn : vg.meta.pageDescZh}" name="description">
+<th:block th:replace="~{common/share :: metadata(
+    ${lang == 'en' ? vg.meta.pageTitleEn : vg.meta.pageTitleZh},
+    ${lang == 'en' ? vg.meta.pageDescEn : vg.meta.pageDescZh})}"></th:block>
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="index,follow">
 <link rel="canonical" th:href="${canonicalUrl}"><link rel="alternate" hreflang="en" th:href="${hreflang['en']}"><link rel="alternate" hreflang="zh" th:href="${hreflang['zh']}"><link rel="alternate" hreflang="x-default" th:href="${hreflang['x-default']}">
 <script type="application/ld+json" th:utext="${structuredData}"></script>

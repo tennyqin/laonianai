@@ -1,0 +1,43 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<th:block th:fragment="planner">
+    <button id="open-plan" type="button" hidden aria-haspopup="dialog" aria-controls="my-plan"
+            th:aria-label="${zh?'我的中国行程':'My China trip'}" th:title="${zh?'我的中国行程':'My China trip'}">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1Z"/></svg>
+        <span th:text="${zh?'行程':'My trip'}"></span>
+    </button>
+    <template id="plan-catalog">
+        <span th:each="c:${@cityGuideService.all()}" th:attr="data-city=${c.slug},data-island=${c.hainan()}" th:text="${c.display(lang)}"></span>
+        <span th:each="p:${@cityGuideService.routes()}" th:attr="data-route=${p.slug},data-days=${p.days},data-stops=${#strings.listJoin(p.stops,',')}" th:text="${p.title(lang)}"></span>
+    </template>
+    <dialog id="my-plan" aria-labelledby="my-trip-title">
+        <div class="plan-heading">
+            <h2 id="my-trip-title" th:text="${zh?'我的中国行程':'My China trip'}"></h2>
+            <button type="button" id="close-plan" th:aria-label="${zh?'关闭':'Close'}">×</button>
+        </div>
+        <div class="plan-body">
+            <p th:text="${zh?'只保存在当前浏览器。分享网页时不会包含行程。出行前请重新核对入境要求。':'Saved in this browser only. Shared links exclude your trip. Recheck entry rules before you travel.'}"></p>
+            <div id="plan-message" role="status"></div>
+            <div id="plan-items"></div>
+            <div class="plan-links">
+                <a th:href="@{/cities(lang=${lang})}+'#city-search-heading'" th:text="${zh?'浏览城市':'Explore cities'}"></a>
+                <a th:href="@{/cities(lang=${lang})}+'#routes'" th:text="${zh?'比较路线':'Find a route'}"></a>
+                <a th:href="@{/(lang=${lang})}+'#trip-start-title'" th:text="${zh?'复查入境政策':'Recheck entry'}"></a>
+            </div>
+            <form id="plan-notes" autocomplete="off">
+                <div class="plan-dates">
+                    <label><span th:text="${zh?'入境日期':'Arrival'}"></span><input id="saved-in" type="date" placeholder="YYYY-MM-DD" max="2100-12-31"></label>
+                    <label><span th:text="${zh?'离境日期':'Departure'}"></span><input id="saved-out" type="date" placeholder="YYYY-MM-DD" max="2100-12-31"></label>
+                </div>
+                <label><span th:text="${zh?'酒店中文名或地址（选填）':'Hotel name or address in Chinese (optional)'}"></span>
+                    <input id="saved-hotel" type="text" maxlength="140" lang="zh"></label>
+                <button type="submit" class="plan-primary" th:text="${zh?'保存日期和酒店':'Save dates &amp; hotel'}"></button>
+            </form>
+            <h3 th:text="${zh?'出发清单':'Before you go'}"></h3>
+            <div id="plan-tasks"></div>
+            <button type="button" id="clear-plan" th:text="${zh?'清空行程':'Clear trip'}"></button>
+        </div>
+    </dialog>
+</th:block>
+</body></html>

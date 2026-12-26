@@ -109,6 +109,8 @@
         showLink('result-counting', data.countingSource);
         showLink('result-cumulative', data.cumulativeSource);
         ['prepare', 'visa', 'direct'].forEach((step) => { byId('next-' + step).hidden = data.nextStep !== step; });
+        result.querySelector('.share-result')?.remove();
+        if (status!=='invalid') window.ChinaShare?.result(result,'checker_result');
         result.hidden = false;
         result.focus();
     }

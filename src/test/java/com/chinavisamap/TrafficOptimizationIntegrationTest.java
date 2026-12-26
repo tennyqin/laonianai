@@ -65,6 +65,25 @@ class TrafficOptimizationIntegrationTest {
         }
     }
 
+    @Test void nationalityPickersLeadWithTheFeaturedPassportsAndKeepTheFullList() throws Exception {
+        List<String> expected = Arrays.asList("us", "au", "gb", "jp", "canada", "korea", "indonesia", "france");
+        for (String lang : Arrays.asList("en", "zh")) {
+            for (String path : Arrays.asList("/", "/articles/hotel-booking-proof-china-visafree", "/visa-guide")) {
+                MvcResult result = mvc.perform(get(path).param("lang", lang)).andExpect(status().isOk()).andReturn();
+                Map<String, Object> model = result.getModelAndView().getModel();
+                List<String> codes = new ArrayList<>();
+                for (Object raw : (List<?>) model.get("checkerCountries")) codes.add(String.valueOf(((Map<?, ?>) raw).get("code")));
+                assertEquals(expected, codes.subList(0, expected.size()), path);
+                assertEquals(108, codes.size(), path);
+                assertEquals(new HashSet<>(expected), model.get("popularCountryCodes"), path);
+                String html = result.getResponse().getContentAsString(java.nio.charset.StandardCharsets.UTF_8);
+                assertTrue(html.contains(lang.equals("zh") ? "热门护照" : "Popular passports"), path);
+                assertTrue(html.contains(lang.equals("zh") ? "全部国家和地区" : "All countries and regions"), path);
+                assertEquals(1, html.split("id=\"" + (path.equals("/") ? "passport-country" : path.equals("/visa-guide") ? "visa-passport-country" : "article-passport-country") + "\"", -1).length - 1);
+            }
+        }
+    }
+
     @Test void philippinePresentationCannotAdvertiseUnavailableTransitAndSchemaMatchesFinalSeo() throws Exception {
         for (String lang : Arrays.asList("en", "zh")) {
             for (String code : Arrays.asList("canada", "philippines", "kazakhstan")) {

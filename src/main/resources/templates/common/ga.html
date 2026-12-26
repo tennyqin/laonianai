@@ -14,12 +14,24 @@
     window.gtag = function(){window.dataLayer.push(arguments);};
     gtag('js', new Date());
 
-    gtag('config', 'G-829K3T2NNP');
+    // Search text is for local navigation only. Exclude it from GA page URLs and referrers.
+    var config={};
+    function guideUrl(raw){
+        if (!raw) return;
+        var u=new URL(raw);
+        if(u.origin!==window.location.origin || u.pathname!=='/articles')return;
+        u.searchParams.delete('keyword');
+        return u.href;
+    }
+    var here=guideUrl(window.location.href), ref=guideUrl(document.referrer);
+    if(here)config.page_location=here;
+    if(ref)config.page_referrer=ref;
+    gtag('config', 'G-829K3T2NNP',config);
     window.visaTrack = function(name, values) {
         try {
-            var allowed=['country_code','route','language','result_status','result_reason','action','content_id','page_kind','tool_task','faq_index','city_slug'];
+            var allowed=['country_code','route','language','result_status','result_reason','action','content_id','page_kind','tool_task','faq_index','city_slug','share_source','guide_id'];
             var body=document.body ? document.body.dataset : {};
-            var safe={measurement_version:'20261226',language:document.documentElement.lang||'en'};
+            var safe={measurement_version:'20261226_trip',language:document.documentElement.lang||'en'};
             // Preserve the immediately preceding site page in tool events, without
             // changing GA attribution or collecting a referrer query/form dates.
             if(document.referrer){
@@ -32,6 +44,7 @@
                         if(trip){safe.entry_page_kind='itinerary';safe.entry_content_id=trip[1];}
                         else if(city){safe.entry_page_kind='city';safe.entry_content_id=city[1];}
                         else if(previous.pathname==='/cities')safe.entry_page_kind='cities';
+                        else if(previous.pathname==='/articles')safe.entry_page_kind='articles';
                         else if(article){safe.entry_page_kind='article';safe.entry_content_id=article[1];}
                         else if(previous.pathname==='/')safe.entry_page_kind='home';
                         else if(previous.pathname==='/visa-guide')safe.entry_page_kind='visa-guide';
@@ -59,6 +72,7 @@
             var values={};
             if(a.dataset.countryCode)values.country_code=a.dataset.countryCode;
             if(a.dataset.city)values.city_slug=a.dataset.city;
+            if(a.dataset.guide && /^[a-z0-9-]{1,80}$/.test(a.dataset.guide))values.guide_id=a.dataset.guide;
             if(a.dataset.route)values.route=a.dataset.route;
             window.visaTrack(action,values);
         }
@@ -71,7 +85,21 @@
             }
         }catch(ignored){ /* A tracking failure must not prevent native submission. */ }
     });
+    // One signal per city view. This is an interaction measure, not a bot classifier.
+    function trackCityInteraction() {
+        if (document.body?.dataset.pageKind!=='city') return;
+        var recorded=false;
+        function engaged(event) {
+            if (recorded || !event.isTrusted || document.hidden) return;
+            recorded=true;
+            window.visaTrack('city_interaction',{action:event.type});
+        }
+        ['pointerdown','keydown','wheel','touchstart'].forEach(function(type) {
+            document.addEventListener(type,engaged,{passive:true});
+        });
+    }
     function trackFaqs() {
+        trackCityInteraction();
         document.querySelectorAll('details.pd-faq, details.guide-faq, .faq details, details.faq-item').forEach(function(details, index){
             var wasOpen = details.open;
             details.addEventListener('toggle', function(){

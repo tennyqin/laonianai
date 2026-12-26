@@ -3,8 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title th:text="${lang=='en'?'China 240-Hour Visa-Free Transit | 65 Eligible Ports':'中国240小时过境免签｜65个适用口岸与活动区域'}"></title>
-    <meta name="description" th:content="${lang=='en'?'Check all 65 entry ports for China’s 240-hour visa-free transit, permitted areas in 24 provincial regions, and the special exit rule for Guangdong.':'查询中国240小时过境免签的65个适用入境口岸、24个省级地区允许停留活动的范围，以及广东出境口岸规定。'}">
+    <th:block th:replace="~{common/share :: metadata(
+        ${lang=='en'?'China 240-Hour Visa-Free Transit | 65 Eligible Ports':'中国240小时过境免签｜65个适用口岸与活动区域'},
+        ${lang=='en'?'Check all 65 entry ports for China’s 240-hour visa-free transit, permitted areas in 24 provincial regions, and the special exit rule for Guangdong.':'查询中国240小时过境免签的65个适用入境口岸、24个省级地区允许停留活动的范围，以及广东出境口岸规定。'})}"></th:block>
     <meta name="robots" content="index,follow">
     <link rel="canonical" th:href="${canonicalUrl}">
     <link rel="alternate" hreflang="en" th:href="${hreflang['en']}">

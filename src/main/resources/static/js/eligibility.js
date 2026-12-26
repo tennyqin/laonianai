@@ -19,6 +19,8 @@
     function value(id) {
         var field = byId(id);
         var raw = field?.value || '';
+        var time = byId(id + '-time');
+        if (time) return raw && time.value ? raw + 'T' + time.value : '';
         return field?.getAttribute('type') === 'datetime-local' ? raw.trim().replace(' ', 'T') : raw;
     }
     function checked(id) { return byId(id)?.checked === true; }
@@ -93,7 +95,13 @@
             departureDate: useDepartureDate ? value('departureDate') : ''
         };
     }
+    function collapseCheck(closed) {
+        if (!tripForm) return;
+        tripForm.hidden=closed;
+        byId('edit-check').hidden=!closed;
+    }
     function invalidate(tool) {
+        if (tool==='check') collapseCheck(false);
         revision[tool]++;
         if (active[tool]) active[tool].abort();
         byId(tool === 'deadline' ? 'calculator-result' : 'check-result').style.display = 'none';
@@ -109,7 +117,7 @@
         if (!url || (!url.startsWith('/') && !url.startsWith('#') && !url.startsWith('https://'))) return;
         var a = document.createElement('a'); a.href = url; a.textContent = label; a.dataset.action = action; parent.appendChild(a);
     }
-    function render(reply, target, route) {
+    function render(reply, target, route, data) {
         var titles = {
             eligible: tr('The trip matches the basic unilateral visa-free conditions', '所填行程符合单方面免签基础条件'),
             calculated: tr('Departure date under the unilateral 30-day rule', '按单方面30天规则计算的离境日期'),
@@ -212,7 +220,7 @@
         var policy = route === 'transit240' && page.longTransitListed ? 'transit' : route === 'hainan' && reply.officialSource ? 'hainan' : null;
         addLink(links, page.generalTransit ? '/visa-guide?lang=' + page.lang : '/country/' + encodeURIComponent(page.code) + (policy ? '/' + policy : '') + '?lang=' + page.lang, page.generalTransit ? tr('Visa options if this connection does not fit', '不符合时查看签证路径') : tr('Review country rules', '查看国家规则'), 'next_step_click');
         if(['pending', 'ineligible'].includes(reply.status) && !page.generalTransit)addLink(links,'/visa-guide?lang='+page.lang,tr('Check visa options','查看签证路径'),'next_step_click');
-        if(route === 'transit24' && !page.generalTransit)addLink(links,'/articles/leave-airport-china-24-hour-transit?lang='+page.lang,tr('Can I leave the airport?','可以离开机场吗？'),'next_step_click');
+        if(route === 'transit24' && !page.generalTransit && (reply.status !== 'pending' || !window.ChinaPlan))addLink(links,'/articles/leave-airport-china-24-hour-transit?lang='+page.lang,tr('Can I leave the airport?','可以离开机场吗？'),'next_step_click');
         if (policy === 'transit') {
             addLink(links, '/transit-ports?lang=' + page.lang, tr('Look up ports and permitted areas', '查询适用口岸和活动区域'), 'next_step_click');
             addLink(links, '/articles/multi-city-travel-240-hour-china-transit?lang=' + page.lang, tr('Check travel between cities', '核对多城市活动范围'), 'next_step_click');
@@ -222,8 +230,19 @@
             addLink(links, '/articles/return-onward-ticket-china-visafree?lang=' + page.lang, tr('Ticket preparation', '客票准备'), 'next_step_click');
             addLink(links, '/articles/24h-accommodation-registration-china?lang=' + page.lang, tr('Accommodation registration', '住宿登记'), 'next_step_click');
         }
+        if (data) {
+            if (target.id==='check-result' && reply.status==='eligible') collapseCheck(true);
+            if (reply.status!=='invalid') window.ChinaShare?.result(target,target.id==='check-result'?'checker_result':'date_result');
+            const values = {...data, departureDate:data.departureDate || reply.plannedDeparture};
+            links.querySelectorAll('a[href="#stay-calculator"],a[href="#eligibility-checker"]').forEach(a=>window.ChinaTrip?.forward(a,values));
+            const currentCity = data.visitArea || (data.tripType !== 'transit' ? city : '');
+            if (reply.status !== 'pending' || ['port_area_unverified','transit24_port_check','hainan_conditions','agreement_verification'].includes(reply.reason)) {
+                window.ChinaTrip?.next(target,{code:page.code,route,city:currentCity,data:values,status:reply.status});
+            }
+        }
         target.focus({preventScroll:true});
-        target.scrollIntoView({block:'start'});
+        const scrollTarget = target.id==='check-result' && tripForm?.hidden ? byId('edit-check') : target;
+        scrollTarget.scrollIntoView({block:'start'});
     }
 
     async function submit(tool) {
@@ -265,7 +284,7 @@
             }
             if (current !== revision[tool]) return;
             route = reply.recommendedRoute || route;
-            render(reply, target, route);
+            render(reply, target, route, data);
             var resultContext = { route: route, result_status: reply.status, result_reason: reply.reason };
             track(calculate ? 'date_calculation_result' : 'checker_result', resultContext);
             if (calculate && reply.status === 'calculated' && completed.deadline !== current) {
@@ -300,6 +319,49 @@
             started = true;
             track('checker_start');
         }
+    }
+    // A date from the planner has no time. Require the traveller to supply both local times.
+    function prefill(values) {
+        function set(id, next) {
+            const control=byId(id);
+            if (control && next && (control.tagName!=='SELECT' || [...control.options].some(o=>o.value===next))) control.value=next;
+        }
+        if (!values.entryDate) return;
+        if (tripType()==='transit') {
+            for (const id of ['origin','destination','entryPort','exitPort']) set(id,values[id]);
+            for (const [id,day] of [['transitArrival',values.entryDate],['transitDeparture',values.departureDate]]) {
+                if (!day) {
+                    byId(id).value='';
+                    if (byId(id+'-time')) byId(id+'-time').value='';
+                    continue;
+                }
+                const date=byId(id);
+                if (!byId(id+'-time')) {
+                    date.type='date';
+                    date.placeholder='YYYY-MM-DD';
+                    const time=document.createElement('input');
+                    time.id=id+'-time';
+                    time.type='time';
+                    time.placeholder='HH:mm';
+                    time.required=true;
+                    time.setAttribute('aria-label',id==='transitArrival'?tr('Arrival time in China','抵达时间（中国时间）'):tr('Departure time in China','离境时间（中国时间）'));
+                    date.after(time);
+                }
+                date.value=day;
+                byId(id+'-time').value='';
+            }
+            byId('onward').checked=false;
+        } else {
+            tripForm.querySelector('[name=tripType][value=stay]').checked=true;
+            set('entryDate',values.entryDate);
+            useDepartureDate=!!values.departureDate;
+            byId('departureDate').value=values.departureDate || '';
+            byId('days').value='';
+            byId('passportValid').checked=false;
+            byId('hainanOnly').checked=false;
+        }
+        invalidate('check');
+        showFields();
     }
     if (tripForm) {
         tripForm.addEventListener('input', function (event) {
@@ -348,6 +410,16 @@
             byId('visitArea').value = city;
             if (!value('visitArea')) byId('visitArea').value = '';
         }
+        byId('edit-check').onclick=function() {
+            invalidate('check');
+            tripForm.querySelector('[name=tripType]:checked').focus({preventScroll:true});
+            tripForm.scrollIntoView({block:'start'});
+        };
+        window.ChinaTrip?.applyDates(tripForm,prefill);
+        if (location.hash==='#eligibility-checker' && window.ChinaTrip) prefill(window.ChinaTrip.incoming);
+        window.addEventListener('trip-continue',e=>{
+            if (e.detail.hash==='#eligibility-checker') prefill(e.detail.data);
+        });
         tripForm.hidden = false;
     } else {
         var checker = byId('eligibility-checker');

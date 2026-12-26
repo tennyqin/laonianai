@@ -57,6 +57,8 @@
         active?.abort();
         active = null;
         result.hidden = true;
+        el('trip-inputs').hidden=false;
+        el('edit-trip').hidden=true;
         submit.disabled = false;
         const cities = stops();
         field('island').hidden = !cities.length || cities.some(s => !['sanya','haikou'].includes(s));
@@ -73,8 +75,13 @@
         const anchor=text('a',label+' →');
         anchor.href=href;
         anchor.dataset.action='next_step_click';
+        if (href.includes('#eligibility-checker') || href.endsWith('#stay-calculator')) {
+            window.ChinaTrip?.forward(anchor, {...currentTrip,departureDate:field('leave').value});
+        }
     }
+    let currentTrip;
     function render(data,trip) {
+        currentTrip=trip;
         const home='/country/'+encodeURIComponent(trip.country)+'?lang='+lang;
         const message=reply=>lang==='zh'?reply.messageZh:reply.messageEn;
         result.replaceChildren();
@@ -134,6 +141,24 @@
         link('/visa-guide?lang='+lang,tr('Visa alternatives','查看签证方案'));
         text('small',tr('Rules checked · ','政策核对 · ')+data.verified);
     }
+    function applyValues(values) {
+        if (!values?.entryDate) return;
+        for (const key of ['origin','destination','entryPort','exitPort']) {
+            if (values[key] && [...field(key).options].some(o=>o.value===values[key])) field(key).value=values[key];
+        }
+        field('date').value=values.entryDate;
+        field('leave').value=values.departureDate || '';
+        for (const key of ['valid','ticket','hainan']) field(key).checked=false;
+        syncDates();
+        reset();
+    }
+    el('edit-trip').onclick=()=>{
+        reset();
+        field('country').focus();
+        form.scrollIntoView({block:'start'});
+    };
+    window.ChinaTrip?.applyDates(el('city-trip'),applyValues,form);
+    applyValues(window.ChinaTrip?.incoming);
     field('date').addEventListener('input',syncDates);
     field('leave').addEventListener('input',syncDates);
     syncDates();
@@ -167,6 +192,10 @@
             if (active!==controller) return;
             if (data.status==='screened') {
                 render(data,trip);
+                window.ChinaShare?.result(result,'route_result');
+                window.ChinaPlan?.saveTrip(result.querySelector('.share-result') || result,trip.cities,trip.entryDate,field('leave').value);
+                el('trip-inputs').hidden=true;
+                el('edit-trip').hidden=false;
                 if (completed!==revision) {
                     track('checker_screening_complete','city_trip');
                     track('city_trip_complete',data.transitStatus || 'not_listed');
@@ -184,7 +213,7 @@
                 active=null;
                 submit.disabled=false;
                 result.focus({preventScroll:true});
-                result.scrollIntoView({block:'start'});
+                (el('edit-trip').hidden ? result : el('edit-trip')).scrollIntoView({block:'start'});
             }
         }
     });

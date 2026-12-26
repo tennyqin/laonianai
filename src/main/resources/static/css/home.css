@@ -45,8 +45,8 @@ body[data-page-kind="home"] { background:#fff; color:var(--ink) }
     margin:18px 0 0; max-width:530px; align-items:stretch; line-height:1.3;
 }
 #country-start-form label { grid-column:1/-1; font-size:15px; font-weight:650 }
-#country-start-form :is(select,button) { width:100%; min-width:0; min-height:56px; border-radius:11px; font-size:16px }
-#country-start-form select {
+#main-content #country-start-form :is(select,.country-picker__input,button) { width:100%; min-width:0; min-height:56px; border-radius:11px; font-size:16px }
+#country-start-form :is(select,.country-picker__input) {
     color:#233e38; border:1px solid #9eb9af; padding:12px 38px 12px 48px;
     background-color:#fff; cursor:pointer; appearance:none;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2354726a' stroke-width='1.8'%3E%3Crect x='4' y='2' width='16' height='20' rx='2'/%3E%3Ccircle cx='12' cy='10' r='4.5'/%3E%3Cpath d='M7.5 10h9M12 5.5q-4 4.5 0 9 4-4.5 0-9ZM9 18h6'/%3E%3C/svg%3E"),
@@ -56,7 +56,7 @@ body[data-page-kind="home"] { background:#fff; color:var(--ink) }
 #country-start-form select:invalid { color:var(--muted) }
 #country-start-form button { padding:0 22px; font-weight:650 }
 @media(forced-colors:active) {
-    #country-start-form select { appearance:auto; background-image:none; padding-inline:12px }
+    #country-start-form :is(select,.country-picker__input) { appearance:auto; background-image:none; padding-inline:12px }
 }
 .other-entry { gap:0 12px; flex-wrap:wrap; margin-top:3px; font-size:14px; color:#365752 }
 .other-entry a { color:#00654d; font-weight:650; text-decoration:underline; text-underline-offset:4px; min-height:40px }
@@ -131,7 +131,7 @@ body[data-page-kind="home"] { background:#fff; color:var(--ink) }
     #main-content #trip-start-title { font-size:clamp(32px,9.2vw,42px); margin:9px 0 10px; line-height:1.09 }
     .trip-start .home-wrap>p { max-width:100%; font-size:16px; line-height:1.38 }
     #country-start-form { grid-template-columns:minmax(0,1fr); margin-top:14px; gap:7px }
-    #main-content #country-start-form :is(select,button) { min-height:51px; border-radius:10px }
+    #main-content #country-start-form :is(select,.country-picker__input,button) { min-height:51px; border-radius:10px }
     #country-start-form button { margin-top:3px }
     .other-entry { justify-content:center; gap:0 9px; margin-top:4px }
     .other-entry span { display:none }
@@ -251,4 +251,15 @@ body[data-page-kind="home"] { background:#fff; color:var(--ink) }
 }
 @media(max-width:360px) {
     .policy-list .grid,.home-content #featured-countries-title+.grid { grid-template-columns:1fr }
+}
+
+.length-filters { display:flex; flex-wrap:wrap; gap:6px; margin:14px 0 16px }
+.length-filters[hidden],.trip-list a[hidden] { display:none!important }
+.length-filters button { color:#006650; border:1px solid #b8d6cc; background:white; border-radius:24px;
+    font:inherit; font-size:15px; font-weight:600; padding:7px 15px; min-height:44px; cursor:pointer }
+.length-filters button[aria-pressed=true] { color:white; background:#006d55; border-color:#006d55 }
+.policy-update .expiry-block { margin:14px 0 0; border-radius:14px; padding:16px 18px; line-height:1.6 }
+@media(max-width:485px) {
+    .length-filters { gap:4px }
+    .length-filters button { flex:auto; font-size:14px; padding:6px 8px }
 }

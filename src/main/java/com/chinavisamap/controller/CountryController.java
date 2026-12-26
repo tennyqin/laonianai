@@ -504,6 +504,28 @@ public class CountryController {
         return buildAvailablePolicies(code, types);
     }
 
+    private static String passportEnglish(String text, String country) {
+        if (text == null || country == null || country.isEmpty()) return text;
+        String term;
+        switch (country) {
+            case "France": term = "French passport holders"; break;
+            case "Germany": term = "German passport holders"; break;
+            case "Italy": term = "Italian passport holders"; break;
+            case "Spain": term = "Spanish passport holders"; break;
+            case "Australia": term = "Australian passport holders"; break;
+            case "Canada": term = "Canadian passport holders"; break;
+            case "Japan": term = "Japanese passport holders"; break;
+            case "United Kingdom": term = "British passport holders"; break;
+            case "United States": term = "US passport holders"; break;
+            default:
+                String from = Arrays.asList("Netherlands","Philippines","Bahamas","Maldives","United Arab Emirates",
+                        "Czech Republic","Cook Islands","Solomon Islands").contains(country) ? "the " + country : country;
+                term = "passport holders from " + from;
+        }
+        String copy = text.replace(country + " citizens", term).replace(country + " passport holders", term);
+        return copy.startsWith("passport holders") ? "P" + copy.substring(1) : copy;
+    }
+
     private Map<String,Object> buildCountryIntent(String code, CountryDetail country, List<String> types,
                                                    List<CountryDetail> policies, Map<String,Object> extra) {
         Map<String,Object> m = new LinkedHashMap<>();
@@ -539,8 +561,16 @@ public class CountryController {
             List<Map<String,Object>> curated = toFaqObjects(extra == null ? null : extra.get("homeCustomFaqsZh"));
             m.put("faqZh", curated.isEmpty() ? buildIntentFaqs(country, types, policies, true) : curated);
         }
-        m.put("faqEn", dedupeFaqs(faqObjects(m.get("faqEn")), 5));
+        List<Map<String,Object>> englishFaqs = dedupeFaqs(faqObjects(m.get("faqEn")), 5);
+        m.put("faqEn", englishFaqs);
         m.put("faqZh", dedupeFaqs(faqObjects(m.get("faqZh")), 5));
+        // Keep the rendered question, FAQ schema and snippet in the same natural English.
+        for (String key : Arrays.asList("homeHeroQuestionEn", "seoDescEn", "intentSummaryEn")) {
+            m.put(key, passportEnglish(string(m, key), enName));
+        }
+        for (Map<String,Object> faq : englishFaqs) {
+            faq.put("q", passportEnglish(string(faq, "q"), enName));
+        }
         m.put("checksEn", buildTravelChecks(country, types, policies, false));
         m.put("checksZh", buildTravelChecks(country, types, policies, true));
         return m;

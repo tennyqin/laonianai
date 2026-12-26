@@ -2,8 +2,9 @@
 <html xmlns:th="http://www.thymeleaf.org" th:lang="${lang}">
 <head>
     <meta charset="UTF-8">
-    <title th:text="${lang == 'en' ? siteTitle : siteTitleZh}">ChinaVisaMap</title>
-    <meta name="description" th:content="${lang == 'en' ? siteDesc : siteDescZh}">
+    <th:block th:replace="~{common/share :: metadata(
+        ${lang == 'en' ? siteTitle : siteTitleZh},
+        ${lang == 'en' ? siteDesc : siteDescZh})}"></th:block>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" th:content="${noIndex ? 'noindex,follow' : 'index,follow'}">
     <link rel="canonical" th:href="${canonicalUrl}">
@@ -17,7 +18,7 @@
     <div th:replace="~{common/ga :: google-analytics}"></div>
     <script type="application/ld+json" th:utext="${structuredData}"></script>
     <th:block th:replace="~{common/header :: styles}"></th:block>
-    <link rel="stylesheet" href="/css/home.css?v=20261226c">
+    <link rel="stylesheet" href="/css/home.css?v=20261226e">
 </head>
 <body id="top" data-page-kind="home">
 <div th:replace="~{common/header :: site-header}"></div>
@@ -68,10 +69,14 @@
         </nav>
     </th:block>
     <div class="home-wrap home-content">
+        <section id="resume-plan" hidden th:unless="${searched}">
+            <div><strong th:text="${zh?'欢迎回来，这是你的中国行程':'Welcome back to your China trip'}"></strong><span></span></div>
+            <button type="button" th:text="${zh?'继续规划 →':'Continue planning →'}"></button>
+        </section>
         <section class="city-feature" th:unless="${searched}" aria-labelledby="city-feature-title">
             <div class="home-section-head">
                 <h2 id="city-feature-title" th:text="${zh?'探索中国城市':'Explore China by city'}"></h2>
-                <a th:href="@{/cities(lang=${lang})}" th:text="${zh?'全部'+@cityGuideService.all().size()+'城 →':'All '+@cityGuideService.all().size()+' cities →'}"></a>
+                <a th:href="@{/cities(lang=${lang})}+'#city-search-heading'" data-action="city_list_open" th:text="${zh?'全部'+@cityGuideService.all().size()+'城 →':'All '+@cityGuideService.all().size()+' cities →'}"></a>
             </div>
             <div class="city-deck">
                 <a class="city-card" th:each="item:${featuredCities}" th:with="c=${@cityGuideService.find(item.slug)}"
@@ -88,6 +93,28 @@
                 <a th:each="slug:${ {'chongqing','hangzhou','xian','guangzhou'} }" th:href="@{/city/{slug}(slug=${slug},lang=${lang})}"
                    data-action="city_open" th:attr="data-city=${slug}" th:text="${@cityGuideService.find(slug).display(lang)}"></a>
             </div>
+        </section>
+            <section class="section" th:unless="${searched}" aria-labelledby="home-itineraries">
+                <div class="home-section-head">
+                    <h2 id="home-itineraries" th:text="${zh?'按天数选跨城路线':'Find a trip by length'}"></h2>
+                    <a th:href="@{/cities(lang=${lang})}+'#routes'" data-action="itinerary_list" th:text="${zh?'比较路线 →':'Compare trips →'}"></a>
+                </div>
+                <div class="length-filters" hidden role="group" th:aria-label="${zh?'旅行天数':'Trip length'}">
+                    <button type="button" th:each="n:${ {0,4,5,7,10} }" th:attr="data-length=${n},aria-pressed=${n==0}"
+                        th:text="${n==0?(zh?'全部':'All'):(n+(zh?'天':' days'))}"></button>
+                </div>
+                <div class="trip-list">
+                    <a th:each="plan:${@cityGuideService.routes()}" th:href="@{/routes/{slug}(slug=${plan.slug},lang=${lang})}"
+                       data-action="itinerary_open" th:attr="data-route=${plan.slug},data-range=${plan.days}">
+                        <span th:text="${plan.days+(zh?'天':' days')}"></span>
+                        <strong th:text="${plan.title(lang)}"></strong>
+                    </a>
+                </div>
+            </section>
+        <section class="section" id="travel-tips" th:if="${!searched and taskGuides!=null}" aria-labelledby="practical-questions">
+            <h2 id="practical-questions" th:text="${lang=='en'?'First time in China?':'第一次来中国？'}"></h2>
+            <div class="grid"><a class="card" th:each="g:${taskGuides}" th:href="@{/articles/{id}(id=${g.id},lang=${lang})}" data-action="home_guide_open" th:text="${lang=='en'?g.titleEn:g.titleZh}"></a></div>
+            <a class="repeat-check" th:href="@{/articles(lang=${lang})}" data-action="guide_hub_open" th:text="${zh?'按城市和主题查找旅行指南 →':'Browse travel guides by city and topic →'}"></a>
         </section>
         <h1 class="title" th:if="${searched}" th:text="${lang=='en'?'Find a passport guide':'查找护照指南'}"></h1>
         <a th:if="${searched}" class="back-to-checker" th:href="@{/(lang=${lang})}+'#trip-start-title'" th:text="${lang=='en'?'← Back to the passport checker':'← 返回护照查询'}"></a>
@@ -139,17 +166,12 @@
             </div>
         </section>
         <th:block th:unless="${searched}">
-            <section class="section" aria-labelledby="home-itineraries">
-                <div class="home-section-head">
-                    <h2 id="home-itineraries" th:text="${zh?'跨城旅行路线':'Multi-city itineraries'}"></h2>
-                    <a th:href="@{/cities(lang=${lang})}+'#routes'" data-action="itinerary_list" th:text="${zh?'比较路线 →':'Compare trips →'}"></a>
-                </div>
-                <div class="trip-list">
-                    <a th:each="plan:${@cityGuideService.routes()}" th:href="@{/routes/{slug}(slug=${plan.slug},lang=${lang})}"
-                       data-action="itinerary_open" th:attr="data-route=${plan.slug}">
-                        <span th:text="${plan.days+(zh?'天':' days')}"></span>
-                        <strong th:text="${plan.title(lang)}"></strong>
-                    </a>
+            <section class="section policy-update" aria-labelledby="policy-news">
+                <h2 id="policy-news" th:text="${zh?'出行前的政策提醒':'Policy updates before you travel'}"></h2>
+                <div class="alert-block expiry-block">
+                    <strong th:text="${lang == 'en' ? 'Check the policy end date' : '确认政策截止日期'}"></strong>
+                    <p th:text="${lang == 'en' ? expiryNote : expiryNoteZh}"></p>
+                    <a th:href="${expiryNoticeUrl}" th:text="${lang == 'en' ? 'Official extension notice' : '官方延期公告'}"></a>
                 </div>
             </section>
             <nav id="policies" class="policy-links" th:aria-label="${zh?'政策分类':'Policy sections'}">
@@ -200,28 +222,19 @@
                 <p><a href="https://www.nia.gov.cn/n741440/n741577/c1699641/content.html" th:text="${lang=='en'?'NIA regional visa exemption policies':'国家移民管理局区域性入境免签政策'}"></a></p>
             </details>
         </th:block>
-        <section class="section" id="travel-tips" th:if="${!searched and taskGuides!=null}" aria-labelledby="practical-questions">
-            <h2 id="practical-questions" th:text="${lang=='en'?'Travel essentials':'来华旅行实用指南'}"></h2>
-            <div class="grid"><a class="card" th:each="g:${taskGuides}" th:href="@{/articles/{id}(id=${g.id},lang=${lang})}" data-action="home_guide_open" th:text="${lang=='en'?g.titleEn:g.titleZh}"></a></div>
-        </section>
         <th:block th:unless="${searched}">
             <div class="section faq-section" id="questions"><h2 class="title" th:text="${lang == 'en' ? 'Frequently Asked Questions' : '常见问题'}"></h2><div class="faq-items"><details class="faq-item" th:each="item : ${faqs}"><summary class="faq-q"><span th:text="${lang == 'en' ? item.q : item.qZh}"></span><span class="faq-toggle" aria-hidden="true">+</span></summary><div class="faq-a"><div th:text="${lang == 'en' ? item.a : item.aZh}"></div></div></details></div></div>
             <section class="home-sources" aria-labelledby="verification-title">
                 <h2 id="verification-title" th:text="${zh?'政策来源与核验':'Sources and verification'}"></h2>
                 <div class="intro-block"><p class="last-review" th:text="${lang=='en'?lastUpdate:lastUpdateZh}"></p><p th:text="${lang == 'en' ? introPara1 : introPara1Zh}"></p><p th:text="${lang == 'en' ? introPara2 : introPara2Zh}"></p></div>
                 <a class="repeat-check" th:href="@{/articles/china-visafree-multiple-entry-rules(lang=${lang})}" data-action="repeat_entry_open" th:text="${lang=='en'?'Can I enter again?':'再次入境怎么算？'}"></a>
-                <div class="alert-block expiry-block">
-                    <strong th:text="${lang == 'en' ? '⚠️ Policy Expiry Reminder' : '⚠️ 政策到期提醒'}"></strong>
-                    <p th:text="${lang == 'en' ? expiryNote : expiryNoteZh}"></p>
-                    <a th:href="${expiryNoticeUrl}" th:text="${lang == 'en' ? 'Official extension notice' : '官方延期公告'}"></a>
-                </div>
                 <a th:href="@{/about(lang=${lang})}" th:text="${zh?'查阅官方来源与核验方法 →':'View official sources and verification process →'}"></a>
                 <a href="#trip-start-title" th:text="${zh?'返回护照查询 ↑':'Back to the passport checker ↑'}"></a>
             </section>
         </th:block>
     </div>
 </main>
-<script src="/js/home.js?v=20261226c" defer th:unless="${searched}"></script>
+<script src="/js/home.js?v=20261226d" defer th:unless="${searched}"></script>
 <div th:replace="~{common/footer :: footer}"></div>
 </body>
 </html>

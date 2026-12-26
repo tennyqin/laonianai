@@ -4,6 +4,8 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.chinavisamap.service.SeoService;
+import com.chinavisamap.service.CityGuideService;
+import com.chinavisamap.service.CityGuideService.City;
 import com.chinavisamap.service.StructuredDataService;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.core.io.ClassPathResource;
@@ -15,7 +17,9 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.server.ResponseStatusException;
+import org.springframework.web.util.UriUtils;
 
+import java.nio.charset.StandardCharsets;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
@@ -25,6 +29,7 @@ import java.util.stream.Collectors;
 public class ArticleController {
 
     private List<Map<String, Object>> articleList;
+    private final CityGuideService cities;
     private final SeoService seoService;
     private final StructuredDataService structuredDataService;
 
@@ -37,6 +42,7 @@ public class ArticleController {
         temp.add(category("travel-customs", "Travel Customs", "旅行风俗文化"));
         temp.add(category("border-inspection-pitfalls", "Border-Inspection Pitfalls", "边检出入境踩坑"));
         temp.add(category("country-visa-guides", "Country Visa Guides", "国家签证指南"));
+        temp.add(category("city-transport", "City Transport", "城市交通"));
         ALL_CATEGORIES = Collections.unmodifiableList(temp);
     }
 
@@ -63,9 +69,10 @@ public class ArticleController {
         return StringUtils.deleteWhitespace(StringUtils.defaultString(value)).toLowerCase(Locale.ROOT);
     }
 
-    public ArticleController(ObjectMapper objectMapper,
+    public ArticleController(ObjectMapper objectMapper, CityGuideService cities,
                              SeoService seoService,
                              StructuredDataService structuredDataService) {
+        this.cities = cities;
         this.seoService = seoService;
         this.structuredDataService = structuredDataService;
         loadArticles(objectMapper);
@@ -94,32 +101,41 @@ public class ArticleController {
 
             DateTimeFormatter isoFormatter = DateTimeFormatter.ISO_LOCAL_DATE_TIME;
             DateTimeFormatter displayFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+            DateTimeFormatter displayFormatterEn = DateTimeFormatter.ofPattern("MMM d, yyyy", Locale.ENGLISH);
+            DateTimeFormatter displayFormatterZh = DateTimeFormatter.ofPattern("yyyy年M月d日", Locale.CHINESE);
 
             for (Map<String, Object> art : articleList) {
                 Map<String, String> articleCategory = findCategory(text(art, "categoryEn"));
                 if (articleCategory == null) articleCategory = findCategory(text(art, "categoryZh"));
                 art.put("categoryId", articleCategory == null ? "" : articleCategory.get("id"));
+                String en = text(art, "contentEn").replaceAll("<[^>]+>", " ").trim();
+                String zh = text(art, "contentZh").replaceAll("<[^>]+>|\\s+", "");
+                art.put("minutesEn", Math.max(1,(en.split("\\s+").length + 189) / 190));
+                art.put("minutesZh", Math.max(1,(zh.length() + 299) / 300));
+                for (String slug : destinations(art)) {
+                    if (cities.find(slug) == null) throw new IllegalStateException("Unknown article city: " + slug);
+                }
                 String publishAtRaw = text(art, "publishAt");
                 if (StringUtils.isNotBlank(publishAtRaw)) {
                     try {
                         LocalDateTime dt = LocalDateTime.parse(publishAtRaw, isoFormatter);
-                        art.put("displayPublishDate", dt.format(displayFormatter));
+                        putDisplayDates(art, "displayPublishDate", dt, displayFormatter, displayFormatterEn, displayFormatterZh);
                     } catch (Exception ignored) {
-                        art.put("displayPublishDate", publishAtRaw);
+                        putRawDisplayDates(art, "displayPublishDate", publishAtRaw);
                     }
                 } else {
-                    art.put("displayPublishDate", "");
+                    putRawDisplayDates(art, "displayPublishDate", "");
                 }
                 String modifiedRaw = text(art, "dateModified");
                 if (StringUtils.isNotBlank(modifiedRaw)) {
                     try {
                         LocalDateTime md = LocalDateTime.parse(modifiedRaw.length() == 10 ? modifiedRaw + "T00:00:00" : modifiedRaw, isoFormatter);
-                        art.put("displayModifiedDate", md.format(displayFormatter));
+                        putDisplayDates(art, "displayModifiedDate", md, displayFormatter, displayFormatterEn, displayFormatterZh);
                     } catch (Exception ignored) {
-                        art.put("displayModifiedDate", modifiedRaw);
+                        putRawDisplayDates(art, "displayModifiedDate", modifiedRaw);
                     }
                 } else {
-                    art.put("displayModifiedDate", "");
+                    putRawDisplayDates(art, "displayModifiedDate", "");
                 }
             }
 
@@ -130,10 +146,24 @@ public class ArticleController {
         }
     }
 
+    private void putDisplayDates(Map<String, Object> article, String prefix, LocalDateTime value,
+                                 DateTimeFormatter legacy, DateTimeFormatter english, DateTimeFormatter chinese) {
+        article.put(prefix, value.format(legacy));
+        article.put(prefix + "En", value.format(english));
+        article.put(prefix + "Zh", value.format(chinese));
+    }
+
+    private void putRawDisplayDates(Map<String, Object> article, String prefix, String value) {
+        article.put(prefix, value);
+        article.put(prefix + "En", value);
+        article.put(prefix + "Zh", value);
+    }
+
     @GetMapping("/articles")
     public String articleList(
             @RequestParam(required = false) String keyword,
             @RequestParam(required = false) String category,
+            @RequestParam(required = false) String city,
             @RequestParam(defaultValue = "1") Integer page,
             @RequestParam(defaultValue = "10") Integer size,
             @RequestParam(defaultValue = "en") String lang,
@@ -146,15 +176,21 @@ public class ArticleController {
         final String currentCategory = StringUtils.isBlank(category) ? null
                 : selectedCategory == null ? category.trim() : selectedCategory.get("id");
 
-        model.addAttribute("canonicalUrl", seoService.canonical("/articles", currentLang));
-        model.addAttribute("hreflang", seoService.hreflang("/articles"));
-
-        boolean noIndex = currentPage > 1
-                || StringUtils.isNotBlank(keyword)
-                || StringUtils.isNotBlank(category)
-                || currentSize != 10;
-        model.addAttribute("noIndex", noIndex);
-
+        String destination = StringUtils.trimToNull(city);
+        String search = StringUtils.trimToNull(keyword);
+        boolean filtered = search != null || currentCategory != null || destination != null;
+        List<City> matches = cities.all().stream()
+                .filter(c -> destination == null ? matchesCity(c, normalize(search)) : c.slug.equals(destination))
+                .collect(Collectors.toList());
+        Set<String> slugs = matches.stream().map(c -> c.slug).collect(Collectors.toSet());
+        model.addAttribute("cityFilter", destination);
+        model.addAttribute("guideCities", cities.all());
+        model.addAttribute("foundCities", matches);
+        model.addAttribute("foundRoutes", cities.routes().stream()
+                .filter(route -> !Collections.disjoint(route.stops, slugs)).limit(3).collect(Collectors.toList()));
+        model.addAttribute("filtered", filtered);
+        model.addAttribute("featured", !filtered && currentPage == 1);
+        model.addAttribute("cityDirectory", cities.all().stream().collect(Collectors.toMap(c -> c.slug, c -> c)));
         List<Map<String, Object>> source = new ArrayList<>(articleList);
 
         if (StringUtils.isNotBlank(category)) {
@@ -164,14 +200,18 @@ public class ArticleController {
                     .collect(Collectors.toList());
         }
 
-        if (StringUtils.isNotBlank(keyword)) {
-            final String kw = normalize(keyword);
+        if (destination != null) source.removeIf(art -> !destinations(art).contains(destination));
+
+        if (search != null) {
+            final String kw = normalize(search);
+            boolean airportQuery = destination == null && !matches.isEmpty() && kw.matches("[a-z]{3}");
+            Set<String> keywordCities = destination == null ? slugs : Collections.emptySet();
             source = source.stream()
-                    .filter(art -> articleMatches(art, kw))
+                    .filter(art -> !kw.isEmpty() && ((destination == null && !Collections.disjoint(destinations(art), slugs)) || (!airportQuery && articleMatches(art, kw))))
                     .sorted((a, b) -> {
                         int byScore = Integer.compare(
-                                articleScore(b, kw, currentLang),
-                                articleScore(a, kw, currentLang));
+                                articleScore(b, kw, currentLang, keywordCities),
+                                articleScore(a, kw, currentLang, keywordCities));
                         if (byScore != 0) {
                             return byScore;
                         }
@@ -185,13 +225,11 @@ public class ArticleController {
         int totalPages = total == 0 ? 0 : (int) Math.ceil((double) total / currentSize);
         // Real pagination contains different articles, so it is not a duplicate
         // of page one. Search/filter variants and empty pages remain noindex.
-        boolean standardPage = StringUtils.isBlank(keyword) && StringUtils.isBlank(category)
-                && currentSize == 10 && currentPage <= Math.max(1, totalPages);
-        if (standardPage) {
-            model.addAttribute("noIndex", false);
-            model.addAttribute("canonicalUrl", seoService.articleListCanonical(currentLang, currentPage));
-            model.addAttribute("hreflang", seoService.articleListHreflang(currentPage));
-        }
+        boolean standardPage = !filtered && currentSize == 10 && currentPage <= Math.max(1, totalPages);
+        int canonicalPage = standardPage ? currentPage : 1;
+        model.addAttribute("noIndex", !standardPage);
+        model.addAttribute("canonicalUrl", seoService.articleListCanonical(currentLang, canonicalPage));
+        model.addAttribute("hreflang", seoService.articleListHreflang(canonicalPage));
 
         // Pagination is a list resource, not an article resource. Any page number
         // beyond the available range must still render /articles with an empty list
@@ -211,7 +249,28 @@ public class ArticleController {
         model.addAttribute("outOfRangePage", total > 0 && currentPage > totalPages);
 
         model.addAttribute("lang", currentLang);
-        model.addAttribute("keyword", keyword);
+        model.addAttribute("keyword", search);
+        model.addAttribute("rangeStart", pageData.isEmpty() ? 0 : offset + 1);
+        model.addAttribute("rangeEnd", pageData.isEmpty() ? 0 : offset + pageData.size());
+        List<Integer> pageNumbers = java.util.stream.IntStream.rangeClosed(1, totalPages)
+                .filter(i -> i == 1 || i == totalPages || Math.abs(i - currentPage) <= 2)
+                .boxed().collect(Collectors.toList());
+        List<Map<String, Object>> pagerItems = new ArrayList<>();
+        Integer previous = null;
+        for (Integer pageNumber : pageNumbers) {
+            Map<String, Object> item = new LinkedHashMap<>();
+            item.put("number", pageNumber);
+            item.put("url", articlePageUrl(currentLang, search, currentCategory, destination, pageNumber, currentSize));
+            item.put("current", pageNumber == currentPage);
+            item.put("gapBefore", previous != null && pageNumber > previous + 1);
+            pagerItems.add(item);
+            previous = pageNumber;
+        }
+        model.addAttribute("pagerItems", pagerItems);
+        model.addAttribute("prevPageUrl", currentPage > 1
+                ? articlePageUrl(currentLang, search, currentCategory, destination, currentPage - 1, currentSize) : null);
+        model.addAttribute("nextPageUrl", currentPage < totalPages
+                ? articlePageUrl(currentLang, search, currentCategory, destination, currentPage + 1, currentSize) : null);
         model.addAttribute("category", currentCategory);
         model.addAttribute("categoryLabel", selectedCategory == null ? currentCategory
                 : selectedCategory.get(currentLang.equals("zh") ? "zh" : "en"));
@@ -224,11 +283,30 @@ public class ArticleController {
         return "articles-list";
     }
 
-    /**
-     * Article search intentionally matches ONLY the article title and body content.
-     * Summary/category/tags/country metadata are not searchable, so results stay
-     * relevant to what the visitor actually reads on the article page.
-     */
+    private String articlePageUrl(String lang, String keyword, String category, String city, int page, int size) {
+        StringBuilder url = new StringBuilder("/articles?lang=").append(UriUtils.encodeQueryParam(lang, StandardCharsets.UTF_8));
+        if (StringUtils.isNotBlank(keyword)) url.append("&keyword=").append(UriUtils.encodeQueryParam(keyword, StandardCharsets.UTF_8));
+        if (StringUtils.isNotBlank(category)) url.append("&category=").append(UriUtils.encodeQueryParam(category, StandardCharsets.UTF_8));
+        if (StringUtils.isNotBlank(city)) url.append("&city=").append(UriUtils.encodeQueryParam(city, StandardCharsets.UTF_8));
+        if (page > 1) url.append("&page=").append(page);
+        if (size != 10) url.append("&size=").append(size);
+        return url.append("#guides").toString();
+    }
+
+    @SuppressWarnings("unchecked")
+    private List<String> destinations(Map<String,Object> article) {
+        return (List<String>)article.getOrDefault("citySlugs", Collections.emptyList());
+    }
+
+    // Exact airport codes avoid "CAN" or "SHA" becoming broad substring matches.
+    private boolean matchesCity(City city, String query) {
+        if (query.isEmpty()) return false;
+        String name = normalize(city.name);
+        if (name.equals(query) || city.slug.equals(query) || city.nameZh.equals(query)) return true;
+        if (Arrays.asList(city.airports.toLowerCase(Locale.ROOT).split("\\s*·\\s*")).contains(query)) return true;
+        return city.waypoints.stream().anyMatch(p -> normalize(p.name).equals(query) || p.nameZh.equals(query));
+    }
+
     private boolean articleMatches(Map<String, Object> art, String kw) {
         if (StringUtils.isBlank(kw)) {
             return true;
@@ -243,13 +321,14 @@ public class ArticleController {
      * Title is intentionally weighted much higher than body content.
      * This improves usability without introducing metadata-only matches.
      */
-    private int articleScore(Map<String, Object> art, String kw, String lang) {
+    private int articleScore(Map<String, Object> art, String kw, String lang, Set<String> matches) {
         String title = normalize(art.get("zh".equals(lang) ? "titleZh" : "titleEn"));
         String otherTitle = normalize(art.get("zh".equals(lang) ? "titleEn" : "titleZh"));
         String content = normalize(art.get("zh".equals(lang) ? "contentZh" : "contentEn"));
         String otherContent = normalize(art.get("zh".equals(lang) ? "contentEn" : "contentZh"));
 
-        int score = 0;
+        int score = Collections.disjoint(destinations(art), matches) ? 0 :
+                "city-transport".equals(art.get("categoryId")) ? 16000 : 3000;
         score += titleScore(title, kw, 10000);
         score += titleScore(otherTitle, kw, 6000);
         score += contentScore(content, kw, 1000);
@@ -284,8 +363,9 @@ public class ArticleController {
         if (value == null) return "";
         return String.valueOf(value)
                 .replaceAll("<[^>]+>", " ")
-                .trim()
-                .toLowerCase(Locale.ROOT);
+                .replaceAll("['’‘]", "")
+                .replaceAll("[\\p{Pd}\\s]+", " ")
+                .trim().toLowerCase(Locale.ROOT);
     }
 
     @GetMapping("/articles/{id}")
@@ -311,6 +391,14 @@ public class ArticleController {
         Map<String, Object> article = opt.get();
         model.addAttribute("lang", currentLang);
         model.addAttribute("article", article);
+        List<City> nearby = destinations(article).stream().map(cities::find).limit(3).collect(Collectors.toList());
+        model.addAttribute("articleCities", nearby);
+        if (!nearby.isEmpty() && "city-transport".equals(article.get("categoryId"))) {
+            City cover = nearby.get(0);
+            model.addAttribute("coverCity", cover);
+            model.addAttribute("imageUrl", seoService.baseUrl()+"/cities/"+cover.slug+".webp");
+            model.addAttribute("imageAlt", cover.cover.alt(currentLang));
+        }
         // Tool intent is editorial data, independent from visa eligibility rules.
         Object tool = article.get("toolIntent");
         model.addAttribute("articleToolIntent", tool == null ? "country" : String.valueOf(tool));

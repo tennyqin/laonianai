@@ -173,6 +173,9 @@
 .practical>div,.hotel-cost>div,.travel-chinese{background:#f3f9f5;padding:18px;border-radius:16px}
 .practical h3,.travel-chinese h3{margin:0}
 .practical a,.city-credits a{display:inline-block;margin-right:12px}
+.city-feature-guide{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 12px;margin:0 0 18px;padding:12px 16px;background:#fff;border:1px solid var(--line);border-radius:12px}
+.city-feature-guide small{color:var(--muted);font-size:13px;font-weight:650;letter-spacing:.03em;text-transform:uppercase}
+.city-feature-guide a{color:var(--brand);font-weight:600;text-underline-offset:3px}
 .hotel-cost dt{color:#476157}
 .hotel-cost dd{font-size:22px;font-weight:700;margin:0}
 .travel-chinese{margin:20px 0}
@@ -238,3 +241,41 @@
 }
 @media(max-width:360px){.atlas-info .city-form{display:grid}}
 .journey-grid input[readonly]{background:#e5efe9;color:#294c41}
+
+.city-tabs,.time-choices { display:flex; flex-wrap:wrap; align-items:center; gap:6px }
+.city-tabs { position:sticky; top:68px; z-index:50; margin:16px 0; background:rgba(255,255,255,.98);
+    border-block:1px solid #d5e5dd; padding:4px 0; justify-content:space-around; gap:0; font-size:15px }
+.city-tabs a { display:flex; justify-content:center; align-items:center; min-height:44px; padding:0 8px; border-radius:9px }
+.city-tabs a:hover { background:#eaf7f2 }
+body[data-page-kind=city] .city-page [id] { scroll-margin-top:138px }
+#time-plan { padding:clamp(15px,3vw,26px); border:1px solid #c4dfd4; background:white; border-radius:18px }
+.time-choices { margin:16px 0 }
+.time-choices button { background:#fff; color:#006950; font:inherit; font-weight:650; font-size:15px; border:1px solid #acd0bf;
+    padding:8px 15px; border-radius:24px; min-height:44px; cursor:pointer }
+.time-choices button[aria-pressed=true] { background:#006d55; color:#fff; border-color:#006d55 }
+.time-content ol { margin:8px 0 14px; padding-inline-start:22px }
+.time-content li { margin-bottom:10px; color:#37594e }
+.time-content li::marker { font-weight:700; color:#08795e }
+.time-content strong { color:#133d34 }
+.time-content li strong { display:block }
+#time-plan .time-cost { color:#174b3a; background:#eff8f3; padding:10px 14px; margin-top:14px; border-radius:10px }
+#time-plan .city-jumps { margin-bottom:0 }
+@media(max-width:1000px) { .city-tabs { top:64px } }
+@media(max-width:520px) {
+    .city-tabs { margin-inline:-8px; font-size:14px }
+    .city-tabs a { padding:0 3px }
+    .time-choices { gap:4px }
+    .time-choices button { padding:6px 8px; font-size:14px; flex:auto }
+}
+@media(max-width:360px) {
+    .city-tabs { font-size:13px }
+    .city-tabs a { padding:0 1px }
+    .time-choices button { padding:5px; font-size:13px }
+}
+@media(max-height:520px) { .city-tabs { position:static } }
+
+.time-budget { padding:12px 14px; background:#f1f8f5; border-radius:12px; margin-block:12px }
+.time-budget summary { font-weight:650; color:#006750; cursor:pointer; line-height:1.45; padding:6px 0 }
+.time-budget label { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:10px 0; font-size:15px }
+.time-budget input { background:white; color:#143932; width:76px; border:1px solid #93b1a6; border-radius:9px; font-size:16px; padding:8px; height:44px }
+.time-budget output { display:block; font-weight:650; color:#14533e }

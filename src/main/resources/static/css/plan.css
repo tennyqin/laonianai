@@ -1,0 +1,80 @@
+/* Personal travel notes use the same controls on guides and checkers. */
+#open-plan[hidden],#my-plan:not([open]),#my-plan [hidden],#resume-plan[hidden],
+button.plan-secondary[hidden],#trip-inputs[hidden] { display:none!important }
+#open-plan,.plan-secondary,.plan-primary,#my-plan button,#resume-plan button {
+    font:inherit; font-size:15px; font-weight:650; line-height:1.35; cursor:pointer;
+    min-height:44px; padding:8px 13px; border:1px solid #b3d8cb; color:#006650;
+    background:#fff; border-radius:12px; touch-action:manipulation;
+}
+#open-plan { display:inline-flex; align-items:center; justify-content:center; gap:6px; border:0; padding:0; min-width:44px; white-space:nowrap }
+#open-plan.has-plan svg { fill:#008364; color:#006451 }
+.plan-secondary:hover,.plan-secondary[aria-pressed="true"],#open-plan:hover { background:#e6f6ef }
+.plan-primary,#my-plan button.plan-primary,#resume-plan button { color:white; background:#006c54; border-color:#006c54 }
+.plan-primary:hover,#my-plan button.plan-primary:hover,#resume-plan button:hover { background:#00523f }
+html:has(#my-plan[open]) { overflow:hidden }
+#my-plan { position:fixed; margin:auto; border:0; border-radius:22px; width:min(530px,94vw); max-width:100vw;
+    padding:0; color:#173932; text-align:left; background:#fff; font-size:16px; line-height:1.5;
+    max-height:90vh; max-height:90dvh; overflow:auto; overscroll-behavior:contain; box-shadow:0 20px 80px #10383130 }
+#my-plan::backdrop { background:rgba(12,37,34,.46) }
+#my-plan .plan-heading { display:flex; position:sticky; top:0; z-index:2; align-items:center; justify-content:space-between;
+    padding:12px 14px 12px 22px; background:white; border-bottom:1px solid #dbe8e1 }
+#my-trip-title { margin:0; font-size:23px; color:#153931 }
+#my-plan h3 { font-size:18px; margin:18px 0 6px }
+#my-plan :is(#close-plan,#plan-items button) { min-width:44px; font-size:24px; padding:0; background:#f3f8f6; border:none }
+#my-plan .plan-body { padding:0 22px max(22px,env(safe-area-inset-bottom,0px)); overflow-wrap:anywhere }
+#my-plan p { color:#52675f; font-size:14px; margin:14px 0 }
+#plan-message { scroll-margin-top:80px; font-weight:650; color:#006650 }
+#plan-items>div,#plan-tasks>div { display:flex; align-items:center; gap:12px; padding:6px 0; border-bottom:1px solid #e4efea }
+#plan-items small { display:block; font-weight:400; color:#4b665f; font-size:14px }
+#my-plan a,#my-plan .plan-links a,.plan-next .plan-links a { display:inline-flex; flex-direction:column; justify-content:center;
+    min-height:36px; font-size:15px; color:#006650; font-weight:600; text-decoration:underline; text-underline-offset:3px }
+#plan-items a { flex:1 }
+#plan-tasks input { margin:0; width:23px; height:23px; accent-color:#006c54; flex:none; cursor:pointer }
+#plan-tasks input:checked + a { color:#596b65; text-decoration:line-through }
+#my-plan #clear-plan { margin-top:18px; color:#8c3e2a; border-color:#ded0ca }
+#plan-notes { display:grid; gap:12px; background:#f3f9f6; padding:14px; border-radius:14px }
+.plan-dates { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px }
+#plan-notes label { display:grid; gap:4px; font-size:14px; font-weight:600; min-width:0 }
+#plan-notes input { height:44px; border:1px solid #a3c0b8; padding:6px; border-radius:8px; min-width:0; width:100%;
+    font:inherit; font-size:16px; color:#193831; background:white; box-sizing:border-box }
+#resume-plan,.plan-next { background:#f2f9f6; border:1px solid #c2e3d6; padding:16px 20px; border-radius:16px; color:#173831; text-align:left; margin:18px 0 }
+#resume-plan { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px }
+#resume-plan span { display:block; font-size:15px; color:#415f56; margin-top:4px }
+.plan-next { background:white; margin-bottom:2px; padding:14px }
+.plan-next strong { color:#193831; font-size:18px }
+.plan-next button { margin:6px 6px 0 0 }
+.plan-links { display:flex; flex-wrap:wrap; gap:2px 16px; margin:6px 0 12px }
+#stay-result .plan-next a,#check-result .plan-next a { border:0; background:none; margin:0; padding:0; line-height:1.4; max-width:100% }
+#journey-result .plan-primary { display:block; margin:12px 0 0 }
+#trip-inputs,#multi-trip { scroll-margin-top:138px }
+#trip-form [data-use-dates],#trip-inputs [data-use-dates],#stay-plan-form [data-use-dates] { margin-bottom:10px }
+#trip-form input[type=time] { margin-top:6px }
+@media(max-width:1230px) {
+    #open-plan span { display:none }
+    .site-actions { gap:2px }
+    .site-header .site-header-inner { gap:6px }
+}
+@media(min-width:1001px) and (max-width:1160px) {
+    .site-header .site-nav { gap:0 }
+    .site-header .site-nav>a,.site-header .site-nav summary { padding-inline:6px }
+}
+@media(max-width:420px) {
+    #my-plan { margin:auto auto 0; border-radius:20px 20px 0 0; width:100%; max-height:94dvh }
+    #my-plan .plan-body { padding-inline:15px }
+    .plan-dates { grid-template-columns:1fr }
+    .site-header .site-logo { font-size:18px; gap:4px }
+    .site-header .site-logo img { width:30px }
+    .site-header .site-header-inner { gap:1px; width:96% }
+    .site-header .site-actions { gap:0 }
+}
+@media(max-width:355px) {
+    .site-header .site-logo { font-size:16px }
+    .site-header .site-logo img { width:25px }
+    .site-header .site-actions .site-lang summary { padding-inline:2px; gap:4px }
+    .site-header .site-actions .site-lang summary svg { display:none }
+}
+
+#trip-form { scroll-margin-top:92px }
+#trip-form[hidden] { display:none!important }
+#edit-check { margin-block:10px }
+#edit-trip,#edit-check { scroll-margin-top:90px }

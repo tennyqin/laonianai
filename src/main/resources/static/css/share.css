@@ -1,0 +1,163 @@
+/* Keep one quiet action next to the language selector. */
+.site-actions { display:flex; align-items:center; gap:10px }
+.share-trigger, #share-sheet button {
+    display:inline-flex; align-items:center; justify-content:center; gap:7px;
+    min-width:44px; min-height:44px; border:0; background:none;
+    font:inherit; font-size:15px; line-height:1.35; font-weight:600; color:#153e35;
+    padding:0; border-radius:12px; cursor:pointer; touch-action:manipulation;
+}
+.share-trigger { padding:0 12px; background:#edf8f3; color:#006650; white-space:nowrap }
+.share-trigger:hover { background:#def2e8 }
+.share-trigger[hidden] { visibility:hidden }
+.share-trigger svg, #share-sheet svg {
+    width:20px; height:20px; flex:none; fill:none; stroke:currentColor;
+    stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round;
+}
+.guide-header .share-trigger { order:2 }
+@media(max-width:1100px) {
+    .share-trigger { padding:0; background:#e8f6f0; border-radius:50% }
+    .share-trigger span { display:none }
+    .site-actions { gap:2px }
+}
+@media(max-width:1000px) {
+    .site-header .site-actions { margin-left:auto }
+    .guide-header .share-trigger { margin-left:auto; order:0 }
+    .guide-header .header-links { width:100%; padding-bottom:4px }
+}
+@media(max-width:365px) {
+    .site-actions { gap:0 }
+    .site-actions .site-lang summary { padding-inline:3px }
+    .site-header .site-logo { gap:4px; font-size:17px }
+    .site-header .site-logo img { width:29px }
+}
+
+/* Native modal supplies the focus trap, Escape key and inert background. */
+html:has(#share-sheet[open]) { overflow:hidden }
+#share-sheet:not([open]), #share-sheet [hidden] { display:none }
+#share-sheet {
+    position:fixed; inset:0; box-sizing:border-box; padding:0; border:0;
+    margin:auto; width:min(430px,calc(100% - 32px)); max-width:none; color:#153731;
+    background:white; border-radius:24px; box-shadow:0 20px 72px #082d2940;
+    max-height:calc(100vh - 32px); max-height:calc(100dvh - 32px);
+    line-height:1.45; text-align:left; overscroll-behavior:contain;
+}
+#share-sheet::backdrop { background:rgba(12,38,34,.36); backdrop-filter:blur(3px) }
+.share-inner { padding:18px 24px 22px }
+.share-top,.share-actions,.share-preview { display:flex; align-items:center; gap:12px }
+.share-top { justify-content:space-between; margin:0 -7px 12px 0 }
+#share-heading { color:#133a32; font-weight:680; font-size:23px; margin:0; letter-spacing:-.025em; line-height:1.3 }
+#share-sheet .share-close { color:#42635a; border-radius:50% }
+#share-sheet .share-close:hover { background:#ebf5f0 }
+.share-preview { border:1px solid #dceae4; background:#f7fbf9; border-radius:16px; padding:10px }
+.share-preview img { border-radius:11px; flex:none; object-fit:cover; align-self:stretch; min-height:80px; width:84px; height:auto }
+.share-preview small { display:block; font-size:13px; color:#45665d; margin-bottom:3px }
+.share-preview strong { display:block; line-height:1.35; font-size:15px; font-weight:650; overflow-wrap:anywhere }
+.share-networks { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); margin:19px -7px 20px }
+#share-sheet [data-network] { flex-direction:column; color:#233e38; font-size:14px; font-weight:500; padding:5px 0 }
+#share-sheet [data-network] span { display:grid; place-items:center; width:52px; height:52px; border-radius:50%; transition:transform .16s ease }
+#share-sheet [data-network] svg { width:26px; height:26px }
+[data-network=whatsapp] span { background:#e2f7ea; color:#087646 }
+[data-network=facebook] span { background:#e9f1ff; color:#1664d9 }
+[data-network=x] span { background:#eff2f3; color:#162121 }
+[data-network=telegram] span { background:#e5f5ff; color:#107db9 }
+@media(hover:hover) and (prefers-reduced-motion:no-preference) {
+    #share-sheet [data-network]:hover span { transform:translateY(-3px) }
+}
+#share-sheet .share-actions button { flex:1; min-height:48px; padding:8px; border:1px solid #c6dcd4; font-weight:650 }
+#share-sheet .share-actions .share-copy { color:white; background:#006e56; border-color:#006e56 }
+#share-sheet .share-copy:hover { background:#005642 }
+#share-sheet .share-native:hover { background:#edf7f3 }
+#share-notice,.share-status:not(:empty) { margin:14px 0 0; font-size:14px; text-align:center; color:#4b665d }
+.share-status:empty { margin:0 }
+.share-status:not(:empty) { color:#00654c; font-weight:650 }
+.share-manual { width:100%; padding:10px; border-radius:10px; border:1px solid #93b4a9; min-height:44px; margin-top:10px; font-size:16px; color:#153731; background:white }
+@media(max-width:580px) {
+    #share-sheet { margin:auto auto 0; width:100%; max-height:calc(100dvh - 12px); border-radius:24px 24px 0 0 }
+    .share-inner { padding:12px max(20px,env(safe-area-inset-right)) calc(22px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left)) }
+    .share-preview img { width:78px }
+    #share-heading { font-size:21px }
+    #share-sheet [data-network] { font-size:13px }
+    .share-actions { gap:8px }
+}
+@media(max-width:365px) {
+    .share-inner { padding-inline:13px }
+    #share-sheet [data-network] { font-size:12px }
+    #share-sheet .share-actions button { font-size:14px; gap:5px }
+    .share-preview { gap:10px }
+    .share-preview img { width:64px }
+}
+@media(max-height:465px) {
+    #share-sheet { max-height:calc(100dvh - 12px) }
+    .share-inner { padding-block:6px 14px }
+    .share-top { margin-bottom:4px }
+    .share-preview { padding:6px 10px }
+    .share-preview img,.share-preview small { display:none }
+    .share-networks { margin-block:7px }
+    #share-sheet [data-network] span { width:42px; height:42px }
+    #share-notice { margin-top:8px }
+}
+
+/* Keep secondary channels separate from the four most common messengers. */
+.share-extra { display:flex; justify-content:center; gap:22px; margin-top:6px }
+#share-sheet .share-extra :is(button,a) { color:#07634d; font:inherit; font-size:14px; font-weight:600; display:inline-flex;
+    min-height:40px; align-items:center; padding:0 6px; background:none; text-decoration:underline; text-underline-offset:3px }
+#share-sheet .share-extra + #share-notice { margin-top:4px }
+.share-action[hidden],.article-share[hidden],.travel-bar,.travel-bar [hidden] { display:none!important }
+.guide-actions,.share-result,.article-share-intro,.article-share-options { display:flex; align-items:center; flex-wrap:wrap; gap:10px }
+.guide-actions { margin:8px 0 14px }
+.share-result { margin:14px 0 6px; border-top:1px solid #587c692e; padding-top:12px; gap:8px;
+    font-size:15px; line-height:1.45; font-weight:600; color:#264b41 }
+button.share-action,.article-share-options button,.travel-bar :is(a,button) {
+    min-height:44px; display:inline-flex; align-items:center; justify-content:center; gap:6px;
+    font:inherit; font-weight:650; font-size:15px; line-height:1.35; padding:8px 13px; border:1px solid #b3d8cb;
+    color:#00624e; background:#fff; cursor:pointer; border-radius:12px; touch-action:manipulation; text-decoration:none
+}
+.share-action svg,.share-quick-copy svg,.travel-save svg {
+    width:19px; height:19px; flex:none; stroke:currentColor; stroke-width:1.8; fill:none; stroke-linecap:round; stroke-linejoin:round
+}
+button.share-action:hover,.article-share-options .share-quick-copy:hover,.guide-actions .share-action { background:#e6f6ef }
+.guide-actions .share-action:hover { background:#d5efe6 }
+.article-share { margin:20px 0 24px; background:linear-gradient(115deg,#edf9f4,#fbfefd); border:1px solid #c3e4d5;
+    padding:clamp(16px,3vw,24px); border-radius:18px; line-height:1.5; text-align:left }
+.article-share-intro { justify-content:space-between; margin-bottom:14px }
+#share-together { font-size:clamp(20px,3vw,24px); margin:0 0 4px; line-height:1.25; font-weight:700; color:#143b33 }
+.article-share-intro p { color:#3e6058; font-size:15px; margin:0 }
+.article-share-options button[data-network] { padding:0; border:0; background:transparent; border-radius:50% }
+.article-share-options [data-network] span { width:46px; height:46px; display:grid; place-items:center; border-radius:50% }
+.article-share-options [data-network] svg { width:23px; height:23px; fill:none; stroke:currentColor; stroke-width:1.8;
+    stroke-linecap:round; stroke-linejoin:round }
+.article-share-options [data-network]:hover span { box-shadow:0 0 0 2px currentColor }
+.article-share-options [data-network=whatsapp] span { background:#d1f3df }
+.article-share-options .share-quick-copy { margin-left:6px }
+.article-share .share-status:not(:empty) { text-align:left }
+@media(max-width:540px) {
+    .article-share-options { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px 6px }
+    .article-share-options :is(.share-quick-copy,.share-action) { grid-column:span 2; padding-inline:5px; margin-left:0 }
+    .article-share-intro { gap:12px }
+    .guide-actions { gap:7px }
+    .guide-actions :is(button.share-action,button.plan-secondary) { padding-inline:9px; font-size:14px }
+}
+@media(max-width:760px) and (min-height:481px) {
+    html:has(.travel-bar) { scroll-padding-bottom:calc(76px + env(safe-area-inset-bottom,0px)) }
+    body:has(.travel-bar) .footer { padding-bottom:calc(86px + env(safe-area-inset-bottom,0px)) }
+    .travel-bar:not([hidden]) { display:flex!important; align-items:center; justify-content:center; gap:6px;
+        position:fixed; z-index:700; inset:auto 0 0; box-sizing:border-box; background:white; border-top:1px solid #ccdfd7;
+        padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px)); box-shadow:0 -5px 20px #123b330c }
+    .travel-bar :is(a,button) { font-size:15px; padding:8px 6px; border:none; min-width:0; flex:1; max-width:170px; gap:5px }
+    .travel-bar .travel-start { background:#006b53; color:white; flex:1.55 }
+    .travel-bar .travel-save[aria-pressed=true] svg { fill:currentColor }
+    .travel-bar .share-action { background:#e8f6f0 }
+}
+@media(max-width:360px) {
+    .travel-bar:not([hidden]) { gap:4px; padding-inline:6px }
+    .travel-bar :is(a,button) { font-size:14px; padding:8px 4px }
+    .travel-bar svg { width:17px; height:17px }
+    .guide-actions :is(button.share-action,button.plan-secondary) { padding-inline:7px }
+}
+
+.share-result>span { width:100% }
+#journey-result .share-result button.plan-primary { margin:0 }
+@media(max-width:480px) {
+    .share-result :is(button.share-action,button.plan-primary) { font-size:14px; padding-inline:9px }
+    .share-result button.plan-primary { min-height:44px }
+}

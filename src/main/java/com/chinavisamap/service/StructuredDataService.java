@@ -199,9 +199,13 @@ public class StructuredDataService {
         if (!isBlank(publishAt)) data.put("datePublished", publishAt);
         String dateModified = stringValue(article.get("dateModified"));
         if (!isBlank(dateModified)) data.put("dateModified", dateModified);
-        String category = stringValue(article.get("categoryEn"));
+        if ("city-transport".equals(article.get("categoryId")) && article.get("citySlugs") instanceof List) {
+            List<?> slugs = (List<?>)article.get("citySlugs");
+            if (!slugs.isEmpty()) data.put("image", BASE_URL + "/cities/" + slugs.get(0) + ".webp");
+        }
+        String category = stringValue(article.get("zh".equals(lang) ? "categoryZh" : "categoryEn"));
         if (!isBlank(category)) data.put("articleSection", category);
-        Object tags = article.get("tagsEn");
+        Object tags = article.get("zh".equals(lang) ? "tagsZh" : "tagsEn");
         if (tags instanceof List && !((List<?>) tags).isEmpty()) data.put("keywords", tags);
         Map<String, Object> author = new LinkedHashMap<>();
         author.put("@type", "Organization");

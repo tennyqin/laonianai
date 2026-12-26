@@ -190,7 +190,7 @@ class PolicyRuleIntegrationTest {
             assertFalse(loc.contains("entryMode"));
         }
         List<Map<String,Object>> articles=mapper.readValue(new org.springframework.core.io.ClassPathResource("articles.json").getInputStream(),List.class);
-        assertEquals(93,articles.size());
+        assertEquals(98,articles.size());
         assertTrue(locations.contains("https://chinavisamap.com/articles/hainan-visa-free-30-days-guangzhou-transfer?lang=zh"));
         for(Map<String,Object> a:articles)for(String lang:Arrays.asList("en","zh"))assertTrue(locations.contains("https://chinavisamap.com/articles/"+a.get("id")+"?lang="+lang));
         for(String lang:Arrays.asList("en","zh")){

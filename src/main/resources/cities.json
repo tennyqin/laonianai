@@ -57,7 +57,11 @@
       "transfer": "PVG → People’s Square · Metro 2, 70–90 min, ¥7–10. SHA T2 → centre, 35–55 min, ¥5–8.",
       "booking": "Check Yu Garden admission separately from the surrounding bazaar. For Disneyland, match the booking ID to your passport.",
       "diet": "Pork, wheat and sesame in pan-fried buns. Try scallion oil noodles after checking for lard.",
-      "pitfall": "Avoid a tight PVG–SHA transfer during the October holiday."
+      "pitfall": "Avoid a tight PVG–SHA transfer during the October holiday.",
+      "shortConnection": "PVG is a long way from the Bund. With six hours between flights, plan to stay at the airport. A PVG–SHA transfer is a journey in itself.",
+      "longConnection": "If you have four clear hours downtown, walk from East Nanjing Road to the Bund. Skip the ferry unless you have checked the return crossing.",
+      "dayFour": "Set aside a full day for Disneyland if you have a dated ticket.",
+      "dayFive": "Take an early train to Suzhou for one garden and Pingjiang Road. Reserve the return train too."
     },
     "zh": {
       "theme": "外滩入夜",
@@ -80,7 +84,11 @@
       "transfer": "浦东到人民广场地铁2号线约70–90分钟、7–10元。虹桥T2进城约35–55分钟、5–8元。",
       "booking": "豫园门票与外围商城分开。迪士尼购票证件须与护照相符。",
       "diet": "生煎常有猪肉、小麦与芝麻。葱油拌面先问是否用猪油。",
-      "pitfall": "国庆假期不要把浦东与虹桥换乘排得太紧。"
+      "pitfall": "国庆假期不要把浦东与虹桥换乘排得太紧。",
+      "shortConnection": "浦东机场离外滩较远，航班间隔六小时建议留在机场。浦东与虹桥之间换机场也应单独留足时间。",
+      "longConnection": "若市区有四小时净空档，可从南京东路步行至外滩，未确认返程渡轮时不要过江。",
+      "dayFour": "有指定日期门票可全天游迪士尼。",
+      "dayFive": "早班车去苏州逛一座园林和平江路，提前订好返程票。"
     },
     "cover": {
       "author": "yizhan08more",
@@ -191,7 +199,11 @@
       "transfer": "PEK → Dongzhimen express, 30–45 min, ¥25–30. PKX → Caoqiao express, 20–30 min, ¥35–50.",
       "booking": "Book the Palace Museum online with your passport in advance. Check the separate Tian’anmen Square reservation if crossing it.",
       "diet": "Duck wraps contain wheat and the sauce often contains soy. Ask for plain greens without oyster sauce.",
-      "pitfall": "A long layover still needs a return buffer for traffic at the Wall. Avoid peak holiday mornings."
+      "pitfall": "A long layover still needs a return buffer for traffic at the Wall. Avoid peak holiday mornings.",
+      "shortConnection": "Stay at your terminal for a short connection. Neither the Great Wall nor a timed Palace Museum visit is a safe fit between these flights.",
+      "longConnection": "If your transfer and airport buffer leave a half day, choose Jingshan for the view. A Palace Museum ticket and a Tian’anmen Square reservation are separate arrangements.",
+      "dayFour": "Start early at the Temple of Heaven, then try lunch near Qianmen.",
+      "dayFive": "Visit the Lama Temple and walk the lanes near the Confucius Temple. Check opening days before setting out."
     },
     "zh": {
       "theme": "故宫、胡同与长城",
@@ -214,7 +226,11 @@
       "transfer": "首都机场快轨至东直门约30–45分钟、25–30元。大兴机场线至草桥约20–30分钟、35–50元。",
       "booking": "故宫提前用护照网上预约。经过天安门广场另核预约。",
       "diet": "烤鸭饼含小麦，酱料常含大豆。素菜可要求清炒不放蚝油。",
-      "pitfall": "长时间转机也得给长城回程留出堵车时间，避开节假日高峰。"
+      "pitfall": "长时间转机也得给长城回程留出堵车时间，避开节假日高峰。",
+      "shortConnection": "短转机建议留在航站楼，不安排长城或有入场时段限制的故宫。",
+      "longConnection": "扣除交通和返程预留后若有半天，去景山俯瞰中轴线。故宫门票和天安门广场预约需分别安排。",
+      "dayFour": "早逛天坛，中午去前门。",
+      "dayFive": "参观雍和宫，步行到孔庙一带逛胡同，出发前确认开放日。"
     },
     "cover": {
       "author": "Jack78",
@@ -325,7 +341,11 @@
       "transfer": "CKG → Zengjiayan · Line 10, 40–60 min, ¥5–9.",
       "booking": "For a river cruise, confirm the exact pier on your ticket. Ask at the operator’s counter about passport tickets.",
       "diet": "Hotpot often uses beef fat. Ask for a separate vegetable broth and check sesame and peanut dips.",
-      "pitfall": "Summer is hot. At Hongya Cave confirm the street level before calling a car."
+      "pitfall": "Summer is hot. At Hongya Cave confirm the street level before calling a car.",
+      "shortConnection": "Leave the hills for a longer visit. A pin at Hongya Cave can be several floors away from the street where a car can collect you.",
+      "longConnection": "Choose the Line 2 ride at Liziba and return by rail. If the timing works for dusk, photograph Hongya Cave from the Grand Theatre side instead of queuing inside.",
+      "dayFour": "Visit the Three Gorges Museum and see the Great Hall of the People across the square. Check museum opening days.",
+      "dayFive": "Take the first part of the day for Eling Park, then try a split hotpot with a mild broth. Check spice levels before ordering."
     },
     "zh": {
       "theme": "两江之间的立体山城",
@@ -348,7 +368,11 @@
       "transfer": "江北机场至曾家岩地铁10号线约40–60分钟、5–9元。",
       "booking": "两江游看准船票码头，持护照购票先询船公司柜台。",
       "diet": "火锅常用牛油。可问独立素汤锅，注意芝麻和花生蘸料。",
-      "pitfall": "盛夏炎热。洪崖洞打车先看自己在哪一层。"
+      "pitfall": "盛夏炎热。洪崖洞打车先看自己在哪一层。",
+      "shortConnection": "短转机不要赶山城景点。洪崖洞地图上的定位与可叫车的街道可能相差好几层。",
+      "longConnection": "选乘2号线体验李子坝，原路乘轨道交通返回。若恰逢黄昏，可改去大剧院一侧拍洪崖洞，避开内部排队。",
+      "dayFour": "核对开放日后逛三峡博物馆，隔广场看人民大礼堂。",
+      "dayFive": "上午逛鹅岭公园，之后点一份带清汤的鸳鸯锅，下单前确认辣度。"
     },
     "cover": {
       "author": "Gaffey",
@@ -459,7 +483,11 @@
       "transfer": "TFU → South Station · Line 18, 45–70 min, ¥10–15. CTU → South Station · Line 10 plus transfer, 30–50 min, ¥5–10.",
       "booking": "Choose the Panda Base gate and slot before booking with your passport. Do not assume you can buy a ticket on arrival.",
       "diet": "Dandan noodles may contain pork, sesame, peanuts and chilli. Ask for plain vegetables without meat stock.",
-      "pitfall": "For hot afternoons plan a teahouse, not a second panda visit."
+      "pitfall": "For hot afternoons plan a teahouse, not a second panda visit.",
+      "shortConnection": "Check the airport code first. Six hours at TFU is too tight for the Panda Base. Allow for a long ground transfer if your next flight leaves from CTU.",
+      "longConnection": "For an afternoon, choose a tea break in People’s Park. Only consider the Panda Base with a confirmed morning slot, the right gate and a generous return window.",
+      "dayFour": "Explore the alleys around Wenshu Monastery and try sweet water noodles nearby.",
+      "dayFive": "Check a return train to Leshan for the Giant Buddha. Keep Jiuzhaigou for a separate trip with an overnight stay."
     },
     "zh": {
       "theme": "早看熊猫，午后喝茶",
@@ -482,7 +510,11 @@
       "transfer": "天府机场至火车南站地铁18号线约45–70分钟、10–15元。双流乘10号线换乘约30–50分钟、5–10元。",
       "booking": "选好熊猫基地入口和时段再用护照订票，不要依赖现场票。",
       "diet": "担担面可能含猪肉、芝麻、花生和辣椒。清炒蔬菜可要求不用肉汤。",
-      "pitfall": "炎热午后留给茶馆，早晨去看熊猫。"
+      "pitfall": "炎热午后留给茶馆，早晨去看熊猫。",
+      "shortConnection": "先核对机场代码。天府机场六小时中转不宜赶熊猫基地，转往双流也要留足路程。",
+      "longConnection": "下午优先选人民公园喝茶。只有确认上午场次、入园门区和充足返程时间后再考虑熊猫基地。",
+      "dayFour": "逛文殊院周边街巷，午饭试试附近的甜水面。",
+      "dayFive": "确认乐山往返列车后游大佛。九寨沟建议另排有住宿的行程。"
     },
     "cover": {
       "author": "einszweifrei",
@@ -593,7 +625,11 @@
       "transfer": "HGH → Longxiangqiao · Metro 1, 55–75 min, ¥7–12.",
       "booking": "West Lake shoreline walks need no boat ticket. Check the pier, island access and return point before paying.",
       "diet": "Longjing shrimp contains shellfish and may use egg white. Ask for seasonal greens instead.",
-      "pitfall": "During spring tea season allow extra road time around Longjing Village."
+      "pitfall": "During spring tea season allow extra road time around Longjing Village.",
+      "shortConnection": "A lake loop takes longer than it looks. For six hours between flights, avoid the round trip into town and check the terminal for your onward flight.",
+      "longConnection": "If time allows, take Line 1 to Longxiangqiao and walk a short stretch of the east shore. Turn back at the same station. Save Longjing Village for a full day.",
+      "dayFour": "Start early at Lingyin and check the scenic area and temple tickets separately.",
+      "dayFive": "Browse Hefang Street or reserve a train to Shanghai. Match the station on your ticket."
     },
     "zh": {
       "theme": "西湖烟雨与龙井茶山",
@@ -616,7 +652,11 @@
       "transfer": "萧山机场至龙翔桥地铁1号线约55–75分钟、7–12元。",
       "booking": "走西湖岸边无需买船票。购票前核对码头、登岛范围和返程点。",
       "diet": "龙井虾仁含甲壳类，可能用蛋清。可另点时令蔬菜。",
-      "pitfall": "春茶季给龙井村附近的道路拥堵留时间。"
+      "pitfall": "春茶季给龙井村附近的道路拥堵留时间。",
+      "shortConnection": "绕湖比想象中费时。六小时中转不建议往返市区，先确认下一程航站楼。",
+      "longConnection": "时间允许时乘1号线到龙翔桥，短走湖东岸，回同一站返程。龙井村留给完整的一天。",
+      "dayFour": "早去灵隐，分别确认景区和寺院票务。",
+      "dayFive": "逛河坊街或预订去上海的列车，核对出发站。"
     },
     "cover": {
       "author": "tobbo",
@@ -727,7 +767,11 @@
       "transfer": "CAN → Tiyu Xilu · Line 3, 45–65 min, ¥7–12.",
       "booking": "Pre-register for the correct Canton Fair phase with your passport. A buyer badge does not grant entry to China.",
       "diet": "Har gow contains shrimp. Steamed greens may have oyster sauce or lard, so ask for plain vegetables.",
-      "pitfall": "Hotel rates can rise during Canton Fair. Confirm cancellation terms first."
+      "pitfall": "Hotel rates can rise during Canton Fair. Confirm cancellation terms first.",
+      "shortConnection": "Keep this connection airside where possible. Check your terminal and baggage arrangements at Baiyun, especially on separate tickets.",
+      "longConnection": "With a clear morning in town, pick one dim sum restaurant near a metro stop. Avoid crossing the city for Canton Tower during trade fairs.",
+      "dayFour": "Browse the shops along Beijing Road and look for the old road layers under glass.",
+      "dayFive": "Visit Yuexiu Park, then take an evening stroll along the Pearl River if the weather is clear."
     },
     "zh": {
       "theme": "珠江两岸的早茶与商都",
@@ -750,7 +794,11 @@
       "transfer": "白云机场至体育西路地铁3号线约45–65分钟、7–12元。",
       "booking": "用护照预登记对应广交会展期，采购商证不能代替入境资格。",
       "diet": "虾饺含虾，白灼菜心可能加蚝油或猪油，可要求清淡不加酱。",
-      "pitfall": "广交会期间房价易涨，先看取消条款。"
+      "pitfall": "广交会期间房价易涨，先看取消条款。",
+      "shortConnection": "尽量留在中转区。白云机场转机先确认航站楼和行李安排，分开出票尤其要注意。",
+      "longConnection": "市区有完整上午时，挑一家地铁站附近的早茶店。展会期间避免跨城赶广州塔。",
+      "dayFour": "逛北京路，在玻璃下寻找古道遗址。",
+      "dayFive": "游越秀公园，天气好傍晚去珠江边散步。"
     },
     "cover": {
       "author": "wshant",
@@ -861,7 +909,11 @@
       "transfer": "SZX → Futian · Metro 11 standard car, 35–55 min, ¥7–12.",
       "booking": "For West Kowloon trains, book against your travel document and allow time for both border controls.",
       "diet": "Rice rolls can contain shrimp or pork. Ask for plain rolls and check soy sauce ingredients.",
-      "pitfall": "Crossings have different hours. Recheck the exact checkpoint before an evening return."
+      "pitfall": "Crossings have different hours. Recheck the exact checkpoint before an evening return.",
+      "shortConnection": "Avoid a border crossing during a short connection. Hong Kong has separate entry checks, and a return to the mainland may require a new entry permission.",
+      "longConnection": "If there is time for one stop, use Line 11 to Futian and walk around the Civic Center. Check your last return train before leaving the airport.",
+      "dayFour": "Browse the galleries around OCT Loft.",
+      "dayFive": "Explore the art studios at Dafen Oil Painting Village. Ask before taking pictures of an artist at work."
     },
     "zh": {
       "theme": "从电子市场到海湾步道",
@@ -884,7 +936,11 @@
       "transfer": "宝安机场至福田地铁11号线普通车厢约35–55分钟、7–12元。",
       "booking": "西九龙高铁按旅行证件购票，预留两地通关时间。",
       "diet": "肠粉可包虾或猪肉。可点斋肠，另核酱油成分。",
-      "pitfall": "各口岸通关时间不同，夜间返程前核实具体口岸。"
+      "pitfall": "各口岸通关时间不同，夜间返程前核实具体口岸。",
+      "shortConnection": "短转机不建议跨境。香港有独立入境手续，返回内地也可能需要新的入境许可。",
+      "longConnection": "有时间只安排一站时，乘11号线到福田逛市民中心周边。出机场前先确认返程末班车。",
+      "dayFour": "逛华侨城创意文化园。",
+      "dayFive": "逛大芬油画村的画室，拍摄画家工作前先征求同意。"
     },
     "cover": {
       "author": "anthonychong",
@@ -995,7 +1051,11 @@
       "transfer": "XIY → North Station · airport metro, 35–55 min, ¥7–12. Allow another transfer for the Bell Tower.",
       "booking": "Use the official Terracotta Army reservation channel. Enter the name exactly as on the passport and bring the original.",
       "diet": "Wide noodles contain wheat and often chilli oil. Check for meat broth when ordering a vegetable bowl.",
-      "pitfall": "Leave a half day for Lintong. The museum is far from the city wall."
+      "pitfall": "Leave a half day for Lintong. The museum is far from the city wall.",
+      "shortConnection": "Reaching North Station is only part of the trip to the old city. Leave the Terracotta Warriors for a separate visit.",
+      "longConnection": "If you have a few hours inside the walls, walk around the Bell Tower and try a bowl of noodles. The army museum is well outside the centre.",
+      "dayFour": "Reserve a museum visit in advance or explore the Small Wild Goose Pagoda area.",
+      "dayFive": "Walk around the Giant Wild Goose Pagoda and nearby squares after sunset."
     },
     "zh": {
       "theme": "兵马俑与古城墙",
@@ -1018,7 +1078,11 @@
       "transfer": "咸阳机场至北站地铁约35–55分钟、7–12元。钟楼另需换乘。",
       "booking": "用兵马俑官方预约渠道，按护照录入姓名并带原件。",
       "diet": "宽面含小麦，常用辣油。点素面时先问是否用肉汤。",
-      "pitfall": "临潼至少留半天，博物馆离城墙较远。"
+      "pitfall": "临潼至少留半天，博物馆离城墙较远。",
+      "shortConnection": "抵达北站后到老城还要换乘。不要把兵马俑排进短转机。",
+      "longConnection": "若进城后还有几小时，逛钟楼周边，吃一碗面。兵马俑博物馆距离市区较远。",
+      "dayFour": "提前预约博物馆，或逛小雁塔片区。",
+      "dayFive": "傍晚逛大雁塔与周边广场。"
     },
     "cover": {
       "author": "Jack78",
@@ -1129,7 +1193,11 @@
       "transfer": "DYG → downtown · taxi, 15–30 min, ¥25–50. Wulingyuan costs more and takes longer.",
       "booking": "Check the exact forest park gate and passport slot. Tianmen Mountain needs a separate booking and route choice.",
       "diet": "Sanxiaguo may include offal, pork and chilli. Request tofu cooked in a clean pan without stock.",
-      "pitfall": "Fog can close viewpoints. Keep a valley walk as the wet-weather option."
+      "pitfall": "Fog can close viewpoints. Keep a valley walk as the wet-weather option.",
+      "shortConnection": "Downtown is much closer than the forest park. Skip mountain tickets on a short connection because queues and shuttle times vary.",
+      "longConnection": "If admitted with spare time, have a meal downtown and walk by the Lishui River. Do not combine Tianmen Mountain and the forest park in a layover.",
+      "dayFour": "Use a spare day for another park sector if your ticket allows re-entry.",
+      "dayFive": "Choose the Grand Canyon or a relaxed town day. Check separate tickets, gate and weather before paying."
     },
     "zh": {
       "theme": "云雾里的砂岩峰林",
@@ -1152,7 +1220,11 @@
       "transfer": "荷花机场至市区出租车约15–30分钟、25–50元，去武陵源更远。",
       "booking": "森林公园核实入口与护照预约时段。天门山另订票并选路线。",
       "diet": "三下锅可能有内脏、猪肉和辣椒。可要求另锅素烧豆腐。",
-      "pitfall": "大雾遮挡观景台时改走谷底步道，先查开放情况。"
+      "pitfall": "大雾遮挡观景台时改走谷底步道，先查开放情况。",
+      "shortConnection": "市区比森林公园近得多。短转机不安排山上门票，排队和接驳耗时不确定。",
+      "longConnection": "获准入境且时间充裕时可在市区用餐，沿澧水散步。转机不要合并天门山和森林公园。",
+      "dayFour": "若门票允许再次入园，可补游一个片区。",
+      "dayFive": "在大峡谷和市区休息中选一项。另查门票、入口和天气。"
     },
     "cover": {
       "author": "btosold",
@@ -1263,7 +1335,11 @@
       "transfer": "SYX → Sanya Bay · taxi, 20–40 min, ¥30–65. Allow more for Haitang Bay.",
       "booking": "For island boats ask the operator about passport check-in, sea conditions and last return before buying.",
       "diet": "Seafood kitchens often share pans. Check shellfish contact and agree on price by weight before ordering.",
-      "pitfall": "Lunar New Year is busy. Book refundable rooms and check beach flags daily."
+      "pitfall": "Lunar New Year is busy. Book refundable rooms and check beach flags daily.",
+      "shortConnection": "Allow for beach traffic, luggage and airport checks. Keep the connection simple and avoid a boat trip or a distant resort.",
+      "longConnection": "With permission and enough time, take a short waterfront walk at Sanya Bay. Pick a clear taxi pickup point before heading onto the sand.",
+      "dayFour": "Set aside a morning for Luhuitou if weather disrupted day three, or visit Nanshan.",
+      "dayFive": "Try a local market or take a coastal train to Haikou. Keep regional travel within Hainan."
     },
     "zh": {
       "theme": "椰林海岸与岛屿清晨",
@@ -1286,7 +1362,11 @@
       "transfer": "凤凰机场到三亚湾出租车约20–40分钟、30–65元。海棠湾更远。",
       "booking": "海岛船票先问护照检票方式、海况及末班返程。",
       "diet": "海鲜档常共用锅具，确认甲壳类接触风险及称重价格。",
-      "pitfall": "春节人多，优先订可退酒店并每天留意泳区旗帜。"
+      "pitfall": "春节人多，优先订可退酒店并每天留意泳区旗帜。",
+      "shortConnection": "预留海滨路况、行李和安检时间。短转机不要乘船或赶远处的度假区。",
+      "longConnection": "获准且时间充足时，可短走三亚湾。到沙滩前先选好明确的出租车上车点。",
+      "dayFour": "若天气影响第3天可补游鹿回头，或改去南山。",
+      "dayFive": "逛市场或乘环岛列车到海口。区域免签行程限海南省内。"
     },
     "cover": {
       "author": "duxing_77",
@@ -1371,7 +1451,11 @@
       "transfer": "HRB → Central Street · shuttle plus walk, 60–100 min, ¥20–35.",
       "booking": "Use the seasonal park’s official ticket channel. Check overseas document support with the visitor centre before queuing.",
       "diet": "Guobaorou contains pork, and the coating may contain egg or wheat. Ask for potato strips without meat.",
-      "pitfall": "At the winter festival, schedule warm indoor breaks and extra airport time after snow."
+      "pitfall": "At the winter festival, schedule warm indoor breaks and extra airport time after snow.",
+      "shortConnection": "Winter roads and shuttle waits can use most of a short connection. Keep warm layers accessible and stay near the departure terminal.",
+      "longConnection": "If road conditions permit, pair St Sophia Square with a short Central Street walk. Check shuttle pickup and allow extra time in snow.",
+      "dayFour": "Visit the old streets around Laodaowai.",
+      "dayFive": "Keep a weather day for the ice festival in season, or see the city’s architecture around the museum district in warmer months."
     },
     "zh": {
       "seoTitle": "哈尔滨过境免签｜太平机场、冰雪节与雪乡",
@@ -1394,7 +1478,11 @@
       "transfer": "太平机场到中央大街大巴加步行约60–100分钟、20–35元。",
       "booking": "用当季冰雪园区官方渠道购票，排队前先向游客中心确认护照购票方式。",
       "diet": "锅包肉含猪肉，挂糊可能含鸡蛋或小麦。可点不加肉的土豆丝。",
-      "pitfall": "冰雪节安排室内取暖，降雪后提前去机场。"
+      "pitfall": "冰雪节安排室内取暖，降雪后提前去机场。",
+      "shortConnection": "冬季路况和等车会消耗大量中转时间。随身带保暖衣物，短转机留在出发航站楼附近。",
+      "longConnection": "路况允许时，选索菲亚广场和一小段中央大街，先确认返程巴士上车点，降雪时多留时间。",
+      "dayFour": "逛老道外。",
+      "dayFive": "冰雪季留作天气机动日，暖季可以在博物馆片区看城市建筑。"
     },
     "stops": [
       {
@@ -1505,7 +1593,11 @@
       "transfer": "HAK → Qilou · taxi, 35–60 min, ¥55–95.",
       "booking": "Check the Hainan Museum booking notice. Ask visitor services about passport registration before relying on a walk-in ticket.",
       "diet": "Desserts may contain peanuts, dairy and coconut. Order fruit separately if you need to inspect ingredients.",
-      "pitfall": "Typhoons may disrupt island trains and ferries. Avoid a tight same-day flight."
+      "pitfall": "Typhoons may disrupt island trains and ferries. Avoid a tight same-day flight.",
+      "shortConnection": "Do not confuse Meilan airport station with Haikou East. Keep a short connection at the airport instead of attempting a rail day trip.",
+      "longConnection": "If cleared to leave, take a short shaded walk along Qilou Old Street. Return early if rain affects traffic.",
+      "dayFour": "Explore the volcanic landscape west of town if transport is arranged.",
+      "dayFive": "Take a train to Sanya for the coast, checking return seats first. Stay within Hainan on regional entry."
     },
     "zh": {
       "seoTitle": "海口免签入境｜美兰机场、海南环岛高铁与三亚",
@@ -1528,7 +1620,11 @@
       "transfer": "美兰机场至骑楼老街出租车约35–60分钟、55–95元。",
       "booking": "查海南省博物馆预约公告，先问护照登记能否现场办理。",
       "diet": "清补凉可能含花生、奶与椰子。需确认配料时可另点水果。",
-      "pitfall": "台风可能影响环岛列车和轮渡，避免紧接当天航班。"
+      "pitfall": "台风可能影响环岛列车和轮渡，避免紧接当天航班。",
+      "shortConnection": "美兰机场站与海口东站不同。短时中转留在机场，不安排跨城铁路旅行。",
+      "longConnection": "获准离开后可短走骑楼老街的廊下步道，遇雨影响交通就提前返程。",
+      "dayFour": "安排好交通再去市郊火山地貌景区。",
+      "dayFive": "先确认返程座位再乘车去三亚看海。区域免签需留在海南。"
     },
     "stops": [
       {
@@ -1639,7 +1735,11 @@
       "transfer": "KWL → city centre · shuttle, 50–80 min, ¥20–35.",
       "booking": "Confirm passport details and departure pier with the cruise operator. Ask if a road transfer to the boat is included.",
       "diet": "Rice noodles may use pork brine and peanuts. Ask for fresh greens with plain rice and no meat sauce.",
-      "pitfall": "Rain and changing river levels can affect sailings. Recheck the night before."
+      "pitfall": "Rain and changing river levels can affect sailings. Recheck the night before.",
+      "shortConnection": "A Li River cruise is a one-way excursion with a separate return journey. Do not attempt it on a short airport connection.",
+      "longConnection": "If you have several hours downtown, walk beside Shan Lake. Leave Yangshuo for a full day with a confirmed ride back.",
+      "dayFour": "Take a short walk in Xingping if the bus schedule works. Allow for the return trip to Yangshuo.",
+      "dayFive": "Return to Guilin for Reed Flute Cave if tickets and transport work. Check the permitted area of your entry route first."
     },
     "zh": {
       "seoTitle": "桂林签证与免签｜阳朔、漓江及东盟旅游团6天政策",
@@ -1662,7 +1762,11 @@
       "transfer": "两江机场到市区大巴约50–80分钟、20–35元。",
       "booking": "向游船运营方核对护照信息、码头与是否含接车。",
       "diet": "米粉常用肉卤和花生，可问白饭配清炒时蔬，不用肉汁。",
-      "pitfall": "雨季水位变化会影响开航，前一晚再核实。"
+      "pitfall": "雨季水位变化会影响开航，前一晚再核实。",
+      "shortConnection": "漓江游船通常为单向行程，另需安排返回，短转机不宜乘船。",
+      "longConnection": "市区尚有数小时时，沿杉湖步行。阳朔留给确认返程交通后的完整一天。",
+      "dayFour": "班车合适时去兴坪散步，留好回阳朔的时间。",
+      "dayFive": "交通和门票合适时回桂林游芦笛岩。先核实入境方式允许的活动范围。"
     },
     "stops": [
       {
@@ -1773,7 +1877,11 @@
       "transfer": "WUX → Suzhou old town · taxi, 45–80 min, ¥110–200. Shanghai airport transfers need additional time.",
       "booking": "Choose the Main Building for Suzhou Museum near the garden. Check passport booking with the museum before the trip.",
       "diet": "Noodles contain wheat and often meat stock or shrimp. Ask whether a mushroom broth is fully vegetarian.",
-      "pitfall": "Garden slots fill on holidays. Leave time for queues on the narrow canal lanes."
+      "pitfall": "Garden slots fill on holidays. Leave time for queues on the narrow canal lanes.",
+      "shortConnection": "Suzhou is a separate city from Shanghai. Six hours between flights is too short for the airport, rail transfers and a garden visit.",
+      "longConnection": "If you are already at Suzhou Station, choose Pingjiang Road and one reserved garden. From a Shanghai airport, allow for two separate rail and airport transfers.",
+      "dayFour": "Reserve the main Suzhou Museum building and walk to nearby canals.",
+      "dayFive": "Go early to Tongli, checking local transport and the last connection back to your station."
     },
     "zh": {
       "seoTitle": "从上海免签去苏州｜过境范围、园林与高铁车站",
@@ -1796,7 +1904,11 @@
       "transfer": "苏南硕放机场到苏州古城出租车约45–80分钟、110–200元。上海机场换乘另计。",
       "booking": "拙政园旁的是苏州博物馆本馆，出发前向馆方确认护照预约。",
       "diet": "面条含小麦，常有肉汤或虾。菌菇汤底也要确认是否全素。",
-      "pitfall": "节假日园林名额紧张，狭窄河巷易拥挤。"
+      "pitfall": "节假日园林名额紧张，狭窄河巷易拥挤。",
+      "shortConnection": "苏州与上海是不同城市。六小时航班间隔不适合安排机场接驳、换乘高铁和园林游。",
+      "longConnection": "已到苏州站时可选平江路和一座已预约园林。从上海机场出发需另外计算往返车站和机场的时间。",
+      "dayFour": "预约苏州博物馆本馆，沿附近河道散步。",
+      "dayFive": "早去同里，确认当地交通和回车站的末班接驳。"
     },
     "stops": [
       {
@@ -1907,7 +2019,11 @@
       "transfer": "KMG → Dongfeng Square · Metro 6 and 3, 45–65 min, ¥5–10.",
       "booking": "Ask the Stone Forest visitor centre about passport tickets and check which shuttle segments are included.",
       "diet": "Rice noodle soup can contain poultry, fish and egg. Ask for a separate vegetable broth and fully cooked toppings.",
-      "pitfall": "Sun exposure is strong at altitude even in cool weather. Carry a hat and water."
+      "pitfall": "Sun exposure is strong at altitude even in cool weather. Carry a hat and water.",
+      "shortConnection": "Rail to the centre involves a change. Keep a six-hour flight connection simple and save the Stone Forest for another day.",
+      "longConnection": "With a clear half day, walk a section of Green Lake and stop for Yunnan coffee. Skip the longer excursion to the Stone Forest.",
+      "dayFour": "Look for traditional courtyard houses and local snacks around Guandu Ancient Town.",
+      "dayFive": "Set out early for the Dounan flower market area and check the retail trading hours before you go."
     },
     "zh": {
       "seoTitle": "昆明长水机场过境免签｜大理、丽江与云南活动范围",
@@ -1930,7 +2046,11 @@
       "transfer": "长水机场至东风广场地铁6号线转3号线约45–65分钟、5–10元。",
       "booking": "向石林游客中心确认护照购票方式和门票所含接驳范围。",
       "diet": "米线汤底可含禽肉、鱼和蛋。可问独立素汤并将配菜煮熟。",
-      "pitfall": "高原凉天也要防晒，带好帽子与水。"
+      "pitfall": "高原凉天也要防晒，带好帽子与水。",
+      "shortConnection": "去市区乘地铁需要换乘。六小时转机不安排石林。",
+      "longConnection": "若有完整半天，走一段翠湖，喝杯云南咖啡。不要赶较远的石林。",
+      "dayFour": "去官渡古镇看传统院落，尝当地小吃。",
+      "dayFive": "前往斗南花市片区，出发前确认零售营业时段。"
     },
     "stops": [
       {
@@ -2041,7 +2161,11 @@
       "transfer": "CSX → Changsha South · maglev, 25–40 min, ¥18–25 plus waiting time.",
       "booking": "Check the Hunan Museum booking calendar and passport channel. Orange Isle may have separate access controls.",
       "diet": "Stir-fried pork is spicy and may contain soy. Ask for greens without chilli, lard or oyster sauce.",
-      "pitfall": "Crowds can change metro access on festival nights. Check your return station first."
+      "pitfall": "Crowds can change metro access on festival nights. Check your return station first.",
+      "shortConnection": "The maglev ends at South Station, outside the old centre. Do not use its ride time as a full airport-to-sight estimate.",
+      "longConnection": "If you have a few hours in town, try a snack near Wuyi Square and walk a short stretch by the river. Avoid museum queues without a slot.",
+      "dayFour": "Explore the old streets around Taiping Street.",
+      "dayFive": "Try a rice noodle breakfast and explore the bamboo slips museum if it is open. Allow extra nights for a trip to Zhangjiajie."
     },
     "zh": {
       "seoTitle": "长沙入境去张家界｜黄花机场过境免签与高铁",
@@ -2064,7 +2188,11 @@
       "transfer": "黄花机场至长沙南站磁浮约25–40分钟、18–25元，候车另计。",
       "booking": "核实湖南博物院预约日历和护照渠道，橘子洲另外核对入园限制。",
       "diet": "辣椒炒肉较辣，可能含大豆。清炒蔬菜可要求不放辣椒、猪油和蚝油。",
-      "pitfall": "节庆夜间地铁进出可能调整，提前查回程站。"
+      "pitfall": "节庆夜间地铁进出可能调整，提前查回程站。",
+      "shortConnection": "磁浮到达长沙南站，还没到老城。不能把磁浮乘车时间当成从机场到景点的总耗时。",
+      "longConnection": "市区有数小时时，去五一广场附近吃小吃，沿江走一段。没预约不排博物馆。",
+      "dayFour": "逛太平老街。",
+      "dayFive": "早上吃一碗米粉，若简牍博物馆开放可去看展。去张家界建议另排住宿。"
     },
     "stops": [
       {

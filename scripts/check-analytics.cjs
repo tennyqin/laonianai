@@ -8,12 +8,12 @@ const vm = require('node:vm');
 const template = readFileSync(resolve(__dirname, '../src/main/resources/templates/common/ga.html'), 'utf8');
 const source = template.match(/<script\b[^>]*>([\s\S]*?)<\/script>/)[1];
 
-function analytics(hostname = 'chinavisamap.com') {
+function analytics(hostname = 'chinavisamap.com', pageKind = 'article') {
     const listeners = {};
     const scripts = [];
     const document = {
         currentScript: { getAttribute: () => 'chinavisamap.com,www.chinavisamap.com' },
-        body: { dataset: { pageKind: 'article', contentId: 'sample-guide' } },
+        body: { dataset: { pageKind, contentId: 'sample-guide' } },
         documentElement: { lang: 'en' },
         referrer: '',
         readyState: 'complete',
@@ -26,7 +26,7 @@ function analytics(hostname = 'chinavisamap.com') {
     sandbox.window = sandbox;
     vm.runInNewContext(source, sandbox);
     return {
-        scripts,
+        scripts, listeners, events: () => (sandbox.dataLayer || []).filter(entry => entry[0] === 'event'),
         document,
         track(name, params) {
             sandbox.visaTrack(name, params);
@@ -133,4 +133,37 @@ test('map and itinerary links identify the destination once', () => {
     const trip = page.click('/routes/chengdu-chongqing','itinerary_open',{route:'chengdu-chongqing'});
     assert.equal(trip.length, 1);
     assert.equal(trip[0][2].route,'chengdu-chongqing');
+});
+
+test('visible city input is recorded once and synthetic input is ignored', () => {
+    const city = analytics('chinavisamap.com', 'city');
+    city.listeners.pointerdown({type:'pointerdown',isTrusted:false});
+    city.document.hidden=true;
+    city.listeners.keydown({type:'keydown',isTrusted:true});
+    assert.equal(city.events().length,0);
+    city.document.hidden=false;
+    city.listeners.wheel({type:'wheel',isTrusted:true});
+    city.listeners.touchstart({type:'touchstart',isTrusted:true});
+    assert.equal(city.events().length,1);
+    assert.equal(city.events()[0][1],'city_interaction');
+    assert.equal(city.events()[0][2].action,'wheel');
+});
+
+test('trip and recommendation events keep only public context', () => {
+    const page=analytics();
+    const info=page.track('trip_save',{tool_task:'saved_trip',action:'notes',hotel:'private',dates:'2027-01-13',tasks:'private'});
+    assert.equal(info.tool_task,'saved_trip');
+    assert.doesNotMatch(JSON.stringify(info),/private|2027-01/);
+    assert.equal(page.click('/city/beijing','result_city_open',{city:'beijing'})[0][2].city_slug,'beijing');
+    assert.equal(page.click('/routes/haikou-sanya','result_route_open',{route:'haikou-sanya'})[0][2].route,'haikou-sanya');
+});
+
+test('share attribution separates the platform from the button placement', () => {
+    const page=analytics();
+    for (const source of ['article_end','checker_result','city_title','mobile_bar']) {
+        const event=page.track('share_select',{share_source:source,action:'whatsapp',url:'private',title:'private'});
+        assert.equal(event.share_source,source);
+        assert.equal(event.action,'whatsapp');
+        assert.doesNotMatch(JSON.stringify(event),/private/);
+    }
 });

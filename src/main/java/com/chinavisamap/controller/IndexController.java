@@ -62,15 +62,23 @@ public class IndexController {
                 searchAndSort((List<Map<String, Object>>) allData.get("transitContinents"), "", currentLang),
                 searchAndSort((List<Map<String, Object>>) allData.get("hainanContinents"), "", currentLang));
         countries.sort(Comparator.comparing(c -> displayName(c, currentLang), String.CASE_INSENSITIVE_ORDER));
-        model.addAttribute("checkerCountries", countries);
         List<Map<String,Object>> featured = new ArrayList<>();
+        Set<String> popularCountryCodes = new LinkedHashSet<>();
         Object featuredCodes = allData.get("featuredCountryCodes");
         if (featuredCodes instanceof List) {
             for (Object raw : (List<?>) featuredCodes) {
                 String canonical = countryCodeResolver.routeCode(countryCodeResolver.policyKey(String.valueOf(raw)));
-                countries.stream().filter(c -> canonical.equals(c.get("code"))).findFirst().ifPresent(featured::add);
+                countries.stream().filter(c -> canonical.equals(c.get("code"))).findFirst().ifPresent(c -> {
+                    if (popularCountryCodes.add(canonical)) featured.add(c);
+                });
             }
         }
+        List<Map<String, Object>> orderedCountries = new ArrayList<>(featured);
+        for (Map<String, Object> country : countries) {
+            if (!popularCountryCodes.contains(String.valueOf(country.get("code")))) orderedCountries.add(country);
+        }
+        model.addAttribute("checkerCountries", orderedCountries);
+        model.addAttribute("popularCountryCodes", popularCountryCodes);
         model.addAttribute("featuredCountries", featured);
 
         String siteName = String.valueOf(allData.getOrDefault("siteName", "ChinaVisaMap"));

@@ -17,7 +17,7 @@
         languageLinks.forEach((link,index) => {
             const next = new URL(initialTargets[index]);
             if (here.pathname==='/' || here.pathname==='/articles') {
-                ['keyword','category','page'].forEach(function(key){
+                ['keyword','category','page','city','size'].forEach(function(key){
                     if(here.searchParams.has(key))next.searchParams.set(key,here.searchParams.get(key));
                 });
             }
@@ -27,7 +27,7 @@
                     if(value && /^[a-z0-9-]{1,50}$/.test(value))next.searchParams.set(key,value);
                 });
             }
-            if (['#entry','#city-trip','#city-trip-panel','#visa-map','#routes','#prepare','#experience',
+            if (['#entry','#time-plan','#trip','#local','#city-search-heading','#city-trip','#city-trip-panel','#visa-map','#routes','#prepare','#experience',
                 '#eligibility-checker','#stay-calculator','#article-trip-tool','#unilateral','#mutual','#transit','#hainan',
                 '#visa-application','#visa-faq','#comparison','#group-visa-free','#trip-start-title','#policies','#city-feature-title','#questions','#featured-countries-title','#travel-tips'].includes(location.hash))next.hash=location.hash;
             link.href=next.pathname+next.search+next.hash;

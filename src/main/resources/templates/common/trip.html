@@ -6,6 +6,7 @@
     <h2 th:text="${zh?'这条路线可以免签吗？':'Can I travel this route visa-free?'}"></h2>
     <p th:text="${zh?'适用于持普通护照来华旅游。请选择紧邻中国大陆的前后两站，香港、澳门和台湾按不同地区选择。':'For visitors travelling on ordinary passports for tourism. Select the two stops immediately before and after mainland China. Hong Kong, Macao and Taiwan are separate choices.'}"></p>
     <form id="multi-trip" hidden>
+        <div id="trip-inputs">
         <div class="journey-grid">
             <label><span th:text="${zh?'普通护照国籍':'Passport nationality'}"></span>
                 <select id="trip-country" required>
@@ -55,15 +56,17 @@
         <label class="journey-check"><input id="trip-ticket" type="checkbox"><span th:text="${zh?'我持有已确认日期和座位的后续国际联程客票。':'I have a confirmed onward international ticket with a fixed date and seat.'}"></span></label>
         <label class="journey-check" id="trip-island" hidden><input id="trip-hainan" type="checkbox"><span th:text="${zh?'全程限海南并从海南开放口岸直接进出。':'My entire mainland stay is in Hainan with entry and exit directly through open Hainan ports.'}"></span></label>
         <button class="search-btn" type="submit" th:text="${zh?'比较入境方式':'Compare my entry options'}"></button>
+        </div>
+        <button type="button" id="edit-trip" class="plan-secondary" hidden aria-controls="trip-inputs" th:text="${zh?'修改行程':'Edit my trip'}"></button>
         <div id="journey-result" hidden tabindex="-1" role="status" aria-live="polite"></div>
     </form>
     <noscript><a th:href="@{/(lang=${lang})}" th:text="${zh?'按护照查看完整政策，交互查询需开启 JavaScript。':'Review rules by passport. Enable JavaScript for trip comparison.'}"></a></noscript>
     <small th:text="${zh?'只核对所选地点，未自动检查沿途经停、绕行、班次或实际获准期限。准入以边检决定为准。':'Only selected stops are checked. Verify all intermediate stops, detours and schedules separately. Border inspection decides admission and length of stay.'}"></small>
-    <nav class="city-jumps"><a th:href="@{/transit-ports(lang=${lang})}" th:text="${zh?'65个口岸与活动范围':'65 ports & travel areas'}"></a>
+    <nav class="city-jumps" th:aria-label="${zh?'口岸与过境阅读':'Ports and transit reading'}"><a th:href="@{/transit-ports(lang=${lang})}" th:text="${zh?'65个口岸与活动范围':'65 ports & travel areas'}"></a>
         <a th:href="${zh?'https://www.nia.gov.cn/n741440/n741577/c1731205/content.html':'https://en.nia.gov.cn/n147418/n147463/c183412/content.html'}" th:text="${zh?'移民局过境原文 ↗':'Official NIA transit rules ↗'}"></a>
         <a th:href="@{/transit-check(lang=${lang})}" th:text="${zh?'核对24小时过境':'24-hour connections'}"></a>
         <a th:href="@{/articles/multi-city-travel-240-hour-china-transit(lang=${lang})}" th:text="${zh?'跨城过境规则':'Multi-city transit rules'}"></a></nav>
-    <script defer src="/js/city-trip.js?v=20261226b"></script>
+    <script defer src="/js/city-trip.js?v=20261226e"></script>
 </section>
 <div th:fragment="routes" class="route-cards" th:with="zh=${lang=='zh'}">
     <a class="route-card" th:each="plan:${routes}" th:href="${selected==true} ? @{/routes/{slug}(slug=${plan.slug},lang=${lang},country=${code})} : @{/routes/{slug}(slug=${plan.slug},lang=${lang})}"

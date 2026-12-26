@@ -38,6 +38,33 @@ class CityTripIntegrationTest {
                 .getResponse().getContentAsString(StandardCharsets.UTF_8);
     }
 
+    @Test void planningIsDiscoverableInBothLanguagesWithoutSavingAnythingOnTheServer() throws Exception {
+        for (String lang : Arrays.asList("en", "zh")) {
+            String home = page("/?lang=" + lang);
+            assertTrue(home.contains("/cities?lang=" + lang + "#city-search-heading"));
+            assertTrue(home.contains("id=\"resume-plan\" hidden"));
+            assertTrue(home.contains("data-length=\"10\""));
+            String article = page("/articles/calculate-visafree-stay-days-china?lang=" + lang);
+            assertTrue(article.contains("id=\"my-trip-title\""));
+            assertTrue(article.contains("#home-itineraries"));
+            assertTrue(article.contains("/articles/china-visafree-multiple-entry-rules?lang=" + lang));
+            assertFalse(article.contains("/articles/china-cultural-event-participation-visafree-rules"));
+            for (CityGuideService.City city : cities.all()) {
+                String html = page("/city/" + city.slug + "?lang=" + lang);
+                for (String choice : Arrays.asList("6h","12h","1d","3d","5d")) {
+                    assertTrue(html.contains("data-duration=\"" + choice + "\""),city.slug);
+                }
+                assertTrue(html.contains("class=\"time-budget\""));
+                assertTrue(html.contains("data-save=\"city\""));
+                assertTrue(html.contains("data-save=\"place\""));
+                assertTrue(html.contains("id=\"city-trip-panel\""));
+                assertFalse(html.contains("id=\"city-trip-panel\" open"));
+                assertTrue(city.copy(lang).get("dayFive").length() > 8);
+            }
+        }
+        assertTrue(page("/country/france?lang=en").contains("Can French passport holders enter China without a visa?"));
+    }
+
     @Test void bilingualItinerariesAreLinkedAndHaveCleanSearchMetadata() throws Exception {
         String sitemap = page("/sitemap.xml");
         assertEquals(6, cities.routes().size());
@@ -121,8 +148,8 @@ class CityTripIntegrationTest {
             assertTrue(home.contains("srcset=\"/cities/zhangjiajie-card.webp\""));
             assertTrue(home.contains(lang.equals("en") ? "Pandas &amp; teahouses" : "大熊猫与茶馆"));
             int last = -1;
-            for (String key : Arrays.asList("passport-country", "city-feature-title", "featured-countries-title",
-                    "home-itineraries", "comparison", "travel-tips", "questions", "verification-title")) {
+            for (String key : Arrays.asList("passport-country", "resume-plan", "city-feature-title", "home-itineraries",
+                    "travel-tips", "featured-countries-title", "policy-news", "comparison", "questions", "verification-title")) {
                 int position = home.indexOf("id=\"" + key + "\"");
                 assertTrue(position > last, key);
                 last = position;

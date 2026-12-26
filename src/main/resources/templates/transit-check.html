@@ -2,8 +2,9 @@
 <html th:lang="${lang}" xmlns:th="http://www.thymeleaf.org">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title th:text="${lang=='en'?'China 24-Hour Visa-Free Transit Checker | All Nationalities':'中国24小时过境免签检查｜面向所有外国国籍'}"></title>
-<meta name="description" th:content="${lang=='en'?'Check a short China connection by passport nationality, onward route and transit hours. See which document, port and temporary entry conditions still need confirmation.':'按护照国籍、后续路线和中转小时数核对中国24小时过境，明确仍需确认的证件、口岸和临时入境许可条件。'}">
+<th:block th:replace="~{common/share :: metadata(
+    ${lang=='en'?'China 24-Hour Visa-Free Transit Checker | All Nationalities':'中国24小时过境免签检查｜面向所有外国国籍'},
+    ${lang=='en'?'Check a short China connection by passport nationality, onward route and transit hours. See which document, port and temporary entry conditions still need confirmation.':'按护照国籍、后续路线和中转小时数核对中国24小时过境，明确仍需确认的证件、口岸和临时入境许可条件。'})}"></th:block>
 <meta name="robots" content="index,follow"><link rel="canonical" th:href="${canonicalUrl}">
 <link rel="alternate" hreflang="en" th:href="${hreflang['en']}"><link rel="alternate" hreflang="zh" th:href="${hreflang['zh']}"><link rel="alternate" hreflang="x-default" th:href="${hreflang['x-default']}">
 <link rel="stylesheet" href="/css/index.css?v=20261226c"><link rel="stylesheet" href="/css/footer.css?20260906">
@@ -35,5 +36,5 @@
 <p><a th:href="@{/articles/leave-airport-china-24-hour-transit(lang=${lang})}" th:text="${lang=='en'?'Can I leave the airport?':'可以离开机场吗？'}"></a> · <a th:href="@{/articles/separate-tickets-china-transit-visa-free(lang=${lang})}" th:text="${lang=='en'?'What if I booked separate tickets?':'分开买机票如何核对？'}"></a></p>
 <p id="transit-ports" style="scroll-margin-top:84px"><a th:href="@{/transit-ports(lang=${lang})}" th:text="${lang=='en'?'See the 240-hour transit ports and permitted areas':'查看240小时过境适用口岸和活动区域'}"></a></p>
 </main><div th:replace="~{common/footer :: footer}"></div>
-<script th:inline="javascript">window.ChinaVisaPage={code:'',lang:/*[[${lang}]]*/'en',selectedEntryMode:'transit24',generalTransit:true};</script><script src="/js/eligibility.js?v=20261226b"></script>
+<script th:inline="javascript">window.ChinaVisaPage={code:'',lang:/*[[${lang}]]*/'en',selectedEntryMode:'transit24',generalTransit:true};</script><script defer src="/js/eligibility.js?v=20261226e"></script>
 </body></html>

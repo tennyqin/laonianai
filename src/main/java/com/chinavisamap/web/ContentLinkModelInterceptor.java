@@ -22,6 +22,7 @@ public class ContentLinkModelInterceptor implements HandlerInterceptor {
     private final StructuredDataService structuredDataService;
     private final List<Map<String,Object>> articles;
     private final Map<String,Map<String,Object>> priorityContent;
+    private final List<String> featuredCountryCodes;
     private final Map<String,String[]> countryNames = new LinkedHashMap<>();
     private final Map<String,Set<String>> countryPolicyTypes = new LinkedHashMap<>();
 
@@ -30,6 +31,7 @@ public class ContentLinkModelInterceptor implements HandlerInterceptor {
         this.structuredDataService = structuredDataService;
         this.articles = loadArticles(mapper);
         this.priorityContent = loadPriorityContent(mapper);
+        this.featuredCountryCodes = loadFeaturedCountryCodes(mapper);
         loadCountryNames(mapper, "unilateral.json");
         loadCountryNames(mapper, "mutual.json");
         loadCountryNames(mapper, "transit.json");
@@ -65,7 +67,30 @@ public class ContentLinkModelInterceptor implements HandlerInterceptor {
                 choices.add(choice);
             }
             choices.sort(Comparator.comparing(c -> c.get("zh".equals(lang) ? "nameZh" : "name"), String.CASE_INSENSITIVE_ORDER));
-            mav.addObject("checkerCountries", choices);
+            List<Map<String,String>> featured = new ArrayList<>();
+            Set<String> popularCodes = new LinkedHashSet<>();
+            for (String raw : featuredCountryCodes) {
+                String code = resolver.routeCode(resolver.policyKey(raw));
+                for (Map<String,String> choice : choices) {
+                    if (code.equals(choice.get("code")) && popularCodes.add(code)) {
+                        featured.add(choice);
+                        break;
+                    }
+                }
+            }
+            List<Map<String,String>> ordered = new ArrayList<>(featured);
+            for (Map<String,String> choice : choices) {
+                if (!popularCodes.contains(choice.get("code"))) ordered.add(choice);
+            }
+            mav.addObject("checkerCountries", ordered);
+            mav.addObject("popularCountryCodes", popularCodes);
+        }
+        if (uri.startsWith("/city/") || uri.startsWith("/routes/")) {
+            String slug = uri.substring(uri.lastIndexOf('/') + 1);
+            articles.stream().filter(item -> uri.startsWith("/routes/")
+                    ? slug.equals(item.get("featuredRoute"))
+                    : ((List<?>)item.getOrDefault("featuredCities", Collections.emptyList())).contains(slug))
+                    .findFirst().ifPresent(item -> mav.addObject("featuredGuide", item));
         }
         if(uri.startsWith("/country/")){
             String[] parts=uri.split("/"); String code=parts.length>2?resolver.routeCode(resolver.policyKey(parts[2])):""; String type=parts.length>3?parts[3]:"";
@@ -157,7 +182,7 @@ public class ContentLinkModelInterceptor implements HandlerInterceptor {
                     mav.addObject("articleCheckerRoute", route);
                 }
             }
-            mav.addObject("relatedArticles",relatedArticlesForArticle(article));
+            mav.addObject("relatedArticles",relatedArticlesForArticle(article, lang));
             mav.addObject("contentLinkLang",lang);
         }
     }
@@ -266,17 +291,51 @@ public class ContentLinkModelInterceptor implements HandlerInterceptor {
     private int score(Map<String,Object>a,String code,String type){int score=0;String category=String.valueOf(a.getOrDefault("categoryEn",""));String text=(String.valueOf(a.getOrDefault("titleEn",""))+" "+String.valueOf(a.getOrDefault("titleZh",""))+" "+String.valueOf(a.getOrDefault("summaryEn",""))+" "+String.valueOf(a.getOrDefault("summaryZh",""))).toLowerCase(Locale.ROOT);String cluster=String.valueOf(a.getOrDefault("topicCluster",""));if("transit".equals(type)){if(category.toLowerCase(Locale.ROOT).contains("visa"))score+=20;if(containsTag(a,"Transit"))score+=30;if(containsTag(a,"240-hour"))score+=30;if("transit".equals(cluster))score+=45;if(text.contains("transit")||text.contains("过境"))score+=15;}else if("hainan".equals(type)){if("hainan".equals(cluster))score+=45;if(text.contains("hainan")||text.contains("海南"))score+=20;}else if("unilateral".equals(type)||"mutual".equals(type)){if(category.toLowerCase(Locale.ROOT).contains("visa-free")||category.toLowerCase(Locale.ROOT).contains("country visa"))score+=15;if(containsTag(a,"Visa-Free"))score+=25;if("direct-eligibility".equals(cluster)||"agreement-and-duration".equals(cluster)||"purpose-and-activity".equals(cluster))score+=20;if(text.contains("visa-free")||text.contains("免签"))score+=15;}Map<String,Object> priority=priorityContent.get(resolver.policyKey(code));if(priority!=null)score+=Math.max(0,20-number(priority.get("priority"),999)/10);return score;}
     private int number(Object value,int fallback){try{return Integer.parseInt(String.valueOf(value));}catch(Exception e){return fallback;}}
     private boolean containsTag(Map<String,Object>a,String k){Object t=a.get("tagsEn");if(!(t instanceof List))return false;return((List<?>)t).stream().anyMatch(v->String.valueOf(v).toLowerCase(Locale.ROOT).contains(k.toLowerCase(Locale.ROOT)));}
-    private List<Map<String,Object>> relatedArticlesForArticle(Map<String,Object> current){
+    // General planning guides often list sample countries. Prioritise the next travel
+    // question over incidental country matches, then keep the existing ranking.
+    private List<String> planningSeries(String id, String cluster) {
+        if ("calculate-visafree-stay-days-china".equals(id) || "china-visafree-multiple-entry-rules".equals(id)
+                || "stay-calculation".equals(cluster)) {
+            return Arrays.asList("calculate-visafree-stay-days-china", "china-visafree-multiple-entry-rules",
+                    "multi-city-travel-240-hour-china-transit", "return-onward-ticket-china-visafree",
+                    "can-i-extend-visafree-stay-inside-china", "24h-accommodation-registration-china");
+        }
+        if ("transit".equals(cluster)) {
+            return Arrays.asList("leave-airport-china-24-hour-transit", "separate-tickets-china-transit-visa-free",
+                    "change-airports-china-visa-free-transit", "two-mainland-stops-china-transit",
+                    "multi-city-travel-240-hour-china-transit", "transit-visafree-rejection-reasons");
+        }
+        List<String> arrival = Arrays.asList("hotel-booking-proof-china-visafree", "24h-accommodation-registration-china",
+                "cash-mobile-payment-china-foreign-tourist", "mobile-internet-sim-esim-china-travel",
+                "public-transport-tips-china-subway-high-speed-rail", "china-foreign-tourist-train-ticket-refund-change-rules");
+        if (arrival.contains(id)) return arrival;
+        return Collections.emptyList();
+    }
+
+    private List<Map<String,Object>> relatedArticlesForArticle(Map<String,Object> current, String lang){
         if(current==null)return Collections.emptyList();
         String id=String.valueOf(current.getOrDefault("id",""));
         List<String> codes=relatedCountries(current);
         String category=String.valueOf(current.getOrDefault("categoryEn",""));
         String currentCluster=String.valueOf(current.getOrDefault("topicCluster",""));
-        return articles.stream().filter(a->!id.equals(String.valueOf(a.getOrDefault("id","")))).sorted((a,b)->{
+        String body = String.valueOf(current.get("zh".equals(lang) ? "contentZh" : "contentEn"));
+        // Hand-picked follow-ups take precedence. Avoid repeating a link from the text.
+        if (current.get("nextGuides") instanceof List) {
+            return ((List<?>)current.get("nextGuides")).stream().map(String::valueOf)
+                    .filter(next -> !id.equals(next) && !body.contains("/articles/" + next + "?"))
+                    .map(this::findArticle).filter(Objects::nonNull).limit(3).collect(Collectors.toList());
+        }
+        List<String> series=planningSeries(id,currentCluster);
+        return articles.stream().filter(a -> !id.equals(a.get("id"))
+                && !body.contains("/articles/" + a.get("id") + "?")
+                && (a.get("primaryCountryCode") == null || belongsToAnyCountry(a, codes)))
+                .sorted((a,b)->{
+            int left=series.indexOf(a.get("id")), right=series.indexOf(b.get("id"));
+            if (left!=right) return Integer.compare(left<0?Integer.MAX_VALUE:left,right<0?Integer.MAX_VALUE:right);
             int sb=articleLinkScore(b,codes,category,currentCluster),sa=articleLinkScore(a,codes,category,currentCluster);
             if(sb!=sa)return Integer.compare(sb,sa);
             return String.valueOf(b.getOrDefault("publishAt","")).compareTo(String.valueOf(a.getOrDefault("publishAt","")));
-        }).limit(5).collect(Collectors.toList());
+        }).limit(3).collect(Collectors.toList());
     }
     private int articleLinkScore(Map<String,Object>a,List<String> codes,String category,String currentCluster){
         int score=0;
@@ -298,4 +357,13 @@ public class ContentLinkModelInterceptor implements HandlerInterceptor {
     private Map<String,Object> findArticle(String id){return articles.stream().filter(a->id.equals(String.valueOf(a.get("id")))).findFirst().orElse(null);}
     private List<Map<String,Object>> loadArticles(ObjectMapper m){try{JsonNode r=m.readTree(new ClassPathResource("articles.json").getInputStream());JsonNode c=r.isObject()&&r.has("content")?r.get("content"):r;if(c.isTextual())c=m.readTree(c.asText());return m.convertValue(c,new TypeReference<List<Map<String,Object>>>(){});}catch(Exception e){return Collections.emptyList();}}
     private Map<String,Map<String,Object>> loadPriorityContent(ObjectMapper m){try{JsonNode r=m.readTree(new ClassPathResource("priority-country-content.json").getInputStream());return m.convertValue(r,new TypeReference<Map<String,Map<String,Object>>>(){});}catch(Exception e){return Collections.emptyMap();}}
+    private List<String> loadFeaturedCountryCodes(ObjectMapper m){
+        try{
+            JsonNode codes=m.readTree(new ClassPathResource("data.json").getInputStream()).get("featuredCountryCodes");
+            if(codes==null||!codes.isArray())return Collections.emptyList();
+            List<String> result=new ArrayList<>();
+            for(JsonNode code:codes)result.add(code.asText());
+            return result;
+        }catch(Exception e){return Collections.emptyList();}
+    }
 }

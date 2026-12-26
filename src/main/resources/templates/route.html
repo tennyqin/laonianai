@@ -4,11 +4,15 @@
 <body data-page-kind="itinerary" th:attr="data-route=${route.slug},data-content-id=${route.slug}">
 <header th:replace="~{common/header :: site-header}"></header>
 <main class="container city-page" id="main-content" tabindex="-1" th:with="zh=${lang=='zh'}">
-    <nav class="crumb"><a th:href="@{/(lang=${lang})}" th:text="${zh?'首页':'Home'}"></a> /
+    <nav class="crumb" th:aria-label="${zh?'面包屑导航':'Breadcrumb'}"><a th:href="@{/(lang=${lang})}" th:text="${zh?'首页':'Home'}"></a> /
         <a th:href="${selected==true} ? @{/cities(lang=${lang},country=${code})}+'#routes' : @{/cities(lang=${lang})}+'#routes'" th:text="${zh?'跨城路线':'Multi-city trips'}"></a></nav>
     <div class="city-kicker" th:text="${route.days+(zh?'天行程':' days in China')}"></div>
     <h1 th:text="${copy.title}"></h1>
-    <nav class="city-jumps"><a href="#city-trip" data-action="itinerary_checker_open" th:text="${zh?'用我的护照查行程 ↓':'Check with my passport ↓'}"></a>
+    <div class="guide-actions"><button type="button" class="plan-secondary" data-save="route" th:attr="data-id=${route.slug}" hidden></button>
+        <button th:replace="~{common/share :: action('route_title',${zh?'分享路线':'Share itinerary'})}"></button>
+    </div>
+    <nav class="city-jumps" th:aria-label="${zh?'行程快捷链接':'Trip shortcuts'}">
+        <a href="#city-trip" data-action="itinerary_checker_open" th:text="${zh?'用我的护照查行程 ↓':'Check with my passport ↓'}"></a>
         <a th:href="${selected==true} ? @{/cities(lang=${lang},country=${code})}+'#visa-map' : @{/cities(lang=${lang})}+'#visa-map'" th:text="${zh?'查看城市地图':'City map'}"></a></nav>
     <h2 th:text="${copy.question}"></h2><p th:text="${copy.answer}"></p>
     <div class="route-cards" th:classappend="${stops.size()==2?'pair':''}">
@@ -20,7 +24,9 @@
     </div>
     <p th:text="${copy.transport}"></p>
     <p th:text="${zh?'建议天数为旅行安排。大陆境内换城不重新计时，入境和出境口岸、途经区域、客票及实际停留许可须逐项核实。':'These are suggested travel days. Changing cities does not restart the clock. Verify both ports, intermediate areas, tickets and the stay granted at entry.'}"></p>
-    <nav class="city-jumps">
+    <nav class="city-jumps" th:aria-label="${zh?'相关指南与订票':'Related guides and tickets'}">
+        <a th:if="${featuredGuide!=null}" th:href="@{/articles/{id}(id=${featuredGuide.id},lang=${lang})}"
+                   data-action="related_guide_open" th:attr="data-guide=${featuredGuide.id}" th:text="${zh?featuredGuide.titleZh:featuredGuide.titleEn}"></a>
         <a href="https://www.12306.cn/en/index.html" th:text="${zh?'铁路12306时刻与车票 ↗':'China Railway tickets ↗'}"></a>
         <a th:href="@{/articles/china-foreign-tourist-train-ticket-refund-change-rules(lang=${lang})}" th:text="${zh?'火车退票改签':'Rail refunds and changes'}"></a>
         <a th:if="${route.slug.endsWith('hong-kong')}" href="https://www.immd.gov.hk/eng/services/visas/visit_transit.html" th:text="${zh?'香港入境要求 ↗':'Hong Kong entry rules ↗'}"></a>
@@ -30,5 +36,6 @@
     <a th:href="${selected==true} ? @{/cities(lang=${lang},country=${code})}+'#routes' : @{/cities(lang=${lang})}+'#routes'" th:text="${zh?'比较全部路线 →':'Compare all itineraries →'}"></a>
     <a th:href="@{/about(lang=${lang})}" th:text="${zh?'官方依据及核验日期':'Official sources and review dates'}"></a>
 </main>
+<nav th:replace="~{common/share :: mobileBar}"></nav>
 <div th:replace="~{common/footer :: footer}"></div>
 </body></html>

@@ -4,7 +4,7 @@
 <body data-page-kind="city" th:attr="data-content-id=${city.slug}">
 <header th:replace="~{common/header :: site-header}"></header>
 <main id="main-content" class="container city-page" tabindex="-1" th:with="zh=${lang=='zh'},name=${city.display(lang)}">
-    <nav class="crumb">
+    <nav class="crumb" th:aria-label="${zh?'面包屑导航':'Breadcrumb'}">
         <a th:href="@{/(lang=${lang})}" th:text="${zh?'首页':'Home'}"></a> /
         <a th:href="${selected==true} ? @{/cities(lang=${lang},country=${code})} : @{/cities(lang=${lang})}" th:text="${zh?'城市指南':'City guides'}"></a> /
         <span th:text="${name}"></span>
@@ -13,6 +13,10 @@
         <div>
             <div class="city-kicker" th:text="${copy.theme}"></div>
             <h1><span th:text="${name}"></span> <span class="local" th:lang="${zh?'en':'zh'}" th:text="${zh?city.name:city.nameZh}"></span></h1>
+            <div class="guide-actions">
+                <button type="button" class="plan-secondary" data-save="city" th:attr="data-id=${city.slug}" hidden></button>
+                <button th:replace="~{common/share :: action('city_title',${zh?'分享攻略':'Share guide'})}"></button>
+            </div>
             <p th:text="${copy.entryIntro}"></p>
             <form data-action="city_passport_submit" data-tool-task="city" action="#entry" th:action="@{/city/{slug}(slug=${city.slug})}+'#entry'" method="get">
                 <input type="hidden" name="lang" th:value="${lang}">
@@ -26,7 +30,8 @@
                     <button class="search-btn" th:text="${zh?'查看选项':'See options'}"></button>
                 </div>
             </form>
-            <nav class="city-jumps">
+            <nav class="city-jumps" th:aria-label="${zh?'章节快捷跳转':'Quick section links'}">
+                <a href="#time-plan" data-action="duration_open" th:text="${zh?'按时间规划 ↓':'Plan by time ↓'}"></a>
                 <a href="#entry" th:text="${zh?'查入境条件 ↓':'Check entry ↓'}"></a>
                 <a href="#city-trip-panel" data-action="city_trip_open" th:text="${zh?'跨城核验 ↓':'Check my route ↓'}"></a>
                 <a href="#prepare" th:text="${zh?'接驳与预算 ↓':'Costs & arrivals ↓'}"></a>
@@ -47,6 +52,14 @@
         <div><dt th:text="${zh?'推荐季节':'When to visit'}"></dt><dd th:text="${copy.season}"></dd></div>
         <div><dt th:text="${zh?'人均每日餐饮和市内交通估算':'Food & local rides per day, est.'}"></dt><dd th:text="${'¥'+city.budget+' CNY'}"></dd></div>
     </dl>
+    <nav class="city-tabs" th:aria-label="${zh?'城市指南目录':'City guide sections'}">
+        <a href="#entry" th:text="${zh?'入境':'Visa'}"></a>
+        <a href="#time-plan" th:text="${zh?'时间':'Plan'}"></a>
+        <a href="#experience" th:text="${zh?'体验':'Sights'}"></a>
+        <a href="#prepare" th:text="${zh?'交通':'Travel'}"></a>
+        <a href="#trip" th:text="${zh?'路线':'Days'}"></a>
+        <a href="#local" th:text="${zh?'吃住':'Food & stays'}"></a>
+    </nav>
     <section class="city-entry" id="entry">
         <div>
             <h2 th:text="${zh?'去'+name+'需要签证吗？':'Do I need a visa for '+name+'?'}"></h2>
@@ -57,12 +70,12 @@
                 <p th:if="${unilateral}" th:text="${zh?'单方面免签最长30天，适用于旅游等规定事由。':'Unilateral visa-free entry covers tourism and other listed purposes for up to 30 days.'}"></p>
                 <p th:if="${unilateral and !#strings.isEmpty(expiry)}" th:text="${(zh?'政策有效至 ':'Policy runs through ')+expiry}"></p>
                 <p th:if="${mutual}" th:text="${zh?'可核对双边互免。单次停留和累计限制按该国协定执行。':'Check the bilateral waiver for your passport, including per-visit and cumulative limits.'}"></p>
-                <a th:if="${unilateral or mutual}" data-action="city_checker_open" data-route="direct" th:attr="data-country-code=${code}" th:href="@{/country/{code}(code=${code},lang=${lang},entryMode='direct')}+'#eligibility-checker'" th:text="${zh?'核对直接入境日期与事由 →':'Check dates and purpose →'}"></a>
-                <a th:if="${hainan}" data-action="city_checker_open" data-route="hainan" th:attr="data-country-code=${code}" th:href="@{/country/{code}(code=${code},lang=${lang},entryMode='hainan')}+'#eligibility-checker'" th:text="${zh?'核对海南30天区域免签 →':'Check the 30-day Hainan exemption →'}"></a>
+                <a th:if="${unilateral or mutual}" data-action="city_checker_open" data-route="direct" th:attr="data-country-code=${code}" th:href="@{/country/{code}(code=${code},lang=${lang},entryMode='direct',city=${city.slug})}+'#eligibility-checker'" th:text="${zh?'核对直接入境日期与事由 →':'Check dates and purpose →'}"></a>
+                <a th:if="${hainan}" data-action="city_checker_open" data-route="hainan" th:attr="data-country-code=${code}" th:href="@{/country/{code}(code=${code},lang=${lang},entryMode='hainan',city=${city.slug})}+'#eligibility-checker'" th:text="${zh?'核对海南30天区域免签 →':'Check the 30-day Hainan exemption →'}"></a>
                 <a th:if="${transit}" data-action="city_checker_open" data-route="transit240" th:attr="data-country-code=${code}" th:href="@{/country/{code}(code=${code},lang=${lang},entryMode='transit240',purpose='transit',city=${city.slug})}+'#eligibility-checker'" th:text="${zh?'核对240小时过境行程 →':'Check a 240-hour transit itinerary →'}"></a>
                 <p th:unless="${transit}" th:text="${zh?'未确认此护照适用240小时过境免签。':'No 240-hour listing is confirmed for this passport.'}"></p>
                 <a th:if="${guilinGroup}" th:href="@{/articles/asean-guilin-six-day-group-visa-free(lang=${lang})}" th:text="${zh?'旅行社组团？查桂林6天政策 →':'Organised tour? Check the six-day Guilin policy →'}"></a>
-                <a href="#city-trip-panel" data-action="city_trip_open" th:text="${zh?'输入前后两站和其他城市核对行程 →':'Check my other stops and onward route →'}"></a>
+                <a href="#city-trip-panel" data-action="city_trip_open" th:text="${zh?'输入前后两站和其他城市核对行程 →':'Can I visit more than one city? →'}"></a>
                 <p th:unless="${unilateral or mutual or hainan}" th:text="${zh?'未查到适用本市普通旅游的直接免签。若无其他适用豁免，请提前办理签证。':'No direct waiver for a regular visit here is listed. Apply for a visa in advance unless another exemption covers the trip.'}"></p>
                 <a th:href="@{/visa-guide(lang=${lang})}" th:text="${zh?'签证办理指南 →':'Visa application guide →'}"></a>
             </div>
@@ -88,16 +101,57 @@
         <p th:text="${copy.answer}"></p>
         <a class="text-link" th:if="${city.slug=='guangzhou' or city.hainan()}" th:href="@{/articles/hainan-visa-free-30-days-guangzhou-transfer(lang=${lang})}" th:text="${zh?'核对海南免签和白云机场中转条件 →':'Hainan and Guangzhou Baiyun transfer rules →'}"></a>
     </section>
-    <nav class="city-jumps">
+    <nav class="city-jumps" th:aria-label="${zh?'入境规则相关阅读':'Entry and transit reading'}">
         <a th:if="${city.slug=='guilin'}" th:href="@{/articles/asean-guilin-six-day-group-visa-free(lang=${lang})}" th:text="${zh?'东盟旅游团名单与条件':'ASEAN group nationalities and conditions'}"></a>
         <a th:if="${city.slug=='shanghai' or city.slug=='beijing'}" th:href="@{/articles/change-airports-china-visa-free-transit(lang=${lang})}" th:text="${zh?'换机场怎么转机':'Changing airports'}"></a>
         <a th:if="${city.slug=='guangzhou' or city.slug=='shenzhen'}" th:href="@{/articles/hong-kong-macao-guangdong-six-day-tour-group(lang=${lang})}" th:text="${zh?'港澳组团入粤条件':'Guangdong groups from Hong Kong or Macao'}"></a>
         <a th:href="@{/articles/leave-airport-china-24-hour-transit(lang=${lang})}" th:text="${zh?'转机能出机场吗？':'Can I leave the airport?'}"></a>
     </nav>
-    <details class="open-trip" id="city-trip-panel" th:open="${selected}">
+    <details class="open-trip" id="city-trip-panel">
         <summary th:text="${zh?'核对我的护照、前后两站与跨城行程':'Check my passport, onward route and other cities'}"></summary>
         <section th:replace="~{common/trip :: trip}"></section>
     </details>
+    <section id="time-plan" class="city-section">
+        <div class="city-kicker" th:text="${zh?'按时间规划':'Plan by time'}"></div>
+        <h2 th:text="${zh?'在'+name+'有多少时间？':'How much time do you have in '+name+'?'}"></h2>
+        <div class="time-choices" role="group" hidden th:aria-label="${zh?'行程时长':'Time available'}">
+            <button type="button" th:each="v:${ {'6h','12h','1d','3d','5d'} }" th:attr="data-duration=${v},aria-pressed=${v=='1d'}"
+                th:text="${#strings.substring(v,0,#strings.length(v)-1)+(v.endsWith('h')?(zh?'小时':' hr'):(zh?'天':v=='1d'?' day':' days'))}"></button>
+        </div>
+        <div class="time-content" aria-live="polite">
+            <p data-for="6h"><strong th:text="${zh?'6小时转机 · ':'6-hour connection · '}"></strong><span th:text="${copy.shortConnection}"></span></p>
+            <p data-for="12h"><strong th:text="${zh?'12小时转机 · ':'12-hour connection · '}"></strong><span th:text="${copy.longConnection}"></span></p>
+            <div data-for="6h 12h">
+                <p th:text="${zh?'转机总时长包括通关、行李、往返、值机与安检。先按航司要求倒推回到机场的时间，再扣除两程交通和入境耗时，时间不确定请留在机场。24小时过境须先取得临时入境许可才能离开限定区域。':'Count back from your airline’s airport reporting time. Subtract both transfers, immigration and baggage time. Stay at the airport if the margin is uncertain. On 24-hour transit, get a temporary entry permit before leaving the restricted area.'}"></p>
+                <details class="time-budget" hidden>
+                    <summary th:text="${zh?'扣除往返后还能玩多久？':'How much time is left for sightseeing?'}"></summary>
+                    <p th:text="${zh?'按本次转机实际情况估算分钟数。预留延误时间，向航空公司核实返场要求。':'Enter your own estimates in minutes, including delays. Check when your airline needs you back at the airport.'}"></p>
+                    <label><span th:text="${zh?'落地、通关和取行李':'Landing, immigration &amp; bags'}"></span><input type="number" min="1" max="720" step="1" inputmode="numeric" required></label>
+                    <label><span th:text="${zh?'往返交通合计':'Both transfers combined'}"></span><input type="number" min="1" max="720" step="1" inputmode="numeric" required></label>
+                    <label><span th:text="${zh?'起飞前在机场预留':'Time back at airport before flight'}"></span><input type="number" min="1" max="720" step="1" inputmode="numeric" required></label>
+                    <output></output>
+                </details>
+                <a th:href="@{/transit-check(lang=${lang})}" th:text="${zh?'先核对短时转机 →':'Check my connection first →'}"></a>
+            </div>
+            <ol data-for="1d 3d 5d">
+                <li th:each="stop,i:${city.stops}" th:attr="data-for=${i.first?'1d 3d 5d':'3d 5d'}">
+                    <strong th:text="${zh?stop.nameZh:stop.name}"></strong>
+                    <span th:text="${zh?stop.planZh:stop.planEn}"></span>
+                </li>
+                <li data-for="5d" th:text="${copy.dayFour}"></li>
+                <li data-for="5d" th:text="${copy.dayFive}"></li>
+            </ol>
+            <small data-for="3d 5d" th:text="${zh?'换城前请核对入境许可、途经地区和返程安排。':'Check permitted areas and return transport before adding another city.'}"></small>
+            <p class="time-cost" th:attr="data-budget=${city.budget}" th:text="${(zh?'每人每日餐饮与市内交通估算 ¥':'Food & local rides per person per day · ¥')+city.budget+' CNY'}"></p>
+        </div>
+        <p><strong th:text="${zh?'机场单程参考 · ':'Airport transfer, one way · '}"></strong><span th:text="${copy.transfer}"></span></p>
+        <p data-for="1d 3d 5d" th:text="${copy.booking}"></p>
+        <nav class="city-jumps" th:aria-label="${zh?'本页快捷链接':'On this page'}">
+            <a href="#prepare" th:text="${zh?'交通与预约':'Arrival & booking'}"></a>
+            <a href="#experience" th:text="${zh?'半日步行路线':'Half-day walk'}"></a>
+            <a href="#city-trip-panel" data-action="city_trip_open" th:text="${zh?'核验行程':'Check route'}"></a>
+        </nav>
+    </section>
     <section id="experience" class="city-section city-experience">
         <div>
             <div class="city-kicker" th:text="${zh?name+'半日游':'Half a day in '+name}"></div>
@@ -150,6 +204,11 @@
                 <a th:href="${city.source}" th:text="${copy.sourceName+' ↗'}"></a>
             </div>
         </div>
+        <div class="city-feature-guide" th:if="${featuredGuide!=null}">
+            <small th:text="${zh?'相关攻略':'Related guide'}"></small>
+            <a th:href="@{/articles/{id}(id=${featuredGuide.id},lang=${lang})}" data-action="related_guide_open"
+               th:attr="data-guide=${featuredGuide.id}" th:text="${zh?featuredGuide.titleZh:featuredGuide.titleEn}"></a>
+        </div>
         <h3 th:text="${zh?'每晚双人房预算（人民币）':'Budget per double room per night (CNY)'}"></h3>
         <dl class="hotel-cost">
             <div th:each="tier:${#numbers.sequence(0,2)}">
@@ -157,18 +216,19 @@
                 <dd th:text="${'¥'+city.hotel(tier)}"></dd>
             </div>
         </dl>
-        <small th:text="${(zh?'编辑估算日期 ':'Planning estimates · ')+city.modified+(zh?'。交通按单程，住宿按间，另加每日餐饮与市内交通约每人 ¥':' · Transport is one way. Add about ¥')+city.budget+(zh?'。不含门票与城际车票，节假日和实际报价可能有较大差异。':' per person daily for food and local rides. Sights and intercity tickets extra. Check live fares and holiday rates.')}"></small>
+        <small th:text="${(zh?'编辑估算日期 ':'Planning estimates · ')+city.modifiedDisplay(lang)+(zh?'。交通按单程，住宿按间，另加每日餐饮与市内交通约每人 ¥':' · Transport is one way. Add about ¥')+city.budget+(zh?'。不含门票与城际车票，节假日和实际报价可能有较大差异。':' per person daily for food and local rides. Sights and intercity tickets extra. Check live fares and holiday rates.')}"></small>
     </section>
     <div class="city-lower">
         <section id="trip">
             <h2 th:text="${zh?name+city.days+'日游建议':city.days+' days in '+name}"></h2>
             <p th:text="${copy.arrival}"></p>
             <ol class="city-stops">
-                <li th:each="stop,i : ${city.stops}">
+                <li th:each="stop,i : ${city.stops}" th:id="${'sight-'+i.count}">
                     <small th:text="${i.count>city.days?(zh?'可选':'Optional'):(zh?'第'+i.count+'天':'Day '+i.count)}"></small>
                     <h3 th:text="${zh?stop.nameZh:stop.name}"></h3>
                     <span th:unless="${zh}" lang="zh" th:text="${stop.nameZh}"></span>
                     <button type="button" class="copy-place" hidden th:attr="data-place=${stop.nameZh}" th:text="${zh?'复制地名':'Copy Chinese name'}"></button>
+                    <button type="button" class="plan-secondary" hidden data-save="place" th:attr="data-id=${city.slug},data-stop=${i.count},data-name=${stop.name},data-local=${stop.nameZh}"></button>
                     <p th:text="${zh?stop.planZh:stop.planEn}"></p>
                     <p class="stop-tip" th:text="${zh?stop.zh:stop.en}"></p>
                 </li>
@@ -177,7 +237,7 @@
                 <h2 th:text="${zh?'出发前核对':'Before you go'}"></h2>
                 <p th:text="${copy.note}"></p>
                 <a class="text-link" th:href="${city.source}" th:text="${copy.sourceName+' ↗'}"></a>
-                <small th:text="${(zh?'内容更新 ':'Updated ')+city.modified}"></small>
+                <small th:text="${(zh?'内容更新 ':'Updated ')+city.modifiedDisplay(lang)}"></small>
             </div>
         </section>
         <aside id="local">
@@ -214,7 +274,7 @@
         <h2 th:text="${zh?'与'+name+'串联的路线':'Trips through '+name}"></h2>
         <div th:replace="~{common/trip :: routes}"></div>
     </section>
-    <nav class="city-jumps">
+    <nav class="city-jumps" th:aria-label="${zh?'相关指南与工具':'Related guides and tools'}">
         <a th:href="${selected==true} ? @{/cities(lang=${lang},country=${code})}+'#visa-map' : @{/cities(lang=${lang})}+'#visa-map'" th:text="${zh?'护照地图':'Visa map'}"></a>
         <a th:href="${selected==true} ? @{/cities(lang=${lang},country=${code})}+'#routes' : @{/cities(lang=${lang})}+'#routes'" th:text="${zh?'跨城路线':'Rail itineraries'}"></a>
         <a th:href="@{/articles/cash-mobile-payment-china-foreign-tourist(lang=${lang})}" th:text="${zh?'支付指南':'Payments'}"></a>
@@ -230,6 +290,7 @@
         <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license">CC0</a>
     </small>
 </main>
+<nav th:replace="~{common/share :: mobileBar}"></nav>
 <div th:replace="~{common/footer :: footer}"></div>
 </body>
 </html>

@@ -2,8 +2,9 @@
 <html th:lang="${lang}" xmlns:th="http://www.thymeleaf.org">
 <head>
 <meta charset="UTF-8">
-<title th:text="${lang=='en' ? countrySeoTitleEn : countrySeoTitleZh}">China Visa Guide</title>
-<meta name="description" th:content="${lang=='en' ? countrySeoDescEn : countrySeoDescZh}">
+<th:block th:replace="~{common/share :: metadata(
+    ${lang=='en' ? countrySeoTitleEn : countrySeoTitleZh},
+    ${lang=='en' ? countrySeoDescEn : countrySeoDescZh})}"></th:block>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="index,follow">
 <script type="application/ld+json" th:utext="${structuredData}"></script>
@@ -57,12 +58,14 @@ body[data-page-kind="country"] .hero{text-align:left}
            th:text="${localGuide.labels.heading}"></a>
     </p>
     <h2 th:text="${lang=='en'?'Check my trip to China':'检查我的来华行程'}"></h2>
-    <p class="intro" th:text="${lang=='en'?'Check the basic requirements for your trip. Immigration authorities make the final entry decision.':'核对你的行程是否符合入境基础条件。最终入境以边检决定为准。'}"></p>
+    <p class="intro" th:if="${selectedEntryMode=='auto'}" th:text="${countryDecisionAnswer}"></p>
+    <p class="intro" th:text="${lang=='en'?'Border officials make the final entry decision.':'最终入境以边检决定为准。'}"></p>
     <p class="help">
         <span th:text="${(lang=='en'?'Passport nationality: ':'护照国籍：') + (lang=='en'?detailCountry.name:detailCountry.nameZh)}"></span>
         <a th:href="@{/(lang=${lang})}+'#trip-start-title'" th:text="${lang=='en'?'Change nationality':'更换国籍'}"></a>
     </p>
     <p class="help"><a th:href="@{/cities(lang=${lang},country=${code})}+'#routes'" data-action="itinerary_list" th:text="${lang=='en'?'Visiting several cities? Compare routes with this passport →':'打算去多个城市？用此护照比较跨城路线 →'}"></a></p>
+    <button type="button" id="edit-check" class="plan-secondary" hidden aria-controls="trip-form" th:text="${lang=='en'?'Edit trip details':'修改行程信息'}"></button>
     <form id="trip-form" hidden>
         <fieldset class="trip-kind">
             <legend th:text="${lang=='en'?'What are your travel plans?':'你的行程是哪一种？'}"></legend>
@@ -191,7 +194,7 @@ body[data-page-kind="country"] .hero{text-align:left}
                 <span th:text="${lang=='en'?'I will enter and exit through open Hainan ports and stay within Hainan for my entire visit to mainland China.':'我会从海南开放口岸进出，且在中国大陆期间全程只在海南省内活动。'}"></span></label>
             <button id="return-to-general" type="button" class="checker-link" th:text="${lang=='en'?'Check general entry instead':'返回一般入境核对'}"></button>
         </div>
-        <button class="check-btn" id="check-btn" type="submit" hidden th:text="${lang=='en'?'Check my trip':'检查我的行程'}"></button>
+        <button class="check-btn" id="check-btn" type="submit" hidden th:text="${lang=='en'?'Check if I qualify':'核对我的入境条件'}"></button>
     </form>
     <noscript><p th:text="${lang=='en'?'Enable JavaScript to check your trip, or review the policies below.':'启用 JavaScript 后可使用查询器，也可查看下方政策详情。'}"></p></noscript>
     <div class="result" id="check-result" aria-live="polite"></div>
@@ -201,7 +204,7 @@ body[data-page-kind="country"] .hero{text-align:left}
     <div th:replace="~{common/stay :: planner(${code})}"></div>
 </section>
 <section class="box" id="stay-calculator" th:if="${calculatorAvailable}">
-    <h2 th:text="${lang=='en'?'Calculate my latest departure date':'计算最晚离境日'}"></h2>
+    <h2 th:text="${lang=='en'?'When do I need to leave China?':'计算最晚离境日'}"></h2>
     <p class="intro" th:text="${lang=='en'?'Calculate the last day if you qualify for this nationality’s unilateral 30-day waiver and are granted the full stay on entry.':'适用于持本页国籍的普通护照、符合单方面30天免签条件，且入境时获准按完整期限停留的情况。'}"></p>
     <form id="deadline-form" hidden>
         <div class="field"><label for="deadline-entry-date" th:text="${lang=='en'?'Planned entry date (China time)':'计划入境日期（中国时间）'}"></label>
@@ -243,6 +246,6 @@ body[data-page-kind="country"] .hero{text-align:left}
 <section class="box"><p class="source"><strong th:text="${lang=='en'?'Official verification':'官方核验'}"></strong><br><a href="https://en.nia.gov.cn/" rel="noopener noreferrer" target="_blank">China National Immigration Administration (NIA)</a><br><span th:text="${lang=='en'?'Policy information can change. Recheck the official source before travel. Check the dated source for each route.':'政策可能变化，出行前请再次核对官方信息。各路径请查阅对应核验日期和来源。'}"></span></p></section>
 </div><div th:replace="~{common/footer :: footer}"></div>
 <script th:inline="javascript">window.ChinaVisaPage={code:/*[[${code}]]*/"",lang:/*[[${lang}]]*/"en",selectedEntryMode:/*[[${selectedEntryMode}]]*/"",longTransitListed:/*[[${availableTypes.contains('transit')}]]*/false};</script>
-<script th:src="@{/js/eligibility.js(v='20261226b')}"></script>
+<script defer th:src="@{/js/eligibility.js(v='20261226e')}"></script>
 </body>
 </html>

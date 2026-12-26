@@ -2,8 +2,9 @@
 <html xmlns:th="http://www.thymeleaf.org" th:lang="${lang}">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title th:text="${lang=='en'?'About ChinaVisaMap | Policy Sources & Verification':'关于 ChinaVisaMap｜政策来源与核验方法'}"></title>
-<meta name="description" th:content="${lang=='en'?'Understand our official sources, policy screening limits, update dates and how to report a correction.':'了解本站官方来源、政策筛查边界、更新日期及纠错方式。'}">
+<th:block th:replace="~{common/share :: metadata(
+    ${lang=='en'?'About ChinaVisaMap | Policy Sources & Verification':'关于 ChinaVisaMap｜政策来源与核验方法'},
+    ${lang=='en'?'Understand our official sources, policy screening limits, update dates and how to report a correction.':'了解本站官方来源、政策筛查边界、更新日期及纠错方式。'})}"></th:block>
 <link rel="canonical" th:href="${canonicalUrl}"><link rel="alternate" hreflang="en" th:href="${hreflang['en']}"><link rel="alternate" hreflang="zh" th:href="${hreflang['zh']}"><link rel="alternate" hreflang="x-default" th:href="${hreflang['x-default']}">
 <link rel="stylesheet" href="/css/index.css?v=20261226c"><link rel="stylesheet" href="/css/footer.css?20260906">
 <div th:replace="~{common/ga :: google-analytics}"></div>

@@ -2,8 +2,9 @@
 <html th:lang="${lang}" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title th:text="${(lang == 'en' ? 'China Travel & Visa-Free Guides' : '来华旅行与免签指南') + (page>1 ? (lang=='en'?' | Page ':'｜第')+page+(lang=='en'?'':'页') : '')}"></title>
-    <meta name="description" th:content="${lang == 'en' ? 'Practical travel articles for visitors to China: visa-free rules, mobile apps, local customs, border-inspection pitfalls and real-world travel advice.' : '面向来华外籍游客实用旅行文章库：免签政策、手机APP使用、本地风俗文化、出入境避坑、出行实操建议'}">
+    <th:block th:replace="~{common/share :: metadata(
+        ${(lang == 'en' ? 'China Travel & Visa-Free Guides' : '来华旅行与免签指南') + (page>1 ? (lang=='en'?' | Page ':'｜第')+page+(lang=='en'?'':'页') : '')},
+        ${lang == 'en' ? 'Practical travel articles for visitors to China: visa-free rules, mobile apps, local customs, border-inspection pitfalls and real-world travel advice.' : '面向来华外籍游客实用旅行文章库：免签政策、手机APP使用、本地风俗文化、出入境避坑、出行实操建议'})}"></th:block>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots"
           th:content="${noIndex ? 'noindex,follow' : 'index,follow'}">
@@ -24,113 +25,110 @@
           th:href="${hreflang['x-default']}">
     <link rel="stylesheet" href="/css/index.css?v=20261226c">
     <link rel="stylesheet" href="/css/footer.css?20260905">
-    <link rel="stylesheet" href="/css/art-list.css?v=20261226b">
+    <link rel="stylesheet" href="/css/art-list.css?v=20261226f">
     <div th:replace="~{common/ga :: google-analytics}"></div>
     <th:block th:replace="~{common/header :: styles}"></th:block>
+    <script defer src="/js/guides.js?v=1"></script>
 </head>
 <body data-page-kind="articles">
 <div th:replace="~{common/header :: site-header}"></div>
-<div class="container" id="main-content" tabindex="-1" role="main">
-    <div class="breadcrumb-wrap">
-        <div class="breadcrumb">
-            <a th:href="@{/(lang=${lang})}" th:text="${lang == 'en' ? 'Home' : '首页'}"></a>
-            <span class="sep">/</span>
-            <span class="current" th:text="${lang == 'en' ? 'Travel Guides' : '旅行指南'}"></span>
+<main class="container guide-hub" id="main-content" tabindex="-1" th:with="zh=${lang=='zh'}">
+    <div class="hub-heading">
+        <div>
+            <h1 th:text="${zh?'来华旅行指南':'China travel guides'}"></h1>
+            <p th:text="${zh?'查入境要求、机场接驳、火车票和在华生活。':'Plan your arrival, get around and handle everyday essentials.'}"></p>
         </div>
-    </div>
-    <div class="hero" style="padding:24px 0 12px;">
-        <h1 th:text="${lang == 'en' ? 'China Travel Guides' : '来华旅行指南'}"></h1>
-        <p th:text="${lang == 'en' ? 'Find answers about visas, border checks, transport, payments and daily life in China.' : '查询来华签证、边检、交通、支付和日常生活实用信息。'}"></p>
-    </div>
-
-    <!-- 搜索表单，保留category隐藏域 -->
-    <form method="get" class="search-box" style="margin:24px 0 12px;">
-        <input type="hidden" name="lang" th:value="${lang}">
-        <input type="hidden" name="category" th:value="${category}">
-        <input type="text" name="keyword" class="search-input"
-               th:placeholder="${lang == 'en' ? 'Search article titles and text…' : '搜索文章标题与正文…'}"
-               th:attr="aria-label=${lang == 'en' ? 'Search article titles and text' : '搜索文章标题与正文'}"
-               th:value="${keyword}">
-        <button class="search-btn" th:text="${lang == 'en' ? 'Search' : '搜索'}"></button>
-    </form>
-
-    <!-- =========分类标签栏========= -->
-    <div class="category-tags-wrap">
-        <a class="cat-tag" th:classappend="${category == null ? 'active' : ''}"
-           th:href="@{/articles(lang=${lang},keyword=${keyword})}">
-            <span th:text="${lang == 'en' ? 'All' : '全部'}"></span>
+        <a class="map-link" th:href="@{/cities(lang=${lang})}+'#visa-map'" data-action="city_map_view">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17m6-14v17"/></svg>
+            <span th:text="${zh?'城市地图':'City map'}"></span>
         </a>
-        <th:block th:each="cat : ${allCategories}">
-            <a class="cat-tag"
-               th:classappend="${cat.id == category ? 'active' : ''}"
-               th:href="@{/articles(lang=${lang},keyword=${keyword},category=${cat.id})}">
-                [[${lang == 'en' ? cat.en : cat.zh}]]
+    </div>
+    <form id="guide-search" role="search" method="get" th:action="@{/articles}">
+        <input type="hidden" name="lang" th:value="${lang}">
+        <input th:if="${size!=10}" type="hidden" name="size" th:value="${size}">
+        <label class="guide-key">
+            <svg width="19" height="19" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+            <input type="search" name="keyword" maxlength="120" th:value="${keyword}"
+                   th:aria-label="${zh?'搜索标题、内容、城市或机场代码':'Search text, city or airport code'}"
+                   th:placeholder="${zh?'城市、机场或问题':'City, airport or topic'}">
+        </label>
+        <select name="category" th:aria-label="${zh?'按主题筛选':'Filter by topic'}">
+            <option value="" th:text="${zh?'全部主题':'All topics'}"></option>
+            <option th:each="cat:${allCategories}" th:selected="${cat.id==category}" th:value="${cat.id}" th:text="${zh?cat.zh:cat.en}"></option>
+        </select>
+        <select name="city" th:aria-label="${zh?'按城市筛选':'Filter by city'}">
+            <option value="" th:text="${zh?'全部城市':'All cities'}"></option>
+            <option th:each="c:${guideCities}" th:selected="${c.slug==cityFilter}" th:value="${c.slug}" th:text="${c.display(lang)}"></option>
+        </select>
+        <button type="submit" th:text="${zh?'搜索':'Search'}"></button>
+    </form>
+    <nav class="shortcuts" th:if="${featured}" th:aria-label="${zh?'常用指南':'Popular tasks'}">
+        <a th:href="@{/articles/calculate-visafree-stay-days-china(lang=${lang})}" th:text="${zh?'计算停留天数':'Count my days'}"></a>
+        <a th:href="@{/articles/china-visafree-multiple-entry-rules(lang=${lang})}" th:text="${zh?'再次入境':'Re-entry'}"></a>
+        <a th:href="@{/articles/pre-departure-checklist-china-visafree(lang=${lang})}" th:text="${zh?'行前清单':'Trip checklist'}"></a>
+    </nav>
+    <aside class="found-places" th:if="${!foundCities.isEmpty() and page==1}">
+        <h2 th:text="${zh?'城市与行程':'City guides &amp; itineraries'}"></h2>
+        <div>
+            <a th:each="c:${foundCities}" th:href="@{/city/{slug}(slug=${c.slug},lang=${lang})}" data-action="city_open" th:attr="data-city=${c.slug}">
+                <img th:src="|/cities/${c.slug}-card.webp|" width="52" height="40" alt="">
+                <strong th:text="${c.display(lang)+' →'}"></strong>
             </a>
-        </th:block>
-    </div>
-
-    <!-- 当前筛选提示 -->
-    <div th:if="${category != null || keyword != null}" style="margin-bottom:16px;font-size:14px;color:#555;">
-        <span th:if="${keyword != null and keyword != ''}" th:text="${(lang=='en' ? 'Keyword: ' : '关键词：') + keyword}"></span>
-        <span th:if="${category != null and keyword != null}"> | </span>
-        <span th:if="${category != null}" th:text="${(lang=='en' ? 'Category: ' : '分类：') + categoryLabel}"></span>
-        <a th:href="@{/articles(lang=${lang})}" style="margin-left:8px;color:#047453;" th:text="${lang=='en'?'Clear filters':'清除筛选'}"></a>
-    </div>
-
-    <div th:if="${articlePageList.isEmpty()}">
-        <p style="text-align:center;color:#666;font-size:16px;margin:50px 0;"
-           th:text="${lang == 'en' ? 'No matching articles found. Try changing keyword or category filter.' : '没有找到匹配文章，请更换关键词或者分类筛选条件'}"></p>
-    </div>
-
-    <div class="list-container">
-        <div th:each="art : ${articlePageList}" class="card article-card">
-            <a th:href="@{/articles/{id}(id=${art.id}, lang=${lang})}" style="display:block;">
-                <div style="font-size:14px;color:#04634c;margin-bottom:4px;">
-                    <span th:text="${lang == 'en' ? art.categoryEn : art.categoryZh}"></span>
-                </div>
-                <h2 th:text="${lang=='en' ? art.titleEn : art.titleZh}"></h2>
-                <div class="article-date" th:text="${art['displayPublishDate']}"></div>
-                <p style="color:#4B5563;font-size:15px;line-height:1.7;" th:text="${lang=='en' ? art.summaryEn : art.summaryZh}"></p>
-            </a>
+            <a th:each="p:${foundRoutes}" th:href="@{/routes/{slug}(slug=${p.slug},lang=${lang})}" data-action="itinerary_open"
+               th:attr="data-route=${p.slug}" th:text="${p.title(lang)}"></a>
         </div>
+    </aside>
+    <a th:if="${category!=null and !articlePageList.isEmpty()}" class="topic-link"
+       th:href="@{/articles(lang=${lang},category=${category})}" th:text="${zh?'查看主题下全部文章 · '+categoryLabel:'Browse topic · '+categoryLabel}"></a>
+    <div class="guide-results" id="guides">
+        <h2 th:text="${filtered?(zh?'筛选结果':'Matching guides'):(zh?'全部指南':'All guides')}"></h2>
+        <span th:if="${!articlePageList.isEmpty()}" th:text="${zh?rangeStart+'–'+rangeEnd+' / '+total+' 篇':rangeStart+'–'+rangeEnd+' of '+total}"></span>
+        <a th:if="${filtered}" th:href="@{/articles(lang=${lang})}" th:text="${zh?'清除筛选':'Clear filters'}"></a>
     </div>
-
-    <!-- 分页：每一个链接带上 keyword + category，筛选状态翻页保留 -->
-    <div class="pagination-wrap" th:if="${totalPages > 1}">
-        <a th:if="${page > 1}" class="pagination-item"
-           th:href="@{/articles(lang=${lang},keyword=${keyword},category=${category},page=1,size=${size})}"
-           th:text="${lang=='en'?'First':'首页'}"></a>
-        <span th:unless="${page > 1}" class="pagination-item disabled" th:text="${lang=='en'?'First':'首页'}"></span>
-
-        <a th:if="${page >1}" class="pagination-item"
-           th:href="@{/articles(lang=${lang},keyword=${keyword},category=${category},page=${page-1},size=${size})}"
-           th:text="${lang=='en'?'Prev':'上一页'}"></a>
-        <span th:unless="${page >1}" class="pagination-item disabled" th:text="${lang=='en'?'Prev':'上一页'}"></span>
-
-        <th:block th:with="startPage=${page - 2},endPage=${page +2}">
-            <span th:if="${startPage >2}" class="pagination-ellipsis">…</span>
-            <th:block th:each="i : ${#numbers.sequence(1,totalPages)}">
-                <span th:if="${i >= startPage and i <= endPage}">
-                    <a th:if="${i != page}" class="pagination-item"
-                       th:href="@{/articles(lang=${lang},keyword=${keyword},category=${category},page=${i},size=${size})}"
-                       th:text="${i}"></a>
-                    <span th:if="${i == page}" class="pagination-item active" th:text="${i}"></span>
-                </span>
+    <div class="empty-results" th:if="${articlePageList.isEmpty()}">
+        <p th:text="${outOfRangePage?(zh?'此页已超出范围。':'This page is beyond the last guide.'):(zh?'没有匹配的文章，试试城市名、机场代码或其他主题。':'No guides match these filters. Try a city, airport code or another topic.')}"></p>
+        <a th:if="${outOfRangePage}" th:href="@{/articles(lang=${lang},keyword=${keyword},category=${category},city=${cityFilter},size=${size})}" th:text="${zh?'回第 1 页':'Go to page 1'}"></a>
+        <a th:unless="${outOfRangePage}" th:href="@{/cities(lang=${lang})}" th:text="${zh?'查看所有城市 →':'Browse all cities →'}"></a>
+    </div>
+    <div class="list-container">
+        <article th:each="art,idx:${articlePageList}" class="article-card" th:id="|read-${art.id}|"
+                 th:with="place=${art.citySlugs.isEmpty()?null:cityDirectory[art.citySlugs[0]]}">
+            <a th:href="@{/articles/{id}(id=${art.id},lang=${lang})}" data-action="guide_open" th:attr="data-guide=${art.id}">
+                <div class="card-intro">
+                    <div class="guide-category" th:text="${zh?art.categoryZh:art.categoryEn}"></div>
+                    <h2 th:text="${zh?art.titleZh:art.titleEn}"></h2>
+                </div>
+                <img th:if="${place!=null and art.categoryId=='city-transport'}" th:src="|/cities/${place.slug}-card.webp|"
+                     th:alt="${place.cover.alt(lang)}" width="140" height="100" th:loading="${idx.index<2?'eager':'lazy'}">
+                <p th:text="${zh?art.summaryZh:art.summaryEn}"></p>
+                <div class="reading-info">
+                    <time th:datetime="${art.dateModified}" th:text="${(zh?'更新于 ':'Updated ')+(zh?art.displayModifiedDateZh:art.displayModifiedDateEn)}"></time>
+                    <span th:text="${zh?art.minutesZh+' 分钟':art.minutesEn+' min read'}"></span>
+                    <b aria-hidden="true">→</b>
+                </div>
+            </a>
+        </article>
+    </div>
+    <nav class="pagination-wrap" th:if="${totalPages>1 and !outOfRangePage}" th:aria-label="${zh?'指南分页':'Guide pages'}">
+        <a th:if="${prevPageUrl != null}" class="pagination-item" rel="prev"
+           th:href="${prevPageUrl}"
+           th:text="${zh?'‹ 上一页':'‹ Previous'}"></a>
+        <span th:unless="${prevPageUrl != null}" class="pagination-item disabled" aria-disabled="true" th:text="${zh?'‹ 上一页':'‹ Previous'}"></span>
+        <span class="mobile-page" aria-current="page" th:text="${page+' / '+totalPages}"></span>
+        <div class="number-pages">
+            <th:block th:each="item:${pagerItems}">
+                <span th:if="${item.gapBefore}" aria-hidden="true">…</span>
+                <a th:if="${!item.current}" class="pagination-item" th:href="${item.url}"
+                   th:aria-label="${zh?'第 '+item.number+' 页':'Page '+item.number}" th:text="${item.number}"></a>
+                <span th:if="${item.current}" class="pagination-item active" aria-current="page" th:text="${item.number}"></span>
             </th:block>
-            <span th:if="${endPage < (totalPages -1)}" class="pagination-ellipsis">…</span>
-        </th:block>
-
-        <a th:if="${page < totalPages}" class="pagination-item"
-           th:href="@{/articles(lang=${lang},keyword=${keyword},category=${category},page=${page+1},size=${size})}"
-           th:text="${lang=='en'?'Next':'下一页'}"></a>
-        <span th:unless="${page < totalPages}" class="pagination-item disabled" th:text="${lang=='en'?'Next':'下一页'}"></span>
-
-        <a th:if="${page < totalPages}" class="pagination-item"
-           th:href="@{/articles(lang=${lang},keyword=${keyword},category=${category},page=${totalPages},size=${size})}"
-           th:text="${lang=='en'?'Last':'尾页'}"></a>
-        <span th:unless="${page < totalPages}" class="pagination-item disabled" th:text="${lang=='en'?'Last':'尾页'}"></span>
-    </div>
-</div>
+        </div>
+        <a th:if="${nextPageUrl != null}" class="pagination-item" rel="next"
+           th:href="${nextPageUrl}"
+           th:text="${zh?'下一页 ›':'Next ›'}"></a>
+        <span th:unless="${nextPageUrl != null}" class="pagination-item disabled" aria-disabled="true" th:text="${zh?'下一页 ›':'Next ›'}"></span>
+    </nav>
+</main>
 <div th:replace="~{common/footer :: footer}"></div>
 </body>
 </html>

@@ -4,13 +4,13 @@
 <body data-page-kind="cities">
 <header th:replace="~{common/header :: site-header}"></header>
 <main id="main-content" class="container city-page" tabindex="-1" th:with="zh=${lang=='zh'}">
-    <nav class="crumb"><a th:href="@{/(lang=${lang})}" th:text="${zh?'首页':'Home'}"></a> / <span th:text="${zh?'城市指南':'City guides'}"></span></nav>
+    <nav class="crumb" th:aria-label="${zh?'面包屑导航':'Breadcrumb'}"><a th:href="@{/(lang=${lang})}" th:text="${zh?'首页':'Home'}"></a> / <span th:text="${zh?'城市指南':'City guides'}"></span></nav>
     <div class="city-heading">
         <div><h1 th:text="${zh?'下一站，去哪里？':'Where in China next?'}"></h1>
             <p th:text="${zh?'按兴趣挑选目的地，查入境条件，安排住处、吃喝和游玩路线。':'Pick a city, check entry rules and plan where to go, eat and stay.'}"></p>
         </div>
     </div>
-    <nav class="city-jumps">
+    <nav class="city-jumps" th:aria-label="${zh?'城市页快捷链接':'City page shortcuts'}">
         <a href="#visa-map" th:text="${zh?'按护照看地图 ↓':'Visa map by passport ↓'}"></a>
         <a href="#city-search-heading" th:text="${zh?'浏览城市 ↓':'Browse cities ↓'}"></a>
         <a href="#routes" th:text="${zh?'跨城路线 ↓':'Multi-city trips ↓'}"></a>

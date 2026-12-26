@@ -24,6 +24,9 @@
         const a = add(result, 'a', label);
         a.href = url;
         a.dataset.action = action;
+        if (action==='checker_open' || url.includes('/articles/')) window.ChinaTrip?.forward(a,{
+            entryDate:el('plan-entry').value,departureDate:el('plan-exit').value
+        });
     }
     function update() {
         revision++;
@@ -134,6 +137,10 @@
             const reply = await response.json();
             if (active !== req) return;
             render(reply);
+            if (['calculated','estimate'].includes(reply.status)) window.ChinaShare?.result(result,'date_result');
+            if (!(reply.overBy > 0)) {
+                window.ChinaTrip?.next(result,{code:country.value,route:mode(),data:payload,status:reply.status});
+            }
             result.focus({preventScroll:true});
             result.scrollIntoView({block:'start'});
             track('date_calculation_result',reply);
@@ -154,5 +161,17 @@
     form.querySelectorAll('.stay-js').forEach(label => label.hidden = false);
     el('plan-entry').disabled = false;
     button.textContent = t('Calculate my stay','计算停留期限');
+    function applyDates(data) {
+        if (!data?.entryDate) return;
+        el('plan-entry').value=data.entryDate;
+        el('plan-exit').value=data.departureDate || '';
+        confirm.checked=false;
+        update();
+    }
+    window.ChinaTrip?.applyDates(form,applyDates);
+    if (location.hash!=='#eligibility-checker') applyDates(window.ChinaTrip?.incoming);
+    window.addEventListener('trip-continue',e=>{
+        if (e.detail.hash==='#stay-calculator') applyDates(e.detail.data);
+    });
     update();
 })();

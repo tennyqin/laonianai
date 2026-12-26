@@ -2,8 +2,9 @@
 <html th:lang="${lang}" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title th:text="${lang == 'en' ? article.titleEn : article.titleZh}"></title>
-    <meta name="description" th:content="${lang == 'en' ? article.summaryEn : article.summaryZh}">
+    <th:block th:replace="~{common/share :: metadata(
+        ${lang == 'en' ? article.titleEn : article.titleZh},
+        ${lang == 'en' ? article.summaryEn : article.summaryZh})}"></th:block>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script type="application/ld+json" th:utext="${structuredData}"></script>
     <meta name="robots" content="index,follow">
@@ -12,113 +13,105 @@
     <link rel="alternate" hreflang="zh" th:href="${hreflang['zh']}">
     <link rel="alternate" hreflang="x-default" th:href="${hreflang['x-default']}">
     <link rel="stylesheet" href="/css/index.css?v=20261226c">
-    <link rel="stylesheet" href="/css/country-detail.css?v=20261226b">
     <link rel="stylesheet" href="/css/footer.css?20260905">
-    <link rel="stylesheet" href="/css/art-detail.css?v=20261226b">
+    <link rel="stylesheet" href="/css/art-detail.css?v=20261226g">
     <link rel="stylesheet" href="/css/stay.css?v=20261226b" th:if="${article['id']=='calculate-visafree-stay-days-china' or article['id']=='china-visafree-multiple-entry-rules'}">
     <div th:replace="~{common/ga :: google-analytics}"></div>
-<style>.related-article-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card .related-article{display:block;border:1px solid #e5e7eb;border-radius:12px;padding:14px;text-decoration:none;color:#1f2937;background:#fbfdfc}.related-article strong{display:block;line-height:1.5;margin-bottom:5px}.related-article small{display:block;color:#64748b;line-height:1.5}@media(max-width:640px){.related-article-list{grid-template-columns:1fr}}</style>
     <th:block th:replace="~{common/header :: styles}"></th:block>
+    <script defer src="/js/guides.js?v=1"></script>
 </head>
 <body data-page-kind="article" th:attr="data-content-id=${article.id}">
 <div th:replace="~{common/header :: site-header}"></div>
-<div class="container" id="main-content" tabindex="-1" role="main">
-    <div class="breadcrumb-wrap">
-        <div class="breadcrumb">
-            <a th:href="@{/(lang=${lang})}" th:text="${lang == 'en' ? 'Home' : '首页'}"></a>
-            <span class="sep">/</span>
-            <a th:href="@{/articles(lang=${lang})}" th:text="${lang == 'en' ? 'Travel Guides' : '旅行指南'}"></a>
-            <th:block th:if="${(lang == 'en' ? article.categoryEn : article.categoryZh) != null and !#strings.isEmpty(lang == 'en' ? article.categoryEn : article.categoryZh)}">
-                <span class="sep">/</span>
-                <a th:href="@{/articles(lang=${lang},category=${lang == 'en' ? article.categoryEn : article.categoryZh})}"
-                   th:text="${lang == 'en' ? article.categoryEn : article.categoryZh}"></a>
-            </th:block>
-            <span class="sep">/</span>
-            <span class="current" th:text="${lang=='en' ? article.titleEn : article.titleZh}"></span>
-        </div>
-    </div>
-    <div class="card">
-        <h1 class="title" th:text="${lang=='en' ? article.titleEn : article.titleZh}"></h1>
-        <div class="article-meta">
-            <span th:text="${lang == 'en' ? 'Published: ' : '发布时间：'}"></span>
-            <span th:text="${article['displayPublishDate']}"></span>
-            <th:block th:if="${article['displayModifiedDate'] != null and !#strings.isEmpty(article['displayModifiedDate'])}">
-                <span style="margin-left:10px;" th:text="${lang == 'en' ? 'Updated: ' : '更新：'}"></span>
-                <span th:text="${article['displayModifiedDate']}"></span>
-            </th:block>
-        </div>
-        <p class="article-lead" th:if="${article['leadEn'] != null and article['leadZh'] != null}"
-           th:text="${lang == 'en' ? article['leadEn'] : article['leadZh']}"></p>
-        <aside id="article-trip-tool" class="article-task" th:if="${article['id']=='calculate-visafree-stay-days-china' or article['id']=='china-visafree-multiple-entry-rules'}" aria-labelledby="plan-title">
-            <strong id="plan-title" th:text="${lang=='en'?'Calculate your stay and check your departure':'计算停留期限并核对离境日'}"></strong>
-            <div th:replace="~{common/stay :: planner(null)}"></div>
-        </aside>
-        <aside id="article-trip-tool" class="article-task" th:if="${articleToolIntent!='none' and !(article['id']=='calculate-visafree-stay-days-china' or article['id']=='china-visafree-multiple-entry-rules')}" aria-label="Trip tools">
-            <strong th:text="${articleToolIntent=='dates'?(lang=='en'?'Calculate your latest departure date':'计算最晚离境日'):(articleToolIntent=='transit24'?(lang=='en'?'Check your actual connection':'检查你的实际中转行程'):(lang=='en'?'Check how these rules apply to your trip':'检查这些规则是否适用于你的行程'))}"></strong>
-            <p th:text="${lang=='en'?'Your passport, dates and route matter. A general guide cannot confirm your individual entry permission.':'护照、日期与行程决定适用路径；通用文章不能确认个人入境许可。'}"></p>
-            <a th:if="${articleToolIntent=='transit24'}" th:href="@{/transit-check(lang=${lang})}" data-action="article_tool_open" th:text="${lang=='en'?'Check a connection up to 24 hours →':'检查不超过24小时的中转 →'}"></a>
-            <a th:if="${articleToolIntent!='transit24' and articleCheckerUrl!=null}" class="article-primary-tool" th:href="${articleCheckerUrl}" data-action="article_tool_open" th:attr="data-country-code=${articlePrimaryCountryCode},data-route=${articleCheckerRoute}" th:text="${articleToolIntent=='dates'?(lang=='en'?'Calculate my departure date →':'计算我的离境日期 →'):(lang=='en'?'Check my trip →':'检查我的行程 →')}"></a>
-            <th:block th:if="${articleToolIntent!='transit24' and articleCheckerUrl==null}">
-                <div th:replace="~{common/nationality-picker :: picker('article-country-form', 'article-passport-country', ${articleToolIntent=='dates'?'dates':'country'}, 'article_tool_open')}"></div>
-                <small th:if="${articleToolIntent=='dates'}" th:text="${lang=='en'?'Date calculation supports the verified unilateral 30-day rule. Other routes need their own agreement or transit checks.':'日期计算支持已核验的单方面30天规则；互免和过境须分别核对，不能套用同一计时规则。'}"></small>
-            </th:block>
-            <a th:href="@{/about(lang=${lang})}" th:text="${lang=='en'?'How we verify policy information':'我们如何核验政策'}"></a>
-        </aside>
-        <style>.article-task{margin:18px 0;padding:18px;border:1px solid #a7f3d0;border-radius:12px;background:#f0fdf4;line-height:1.7;scroll-margin-top:90px}.article-task a{display:inline-block;margin:5px 20px 5px 0;color:#047857;font-weight:700;min-height:30px}.article-task a.article-primary-tool{display:block;width:fit-content;max-width:100%;box-sizing:border-box;padding:11px 16px;border-radius:9px;background:#047857;color:#fff;text-decoration:none}.article-task p{margin:8px 0}</style>
-        <div class="article-content" th:utext="${lang == 'en' ? article.contentEn : article.contentZh}"></div>
-    </div>
-    <th:block th:with="plans=${@cityGuideService.routesForArticle(article['id'])},zh=${lang=='zh'}">
-        <section class="card" th:if="${!plans.isEmpty() or article['id']=='asean-guilin-six-day-group-visa-free'}">
-            <h2 th:text="${zh?'按目的地规划行程':'Plan your trip by destination'}"></h2>
-            <div class="related-article-list">
-                <a th:each="plan:${plans}" class="related-article" data-action="itinerary_open" th:attr="data-route=${plan.slug}"
-                   th:href="@{/routes/{slug}(slug=${plan.slug},lang=${lang})}">
-                    <strong th:text="${plan.title(lang)}"></strong>
-                    <small th:text="${plan.copy(lang).question}"></small>
-                </a>
-                <a th:if="${article['id']=='asean-guilin-six-day-group-visa-free'}" class="related-article"
-                   th:href="@{/city/guilin(lang=${lang})}" data-action="city_open" data-city="guilin">
-                    <strong th:text="${zh?'桂林与阳朔':'Guilin and Yangshuo'}"></strong>
-                    <small th:text="${zh?'核对入境方式、两江机场接驳与漓江游船码头。':'Check entry options, transfers from KWL and Li River cruise piers.'}"></small>
-                </a>
-                <a class="related-article" th:href="@{/cities(lang=${lang})}+'#visa-map'" data-action="city_map_view">
-                    <strong th:text="${zh?'按护照看城市地图':'Visa map by passport'}"></strong>
-                    <small th:text="${zh?'比较各城市可查的免签路径和允许过境范围。':'Compare city entry options and permitted transit areas.'}"></small>
-                </a>
+<main class="container guide-reader" id="main-content" tabindex="-1"
+      th:with="zh=${lang=='zh'},dates=${article.id=='calculate-visafree-stay-days-china' or article.id=='china-visafree-multiple-entry-rules'}">
+    <nav class="breadcrumb" th:aria-label="${zh?'页面路径':'Breadcrumb'}">
+        <a th:href="@{/articles(lang=${lang})}" data-return-guides th:text="${zh?'旅行指南':'Travel guides'}"></a>
+        <span aria-hidden="true">/</span>
+        <a th:href="@{/articles(lang=${lang},category=${article.categoryId})}" th:text="${zh?article.categoryZh:article.categoryEn}"></a>
+    </nav>
+    <article class="guide-paper">
+        <h1 th:text="${zh?article.titleZh:article.titleEn}"></h1>
+        <div class="reader-info">
+            <div class="article-meta">
+                <time th:datetime="${article.dateModified}" th:text="${(zh?'更新于 ':'Updated ')+(zh?article.displayModifiedDateZh:article.displayModifiedDateEn)}"></time>
+                <span th:text="${zh?article.minutesZh+' 分钟阅读':article.minutesEn+' min read'}"></span>
             </div>
+            <div class="guide-actions">
+                <button type="button" class="plan-secondary" data-save="article" hidden
+                        th:attr="data-id=${article.id},data-name=${article.titleEn},data-local=${article.titleZh}"></button>
+                <button th:replace="~{common/share :: action('article_title',${zh?'分享':'Share'})}"></button>
+            </div>
+        </div>
+        <section class="guide-answer">
+            <h2 th:text="${zh?'简明回答':'Quick answer'}"></h2>
+            <p class="article-lead" th:text="${zh?article.leadZh:article.leadEn}"></p>
         </section>
-    </th:block>
-    <div class="card" th:if="${relatedCountryNames != null and !relatedCountryNames.isEmpty()}">
-        <h3 th:text="${lang == 'en' ? 'Visa policy guides for this article' : '本文相关的国家签证指南'}" style="margin: 4px 4px 12px 4px;"></h3>
+        <details th:if="${dates}" th:open="${article.id=='calculate-visafree-stay-days-china'}" class="article-task" id="article-trip-tool">
+            <summary th:text="${zh?'按护照和日期核对停留期限':'Check my stay and departure date'}"></summary>
+            <div th:replace="~{common/stay :: planner(null)}"></div>
+        </details>
+        <aside class="article-task" id="article-trip-tool" th:if="${!dates and articleToolIntent!='none' and (articleToolIntent=='transit24' or articleCheckerUrl!=null)}">
+            <a th:if="${articleToolIntent=='transit24'}" class="article-primary-tool" th:href="@{/transit-check(lang=${lang})}"
+               data-action="article_tool_open" th:text="${zh?'检查 24 小时内中转 →':'Check a connection up to 24 hours →'}"></a>
+            <a th:unless="${articleToolIntent=='transit24'}" th:href="${articleCheckerUrl}" class="article-primary-tool" data-action="article_tool_open"
+               th:attr="data-country-code=${articlePrimaryCountryCode},data-route=${articleCheckerRoute}"
+               th:text="${articleToolIntent=='dates'?(zh?'计算离境日期 →':'Calculate my departure date →'):(zh?'核对我的行程 →':'Check my trip →')}"></a>
+        </aside>
+        <details class="article-task" id="article-trip-tool"
+                 th:if="${!dates and articleToolIntent!='none' and articleToolIntent!='transit24' and articleCheckerUrl==null}">
+            <summary th:text="${zh?'按护照核对入境条件':'Check entry rules for my passport'}"></summary>
+            <div th:replace="~{common/nationality-picker :: picker('article-country-form','article-passport-country',${articleToolIntent=='dates'?'dates':'country'},'article_tool_open')}"></div>
+        </details>
+        <figure th:if="${coverCity!=null}" class="guide-photo">
+            <img th:src="|/cities/${coverCity.slug}.webp|" width="1152" height="640" th:alt="${coverCity.cover.alt(lang)}">
+            <figcaption><span th:text="${coverCity.cover.alt(lang)}"></span>
+                <a th:href="${coverCity.cover.source}" th:text="${(zh?'摄影 ':'Photo by ')+coverCity.cover.author}"></a>
+            </figcaption>
+        </figure>
+        <div class="article-content" th:utext="${zh?article.contentZh:article.contentEn}"></div>
+        <div class="guide-credits">
+            <time th:datetime="${article.publishAt}" th:text="${(zh?'发布于 ':'Published ')+(zh?article.displayPublishDateZh:article.displayPublishDateEn)}"></time>
+            <a th:href="@{/about(lang=${lang})}" th:text="${zh?'内容核验方式':'How we check our guides'}"></a>
+        </div>
+        <p class="guide-source-note" th:if="${article.sourceNoteEn != null and !#strings.isEmpty(article.sourceNoteEn)}">
+            <strong th:text="${zh?'编辑说明：':'Editorial note:'}"></strong>
+            <span th:text="${zh?article.sourceNoteZh:article.sourceNoteEn}"></span>
+        </p>
+    </article>
+    <aside th:replace="~{common/share :: articleEnd}"></aside>
+    <section class="guide-next" th:with="plans=${@cityGuideService.routesForArticle(article.id)}"
+             th:if="${dates or !articleCities.isEmpty() or !@cityGuideService.routesForArticle(article.id).isEmpty()}">
+        <h2 th:text="${zh?'继续规划行程':'Plan your next stop'}"></h2>
         <div class="related-article-list">
-            <a class="related-article" th:each="entry:${relatedCountryNames}" th:href="@{/country/{code}(code=${entry.key},lang=${lang})}">
-                <strong th:text="${entry.value}"></strong>
-                <small th:text="${lang == 'en' ? 'Open the country decision guide and check the current entry routes.' : '进入国家决策页，查看当前适用的入境路径。'}"></small>
+            <a th:if="${dates}" class="related-article" th:href="@{/(lang=${lang})}+'#home-itineraries'" data-action="itinerary_list"
+               th:text="${zh?'按停留天数选择路线 →':'Find a route for your dates →'}"></a>
+            <a th:each="plan:${plans}" class="related-article" th:if="${!#strings.contains((zh?article.contentZh:article.contentEn),'/routes/'+plan.slug+'?')}"
+               th:href="@{/routes/{slug}(slug=${plan.slug},lang=${lang})}" data-action="itinerary_open" th:attr="data-route=${plan.slug}">
+                <strong th:text="${plan.title(lang)}"></strong>
+                <small th:text="${plan.copy(lang).question}"></small>
             </a>
         </div>
-    </div>
-    <div class="card" th:if="${relatedArticles != null and !relatedArticles.isEmpty()}">
-        <div class="alert-block expiry-block" style="padding:10px 14px;margin:-20px -20px 18px -20px;border-radius:12px 12px 0 0;font-size:13px;overflow:hidden;box-sizing:border-box;">
-            <span th:text="${lang == 'en' ? 'Practical articles related to this topic' : '与本文主题相关的实用文章'}"></span>
+        <div class="destination-links">
+            <a th:each="c:${articleCities}" th:href="@{/city/{slug}(slug=${c.slug},lang=${lang})}"
+               data-action="city_open" th:attr="data-city=${c.slug}" th:text="${c.display(lang)+(zh?'攻略':' guide')}"></a>
+            <a th:href="@{/cities(lang=${lang})}+'#visa-map'" data-action="city_map_view" th:text="${zh?'城市免签地图 →':'Visa map by passport →'}"></a>
         </div>
-        <h3 th:text="${lang == 'en' ? 'Recommended Reads' : '推荐阅读'}" style="margin: 4px 4px 12px 4px;"></h3>
+    </section>
+    <section class="guide-next" th:if="${relatedArticles!=null and !relatedArticles.isEmpty()}">
+        <h2 th:text="${zh?'接下来你可能想了解':'Related questions'}"></h2>
         <div class="related-article-list">
-            <a class="related-article" th:each="art:${relatedArticles}" th:href="@{/articles/{id}(id=${art['id']},lang=${lang})}">
-                <strong th:text="${lang == 'en' ? art['titleEn'] : art['titleZh']}"></strong>
-                <small th:text="${lang == 'en' ? art['summaryEn'] : art['summaryZh']}"></small>
-            </a>
+            <a class="related-article" data-action="related_guide_open" th:each="art:${relatedArticles}" th:attr="data-guide=${art.id}"
+               th:href="@{/articles/{id}(id=${art.id},lang=${lang})}" th:text="${zh?art.titleZh:art.titleEn}"></a>
         </div>
-    </div>
-    <div class="card related-links-block">
-        <h3 th:text="${lang == 'en' ? 'Related links' : '相关跳转'}"></h3>
-        <div class="doc-item">
-            <a th:href="@{/articles(lang=${lang})}" th:text="${lang == 'en' ? '← Back to all articles' : '← 返回全部旅行指南'}"></a>
-        </div>
-        <div class="doc-item">
-            <a th:href="@{/(lang=${lang})}" th:text="${lang == 'en' ? '← Return home page' : '← 返回网站首页'}"></a>
-        </div>
-    </div>
-</div>
+    </section>
+    <details class="country-links" th:if="${relatedCountryNames!=null and !relatedCountryNames.isEmpty()}">
+        <summary th:text="${zh?'相关护照的入境要求':'Entry rules for passports in this guide'}"></summary>
+        <div class="destination-links"><a th:each="entry:${relatedCountryNames}" th:href="@{/country/{code}(code=${entry.key},lang=${lang})}"
+            data-action="article_country_open" th:attr="data-country-code=${entry.key}" th:text="${entry.value}"></a></div>
+    </details>
+    <a class="back-guides" data-return-guides th:href="@{/articles(lang=${lang})}" th:text="${zh?'← 返回旅行指南':'← Back to travel guides'}"></a>
+</main>
+<nav th:replace="~{common/share :: mobileBar}"></nav>
 <div th:replace="~{common/footer :: footer}"></div>
 </body>
 </html>

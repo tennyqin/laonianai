@@ -3,23 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title th:text="${copy.title}">ChinaVisaMap</title>
-  <meta name="description" th:content="${copy.description}">
+  <th:block th:replace="~{common/share :: metadata(
+      ${copy.title},
+      ${copy.description})}"></th:block>
   <link rel="canonical" th:href="${canonical}">
   <link rel="alternate" th:each="link : ${alternates}" th:hreflang="${link.key}" th:href="${link.value}">
-  <meta property="og:type" content="website">
-  <meta property="og:title" th:content="${copy.title}">
-  <meta property="og:description" th:content="${copy.description}">
-  <meta property="og:url" th:content="${canonical}">
   <link rel="stylesheet" th:href="@{/css/country-guide.css(v='20261226c')}">
   <th:block th:replace="~{common/ga :: google-analytics}"></th:block>
-  <script defer th:src="@{/js/country-guide.js(v='20261226b')}"></script>
+  <script defer th:src="@{/js/country-guide.js(v='20261226e')}"></script>
   <link rel="icon" href="/brand.svg" type="image/svg+xml">
 </head>
 <body data-page-kind="country_guide" th:attr="data-country-code=${guide.code}">
   <header class="guide-header">
     <div class="guide-width header-row">
       <a class="guide-brand" href="/"><img src="/brand.svg" width="34" height="36" alt=""><span>China<em>Visa</em>Map</span></a>
+      <th:block th:replace="~{common/share :: control}"></th:block>
       <nav th:aria-label="${copy.nav}" class="header-links">
         <a href="#checker" data-action="country_guide_checker_open" th:text="${copy.jump}"></a>
         <a href="#official-sources" th:text="${copy.sourcesJump}"></a>
