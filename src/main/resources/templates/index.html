@@ -27,7 +27,10 @@
         <section class="trip-start" aria-labelledby="trip-start-title">
             <picture class="home-scenery">
                 <source media="(max-width:760px)" srcset="/cities/zhangjiajie-card.webp">
-                <img src="/cities/zhangjiajie.webp" width="1152" height="640" alt="" fetchpriority="high">
+                <img src="/cities/zhangjiajie.webp"
+                     srcset="/cities/zhangjiajie-card.webp 576w, /cities/zhangjiajie-768.webp 768w, /cities/zhangjiajie-960.webp 960w, /cities/zhangjiajie-1024.webp 1024w, /cities/zhangjiajie.webp 1152w"
+                     sizes="(max-width: 760px) 100vw, 65vw"
+                     width="1152" height="640" alt="" fetchpriority="high">
             </picture>
             <div class="home-wrap">
                 <div class="verification">

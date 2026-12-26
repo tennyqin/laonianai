@@ -24,7 +24,9 @@ public class CanonicalHostFilter extends OncePerRequestFilter {
         }
         String query = request.getQueryString();
         response.setStatus(308);
-        response.setHeader("Location", "https://chinavisamap.com" + request.getRequestURI()
+        String path = request.getRequestURI();
+        if (path.length() > 1 && path.endsWith("/")) path = path.substring(0, path.length() - 1);
+        response.setHeader("Location", "https://chinavisamap.com" + path
                 + (query == null ? "" : "?" + query));
     }
 }
