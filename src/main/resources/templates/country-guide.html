@@ -8,9 +8,11 @@
       ${copy.description})}"></th:block>
   <link rel="canonical" th:href="${canonical}">
   <link rel="alternate" th:each="link : ${alternates}" th:hreflang="${link.key}" th:href="${link.value}">
-  <link rel="stylesheet" th:href="@{/css/country-guide.css(v='20261226c')}">
+  <script type="application/ld+json" th:utext="${structuredData}"></script>
+  <link rel="stylesheet" th:href="@{/css/country-guide.css(v='20261227a')}">
+  <noscript><style>#country-guide-form { display:none!important }</style></noscript>
   <th:block th:replace="~{common/ga :: google-analytics}"></th:block>
-  <script defer th:src="@{/js/country-guide.js(v='20261226e')}"></script>
+  <script defer th:src="@{/js/country-guide.js(v='20261227a')}"></script>
   <link rel="icon" href="/brand.svg" type="image/svg+xml">
 </head>
 <body data-page-kind="country_guide" th:attr="data-country-code=${guide.code}">
@@ -21,6 +23,8 @@
       <nav th:aria-label="${copy.nav}" class="header-links">
         <a href="#checker" data-action="country_guide_checker_open" th:text="${copy.jump}"></a>
         <a href="#official-sources" th:text="${copy.sourcesJump}"></a>
+        <a th:href="@{${legacyPath}(lang='en')}" lang="en" hreflang="en">English</a>
+        <a th:href="@{${legacyPath}(lang='zh')}" lang="zh" hreflang="zh">中文</a>
       </nav>
     </div>
   </header>
@@ -39,7 +43,7 @@
         <h2 th:text="${copy.toolTitle}"></h2>
         <p class="helper" th:text="${copy.toolIntro}"></p>
         <noscript><p th:text="${copy.noScript}"></p></noscript>
-        <form id="country-guide-form" hidden th:attr="data-check-url=${guide.path + '/check'},data-retry=${copy.retry},data-loading=${copy.loading}">
+        <form id="country-guide-form" th:attr="data-check-url=${guide.path + '/check'},data-retry=${copy.retry},data-loading=${copy.loading}">
           <div class="field-grid">
             <label class="field"><span th:text="${copy.passport}"></span>
               <select name="passport">

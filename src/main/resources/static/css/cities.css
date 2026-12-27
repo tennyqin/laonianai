@@ -14,7 +14,7 @@
 .city-jumps{margin:12px 0 22px;gap:10px 20px;font-size:15px}
 .city-jumps a{padding:6px 0}
 .city-search,.city-entry label{font-size:14px;font-weight:650}
-.city-search input,.city-form select{display:block;padding:12px;border-radius:9px;border:1px solid #91aaa2;font-family:inherit;font-size:16px;background:#fff;min-width:0;width:100%;color:#16342e}
+.city-search input,.city-form select{display:block;padding:12px;border-radius:9px;border:1px solid #6b857c;font-family:inherit;font-size:16px;background:#fff;min-width:0;width:100%;color:#16342e}
 .city-search{min-width:min(100%,284px)}
 .city-search input{margin-top:5px}
 .city-filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 20px}
@@ -188,7 +188,7 @@
 .itinerary h2{margin-top:6px}
 .journey-grid label,.journey-stops legend{font-size:15px;font-weight:650}
 .journey-grid label{display:flex;flex-direction:column;justify-content:space-between;gap:6px;min-width:0}
-.journey-grid select,.journey-grid input{box-sizing:border-box;width:100%;min-width:0;min-height:46px;padding:10px;font:inherit;font-weight:400;font-size:16px;border:1px solid #9ebbb0;color:#16352d;border-radius:9px;background:white}
+.journey-grid select,.journey-grid input{box-sizing:border-box;width:100%;min-width:0;min-height:46px;padding:10px;font:inherit;font-weight:400;font-size:16px;border:1px solid #6b857c;color:#16352d;border-radius:9px;background:white}
 .journey-grid small{align-self:center}
 .journey-stops{padding:10px 14px;border:1px solid #c8dfd4;border-radius:12px;min-width:0}
 .stop-list{display:grid;gap:7px;grid-template-columns:repeat(auto-fit,minmax(min(100%,143px),1fr));margin:8px 0}

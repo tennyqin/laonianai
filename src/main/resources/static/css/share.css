@@ -104,7 +104,7 @@ html:has(#share-sheet[open]) { overflow:hidden }
 #share-sheet .share-extra + #share-notice { margin-top:4px }
 .share-action[hidden],.article-share[hidden],.travel-bar,.travel-bar [hidden] { display:none!important }
 .guide-actions,.share-result,.article-share-intro,.article-share-options { display:flex; align-items:center; flex-wrap:wrap; gap:10px }
-.guide-actions { margin:8px 0 14px }
+.guide-actions { margin:8px 0 14px; min-height:44px }
 .share-result { margin:14px 0 6px; border-top:1px solid #587c692e; padding-top:12px; gap:8px;
     font-size:15px; line-height:1.45; font-weight:600; color:#264b41 }
 button.share-action,.article-share-options button,.travel-bar :is(a,button) {

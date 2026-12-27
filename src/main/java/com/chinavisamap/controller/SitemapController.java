@@ -92,6 +92,15 @@ public class SitemapController {
                 addMultilingualUrl(xml, emittedUrls, "/articles/" + id, "article", articleLastMod(article));
             }
         }
+        // The article hub spreads over several indexable pages. Include those
+        // self-canonical pages instead of leaving them discoverable only by links.
+        int articlePageSize = 10;
+        int articlePages = (articles.size() + articlePageSize - 1) / articlePageSize;
+        for (int page = 2; page <= articlePages; page++) {
+            Map<String, String> alternates = seo.articleListHreflang(page);
+            addUrl(xml, emittedUrls, alternates.get("en"), alternates, articlesModified);
+            addUrl(xml, emittedUrls, alternates.get("zh"), alternates, articlesModified);
+        }
         addMultilingualUrl(xml, emittedUrls, "/visa-guide", "visa-guide", siteMetadataService.pageLastModified("/visa-guide"));
         addMultilingualUrl(xml, emittedUrls, "/about", "about", siteMetadataService.pageLastModified("/about"));
 

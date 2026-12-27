@@ -35,5 +35,4 @@
     field.addEventListener('input',filter);
     box.querySelector('button').addEventListener('click',()=>{field.value='';filter();field.focus();});
     filter();
-    box.hidden=false;
 })();

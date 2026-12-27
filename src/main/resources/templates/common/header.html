@@ -3,7 +3,7 @@
 <head>
     <th:block th:fragment="styles">
         <link rel="icon" href="/brand.svg" type="image/svg+xml">
-        <link rel="stylesheet" href="/css/site.css?v=20261226c">
+        <link rel="stylesheet" href="/css/site.css?v=20261227a">
         <noscript><style>
             @media(max-width:1000px) {
                 .site-header { position:static }
@@ -11,11 +11,13 @@
                 .site-nav-toggle { display:none }
                 .site-nav { display:flex; position:static; width:100%; order:3; box-shadow:none; max-height:none }
             }
+            /* JS-only tools stay out of the way when JavaScript is disabled. */
+            #open-plan, #short-connection, #port-search, #trip-form, #deadline-form { display:none!important }
         </style></noscript>
         <script src="/js/navigation.js?v=20261226e" defer></script>
         <link rel="stylesheet" href="/css/plan.css?v=1">
-        <link rel="stylesheet" href="/css/nationality-picker.css?v=1">
-        <script defer src="/js/plan.js?v=2"></script>
+        <link rel="stylesheet" href="/css/nationality-picker.css?v=20261227a">
+        <script defer src="/js/plan.js?v=20261227a"></script>
         <script defer src="/js/continue-trip.js?v=2"></script>
         <script defer src="/js/nationality-picker.js?v=1"></script>
     </th:block>
@@ -80,10 +82,27 @@
         var _hmt = _hmt || [];
         (function() {
           if (!['chinavisamap.com','www.chinavisamap.com'].includes(location.hostname)) return;
-          var hm = document.createElement("script");
-          hm.src = "https://hm.baidu.com/hm.js?86625237d467824600272e800e0fb950";
-          var s = document.getElementsByTagName("script")[0];
-          s.parentNode.insertBefore(hm, s);
+          var started = false;
+          function loadBaidu() {
+            if (started) return;
+            started = true;
+            var hm = document.createElement("script");
+            hm.async = true;
+            hm.src = "https://hm.baidu.com/hm.js?86625237d467824600272e800e0fb950";
+            var s = document.getElementsByTagName("script")[0];
+            s.parentNode.insertBefore(hm, s);
+          }
+          function scheduleBaidu() {
+            if (typeof window.requestIdleCallback === 'function') {
+              window.requestIdleCallback(loadBaidu, { timeout: 2000 });
+            } else if (typeof window.setTimeout === 'function') {
+              window.setTimeout(loadBaidu, 800);
+            } else {
+              loadBaidu();
+            }
+          }
+          if (document.readyState === 'complete') scheduleBaidu();
+          else window.addEventListener('load', scheduleBaidu, { once: true });
         })();
     </script>
 </header>

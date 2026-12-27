@@ -47,7 +47,7 @@ body[data-page-kind="home"] { background:#fff; color:var(--ink) }
 #country-start-form label { grid-column:1/-1; font-size:15px; font-weight:650 }
 #main-content #country-start-form :is(select,.country-picker__input,button) { width:100%; min-width:0; min-height:56px; border-radius:11px; font-size:16px }
 #country-start-form :is(select,.country-picker__input) {
-    color:#233e38; border:1px solid #9eb9af; padding:12px 38px 12px 48px;
+    color:#233e38; border:1px solid #6b857c; padding:12px 38px 12px 48px;
     background-color:#fff; cursor:pointer; appearance:none;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2354726a' stroke-width='1.8'%3E%3Crect x='4' y='2' width='16' height='20' rx='2'/%3E%3Ccircle cx='12' cy='10' r='4.5'/%3E%3Cpath d='M7.5 10h9M12 5.5q-4 4.5 0 9 4-4.5 0-9ZM9 18h6'/%3E%3C/svg%3E"),
                      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2346655d' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");

@@ -111,7 +111,7 @@ body :is(.search-btn,.check-btn,.pd-cta,.stay-plan .stay-submit,.article-task a.
 }
 body :is(.search-btn,.check-btn,.pd-cta,.stay-plan .stay-submit,.article-task a.article-primary-tool):hover { background-color:var(--brand-hover) }
 body :is(.field,.trip-grid,.journey-grid,.search-box,.stay-plan,.city-page) :is(select,input:not([type=checkbox],[type=radio],[type=hidden])) {
-    border-color:#97b4ab; border-radius:10px; min-height:46px; font-size:16px; color:var(--ink);
+    border-color:#6b857c; border-radius:10px; min-height:46px; font-size:16px; color:var(--ink);
 }
 body :is(.pd-nav a,.cat-tag,.city-filters button,.pagination-item) { display:inline-flex; align-items:center; min-height:42px }
 body :is(.pd-kicker,.eyebrow,.city-kicker) { color:var(--brand); font-size:14px; font-weight:650; text-transform:none; letter-spacing:.01em }

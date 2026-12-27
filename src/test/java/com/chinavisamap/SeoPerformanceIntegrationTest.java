@@ -6,6 +6,8 @@ import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMock
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 
 import java.net.URI;
 import java.nio.charset.StandardCharsets;
@@ -27,6 +29,7 @@ class SeoPerformanceIntegrationTest {
             "public, max-age=60, s-maxage=600, stale-while-revalidate=86400";
 
     @Autowired MockMvc mvc;
+    @Autowired ObjectMapper objectMapper;
 
     @Test void publicCanonicalPagesAdvertiseShortLivedSharedCaching() throws Exception {
         for (String path : Arrays.asList(
@@ -107,5 +110,70 @@ class SeoPerformanceIntegrationTest {
                 .andExpect(header().string("Location", "https://chinavisamap.com/country/us?lang=en"));
         mvc.perform(get("/")).andExpect(status().isOk());
         mvc.perform(get("/api/eligibility/au/")).andExpect(status().is4xxClientError());
+    }
+
+    @Test void analyticsSdkAndPrimaryFormsDoNotWaitForJavaScriptToAppear() throws Exception {
+        String home = mvc.perform(get("/?lang=en")).andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString(StandardCharsets.UTF_8);
+        assertTrue(home.contains("function scheduleSdk()"));
+        assertTrue(home.contains("function scheduleBaidu()"));
+        assertTrue(home.contains("requestIdleCallback"));
+        assertTrue(home.contains("addEventListener('load', scheduleSdk, { once: true })"));
+        assertFalse(home.contains("id=\"open-plan\" type=\"button\" hidden"));
+        mvc.perform(get("/brand-512.png")).andExpect(status().isOk());
+
+        assertTrue(mvc.perform(get("/transit-check").param("lang", "en"))
+                .andReturn().getResponse().getContentAsString(StandardCharsets.UTF_8)
+                .contains("<form id=\"short-connection\"><div class=\"trip-grid\">"));
+        assertTrue(mvc.perform(get("/transit-ports").param("lang", "en"))
+                .andReturn().getResponse().getContentAsString(StandardCharsets.UTF_8)
+                .contains("<div id=\"port-search\">"));
+        String country = mvc.perform(get("/country/us").param("lang", "en"))
+                .andReturn().getResponse().getContentAsString(StandardCharsets.UTF_8);
+        assertTrue(country.contains("<form id=\"trip-form\">"));
+        assertFalse(country.contains("id=\"trip-form\" hidden"));
+        String guide = mvc.perform(get("/ja/china-visa/japan"))
+                .andReturn().getResponse().getContentAsString(StandardCharsets.UTF_8);
+        assertTrue(guide.contains("<form id=\"country-guide-form\""));
+        assertFalse(guide.contains("id=\"country-guide-form\" hidden"));
+    }
+
+    @Test void articleAndLocalizedGuideStructuredDataAreComplete() throws Exception {
+        MvcResult articlePage = mvc.perform(get("/articles/hotel-booking-proof-china-visafree").param("lang", "en"))
+                .andExpect(status().isOk()).andReturn();
+        JsonNode graph = objectMapper.readTree(String.valueOf(
+                articlePage.getModelAndView().getModel().get("structuredData"))).path("@graph");
+        JsonNode article = null;
+        JsonNode breadcrumb = null;
+        for (JsonNode node : graph) {
+            if ("Article".equals(node.path("@type").asText())) article = node;
+            if ("BreadcrumbList".equals(node.path("@type").asText())) breadcrumb = node;
+        }
+        assertNotNull(article);
+        assertEquals("https://chinavisamap.com/share-cover.jpg", article.path("image").asText());
+        assertEquals("https://chinavisamap.com/brand-512.png", article.path("publisher").path("logo").path("url").asText());
+        assertEquals(512, article.path("publisher").path("logo").path("width").asInt());
+        assertEquals(512, article.path("publisher").path("logo").path("height").asInt());
+        assertNotNull(breadcrumb);
+        assertEquals(3, breadcrumb.path("itemListElement").size());
+
+        MvcResult localizedPage = mvc.perform(get("/ja/china-visa/japan"))
+                .andExpect(status().isOk()).andReturn();
+        JsonNode localizedGraph = objectMapper.readTree(String.valueOf(
+                localizedPage.getModelAndView().getModel().get("structuredData"))).path("@graph");
+        boolean hasWebPage = false;
+        boolean hasLocalizedBreadcrumb = false;
+        for (JsonNode node : localizedGraph) {
+            if ("WebPage".equals(node.path("@type").asText())) {
+                hasWebPage = true;
+                assertEquals("ja", node.path("inLanguage").asText());
+            }
+            if ("BreadcrumbList".equals(node.path("@type").asText())) hasLocalizedBreadcrumb = true;
+        }
+        assertTrue(hasWebPage && hasLocalizedBreadcrumb);
+        String html = localizedPage.getResponse().getContentAsString(StandardCharsets.UTF_8);
+        String header = html.substring(html.indexOf("<header"), html.indexOf("</header>"));
+        assertTrue(header.contains("href=\"/country/jp?lang=en\""));
+        assertTrue(header.contains("href=\"/country/jp?lang=zh\""));
     }
 }

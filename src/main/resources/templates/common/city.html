@@ -9,9 +9,9 @@
     <meta name="robots" th:content="${personalized ? 'noindex,follow' : 'index,follow'}">
     <link rel="canonical" th:href="${canonicalUrl}">
     <link th:each="alt : ${hreflang}" rel="alternate" th:hreflang="${alt.key}" th:href="${alt.value}">
-    <link rel="stylesheet" href="/css/index.css?v=20261226c">
+    <link rel="stylesheet" href="/css/index.css?v=20261227a">
     <link rel="stylesheet" href="/css/footer.css?20260906">
-    <link rel="stylesheet" href="/css/cities.css?v=20261226e">
+    <link rel="stylesheet" href="/css/cities.css?v=20261227a">
     <script type="application/ld+json" th:utext="${structuredData}"></script>
     <th:block th:replace="~{common/ga :: google-analytics}"></th:block>
     <th:block th:replace="~{common/header :: styles}"></th:block>

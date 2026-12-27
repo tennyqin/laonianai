@@ -47,7 +47,7 @@ public class StructuredDataService {
         organization.put("@type", "Organization");
         organization.put("@id", BASE_URL + "/#organization");
         organization.put("name", siteName);
-        organization.put("logo", BASE_URL + "/brand.svg");
+        organization.put("logo", BASE_URL + "/brand-512.png");
         organization.put("url", BASE_URL + "/?lang=" + lang);
         items.add(organization);
 
@@ -203,6 +203,11 @@ public class StructuredDataService {
             List<?> slugs = (List<?>)article.get("citySlugs");
             if (!slugs.isEmpty()) data.put("image", BASE_URL + "/cities/" + slugs.get(0) + ".webp");
         }
+        if (!data.containsKey("image")) {
+            // Most guides do not have a city cover. Keep Article.image complete with
+            // the existing share artwork instead of omitting the recommended field.
+            data.put("image", BASE_URL + "/share-cover.jpg");
+        }
         String category = stringValue(article.get("zh".equals(lang) ? "categoryZh" : "categoryEn"));
         if (!isBlank(category)) data.put("articleSection", category);
         Object tags = article.get("zh".equals(lang) ? "tagsZh" : "tagsEn");
@@ -216,12 +221,59 @@ public class StructuredDataService {
         publisher.put("@type", "Organization");
         publisher.put("name", "ChinaVisaMap");
         publisher.put("url", BASE_URL);
+        Map<String, Object> logo = new LinkedHashMap<>();
+        logo.put("@type", "ImageObject");
+        logo.put("url", BASE_URL + "/brand-512.png");
+        logo.put("width", 512);
+        logo.put("height", 512);
+        publisher.put("logo", logo);
         data.put("publisher", publisher);
         Map<String, Object> mainEntity = new LinkedHashMap<>();
         mainEntity.put("@type", "WebPage");
         mainEntity.put("@id", canonicalUrl);
         data.put("mainEntityOfPage", mainEntity);
-        return toJson(data);
+
+        Map<String, Object> breadcrumb = new LinkedHashMap<>();
+        breadcrumb.put("@type", "BreadcrumbList");
+        List<Map<String, Object>> trail = new ArrayList<>();
+        boolean zh = "zh".equals(lang);
+        trail.add(breadcrumbItem(1, zh ? "首页" : "Home", BASE_URL + "/?lang=" + lang));
+        trail.add(breadcrumbItem(2, zh ? "旅行指南" : "Travel guides", BASE_URL + "/articles?lang=" + lang));
+        trail.add(breadcrumbItem(3, title, canonicalUrl));
+        breadcrumb.put("itemListElement", trail);
+
+        Map<String, Object> graph = new LinkedHashMap<>();
+        graph.put("@context", "https://schema.org");
+        graph.put("@graph", Arrays.asList(data, breadcrumb));
+        return toJson(graph);
+    }
+
+    /**
+     * Minimal page schema for the Japanese, Korean and Thai country guides.
+     * They use a separate template and previously had no structured data.
+     */
+    public String buildCountryGuide(String lang, String title, String description,
+                                    String canonicalUrl, String modified) {
+        Map<String, Object> page = new LinkedHashMap<>();
+        page.put("@type", "WebPage");
+        page.put("@id", canonicalUrl);
+        page.put("url", canonicalUrl);
+        page.put("name", title);
+        page.put("description", description);
+        page.put("inLanguage", lang);
+        if (!isBlank(modified)) page.put("dateModified", modified);
+
+        Map<String, Object> breadcrumb = new LinkedHashMap<>();
+        breadcrumb.put("@type", "BreadcrumbList");
+        List<Map<String, Object>> items = new ArrayList<>();
+        items.add(breadcrumbItem(1, "ChinaVisaMap", BASE_URL + "/"));
+        items.add(breadcrumbItem(2, title, canonicalUrl));
+        breadcrumb.put("itemListElement", items);
+
+        Map<String, Object> graph = new LinkedHashMap<>();
+        graph.put("@context", "https://schema.org");
+        graph.put("@graph", Arrays.asList(page, breadcrumb));
+        return toJson(graph);
     }
 
     public String buildVisaGuide(String lang, String title, String description, String canonicalUrl) {

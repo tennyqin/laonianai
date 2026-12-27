@@ -1,11 +1,12 @@
 .nationality-picker {display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:14px 0}
 .nationality-picker label {font-weight:650}
-.nationality-picker select {flex:1;min-width:170px;max-width:100%;padding:12px;background:#fff;border:1px solid #94a3b8;border-radius:8px;font:inherit;font-size:16px;box-sizing:border-box}
+.nationality-picker select {flex:1;min-width:170px;max-width:100%;padding:12px;background:#fff;border:1px solid #6b857c;border-radius:8px;font:inherit;font-size:16px;box-sizing:border-box}
 .nationality-picker > button {min-height:46px;white-space:normal}
 .country-picker {position:relative;flex:1;min-width:170px;max-width:100%}
-.country-picker__input {width:100%;min-width:0;min-height:46px;margin:0;padding:11px 40px 11px 12px;border:1px solid #94a3b8;border-radius:8px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2346655d' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center/18px 18px;color:var(--ink);font:inherit;font-size:16px;line-height:1.3;box-sizing:border-box;appearance:none;-webkit-appearance:none}
+.country-picker__input {width:100%;min-width:0;min-height:46px;margin:0;padding:11px 40px 11px 12px;border:1px solid #6b857c;border-radius:8px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2346655d' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center/18px 18px;color:var(--ink);font:inherit;font-size:16px;line-height:1.3;box-sizing:border-box;appearance:none;-webkit-appearance:none}
 .country-picker__input::placeholder {color:#60736c;opacity:1}
-.country-picker__input:focus {border-color:#0b8060;outline:2px solid #0b806066;outline-offset:2px}
+.country-picker__input:focus {border-color:#0b8060}
+.country-picker__input:focus-visible {outline:3px solid #196ca7;outline-offset:2px}
 .country-picker__input[aria-invalid=true] {border-color:#b42318}
 .country-picker__list {position:absolute;z-index:60;top:calc(100% + 6px);left:0;right:0;max-height:min(360px,55vh);overflow-y:auto;overscroll-behavior:contain;margin:0;padding:6px;background:#fff;border:1px solid #9eb9af;border-radius:12px;box-shadow:0 16px 36px #16362b2b;box-sizing:border-box}
 .country-picker__list[hidden] {display:none!important}

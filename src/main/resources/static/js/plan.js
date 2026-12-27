@@ -220,7 +220,6 @@
         barPlan.hidden=false;
         barPlan.onclick=()=>{track('mobile_plan_open','checklist');open();};
     }
-    trigger.hidden=false;
     trigger.onclick=open;
     el('close-plan').onclick=()=>dialog.close();
     dialog.addEventListener('click',event=>{

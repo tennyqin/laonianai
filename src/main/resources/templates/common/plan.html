@@ -2,7 +2,7 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <body>
 <th:block th:fragment="planner">
-    <button id="open-plan" type="button" hidden aria-haspopup="dialog" aria-controls="my-plan"
+    <button id="open-plan" type="button" aria-haspopup="dialog" aria-controls="my-plan"
             th:aria-label="${zh?'我的中国行程':'My China trip'}" th:title="${zh?'我的中国行程':'My China trip'}">
         <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1Z"/></svg>
         <span th:text="${zh?'行程':'My trip'}"></span>

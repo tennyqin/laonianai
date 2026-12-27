@@ -110,10 +110,28 @@
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', trackFaqs, {once:true});
     else trackFaqs();
-    var sdk = document.createElement('script');
-    sdk.async = true;
-    sdk.src = 'https://www.googletagmanager.com/gtag/js?id=G-829K3T2NNP';
-    document.head.appendChild(sdk);
+    // Keep gtag queueing and event capture active, but load the 188 KB SDK only
+    // after the page is usable. Commands queued before it arrives are replayed
+    // by gtag.js when it is inserted.
+    function loadSdk() {
+        if (window.__cvmGaSdkRequested) return;
+        window.__cvmGaSdkRequested = true;
+        var sdk = document.createElement('script');
+        sdk.async = true;
+        sdk.src = 'https://www.googletagmanager.com/gtag/js?id=G-829K3T2NNP';
+        document.head.appendChild(sdk);
+    }
+    function scheduleSdk() {
+        if (typeof window.requestIdleCallback === 'function') {
+            window.requestIdleCallback(loadSdk, { timeout: 2000 });
+        } else if (typeof window.setTimeout === 'function') {
+            window.setTimeout(loadSdk, 800);
+        } else {
+            loadSdk();
+        }
+    }
+    if (document.readyState === 'complete') scheduleSdk();
+    else window.addEventListener('load', scheduleSdk, { once: true });
 }());
 </script>
 </th:block>

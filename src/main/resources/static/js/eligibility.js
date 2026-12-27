@@ -420,7 +420,6 @@
         window.addEventListener('trip-continue',e=>{
             if (e.detail.hash==='#eligibility-checker') prefill(e.detail.data);
         });
-        tripForm.hidden = false;
     } else {
         var checker = byId('eligibility-checker');
         checker.addEventListener('input', function () {
@@ -430,7 +429,6 @@
             startCheck();
         });
         var shortForm = byId('short-connection');
-        shortForm.hidden = false;
         shortForm.addEventListener('submit', function (event) {
             event.preventDefault();
             startCheck();
@@ -443,7 +441,6 @@
             event.preventDefault();
             submit('deadline');
         });
-        deadlineForm.hidden = false;
     }
 
     var hashTarget = window.location.hash === '#stay-calculator' ? byId('stay-calculator')

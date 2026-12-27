@@ -172,5 +172,4 @@
         }
     });
     syncForm();
-    form.hidden = false;
 })();

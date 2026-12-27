@@ -167,3 +167,35 @@ test('share attribution separates the platform from the button placement', () =>
         assert.doesNotMatch(JSON.stringify(event),/private/);
     }
 });
+
+test('production analytics SDK waits for page load and an idle slot', () => {
+    const listeners = {};
+    const scripts = [];
+    let idle;
+    const document = {
+        currentScript: { getAttribute: () => 'chinavisamap.com,www.chinavisamap.com' },
+        body: { dataset: { pageKind: 'article' } },
+        documentElement: { lang: 'en' },
+        referrer: '',
+        readyState: 'loading',
+        addEventListener: () => {},
+        querySelectorAll: () => [],
+        createElement: () => ({}),
+        head: { appendChild: script => scripts.push(script) }
+    };
+    const sandbox = {
+        document,
+        URL,
+        location: { hostname: 'chinavisamap.com', origin: 'https://chinavisamap.com' },
+        addEventListener: (name, listener) => { listeners[name] = listener; },
+        requestIdleCallback: callback => { idle = callback; }
+    };
+    sandbox.window = sandbox;
+    vm.runInNewContext(source, sandbox);
+    assert.equal(scripts.length, 0);
+    listeners.load();
+    assert.equal(scripts.length, 0);
+    idle();
+    assert.equal(scripts.length, 1);
+    assert.equal(scripts[0].src, 'https://www.googletagmanager.com/gtag/js?id=G-829K3T2NNP');
+});

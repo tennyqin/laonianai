@@ -196,6 +196,11 @@ class PolicyRuleIntegrationTest {
         for(String lang:Arrays.asList("en","zh")){
             assertTrue(locations.contains("https://chinavisamap.com/transit-check?lang="+lang));
             mvc.perform(get("/transit-check").param("lang",lang)).andExpect(status().isOk());
+            for(int page=2;page<=10;page++){
+                assertTrue(locations.contains("https://chinavisamap.com/articles?lang="+lang+"&page="+page),
+                        "Missing indexable article page "+page+" for "+lang);
+            }
+            assertFalse(locations.contains("https://chinavisamap.com/articles?lang="+lang+"&page=11"));
         }
         assertTrue(xml.contains("<lastmod>2026-10-17</lastmod>"));
     }

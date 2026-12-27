@@ -145,6 +145,11 @@ class SiteAuditIntegrationTest {
             assertEquals("2026-12-25", dates.get("https://chinavisamap.com/country/thailand?lang=" + lang));
             assertEquals("2026-12-25", dates.get("https://chinavisamap.com/country/us/transit?lang=" + lang));
         }
+        for (java.util.Map.Entry<String,String> entry : dates.entrySet()) {
+            if (entry.getKey().contains("/country/")) {
+                assertNotEquals("2026-11-01", entry.getValue(), "Country page is using the sitemap fallback date: " + entry.getKey());
+            }
+        }
         assertEquals("2026-12-25", metadata.lastVerified());
     }
 

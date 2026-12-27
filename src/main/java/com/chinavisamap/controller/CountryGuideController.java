@@ -5,6 +5,7 @@ import com.chinavisamap.service.CountryGuideService;
 import com.chinavisamap.service.CountryGuideService.Guide;
 import com.chinavisamap.service.PolicyRuleEngine;
 import com.chinavisamap.service.SeoService;
+import com.chinavisamap.service.StructuredDataService;
 import org.springframework.http.CacheControl;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -29,12 +30,15 @@ public class CountryGuideController {
     private final CountryGuideCheckService checks;
     private final PolicyRuleEngine engine;
     private final SeoService seo;
+    private final StructuredDataService structuredData;
 
-    public CountryGuideController(CountryGuideService guides, CountryGuideCheckService checks, PolicyRuleEngine engine, SeoService seo) {
+    public CountryGuideController(CountryGuideService guides, CountryGuideCheckService checks, PolicyRuleEngine engine,
+                                  SeoService seo, StructuredDataService structuredData) {
         this.guides = guides;
         this.checks = checks;
         this.engine = engine;
         this.seo = seo;
+        this.structuredData = structuredData;
     }
 
     @GetMapping("/{language:ja|ko|th}/china-visa/{country}")
@@ -43,10 +47,13 @@ public class CountryGuideController {
         Map<String, Object> policy = guides.policy(guide);
         String legacy = guides.legacyPath(guide);
         model.addAttribute("guide", guide);
-        model.addAttribute("copy", guides.pageLabels(guide));
+        Map<String, String> copy = guides.pageLabels(guide);
+        model.addAttribute("copy", copy);
         model.addAttribute("faq", guides.pageFaq(guide));
         model.addAttribute("canonical", seo.baseUrl() + guide.getPath());
         model.addAttribute("alternates", seo.hreflang(legacy));
+        model.addAttribute("structuredData", structuredData.buildCountryGuide(language, copy.get("title"),
+                copy.get("description"), seo.baseUrl() + guide.getPath(), guide.getPageModified()));
         model.addAttribute("legacyPath", legacy);
         model.addAttribute("officialSource", policy.get("source"));
         model.addAttribute("transitSource", CountryGuideService.TRANSIT_SOURCE);

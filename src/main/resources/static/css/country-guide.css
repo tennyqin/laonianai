@@ -48,7 +48,7 @@ fieldset { margin: 16px 0 0; padding: 0; min-width: 0; border: 0; }
 .full-field { grid-column: 1 / -1; }
 .field { display: grid; gap: 5px; min-width: 0; font-size: 0.95rem; font-weight: 620; }
 input:not([type="checkbox"], [type="radio"]), select {
-  width: 100%; min-width: 0; min-height: 48px; padding: 8px 11px; border: 1px solid #aabeb5;
+  width: 100%; min-width: 0; min-height: 48px; padding: 8px 11px; border: 1px solid #6b857c;
   border-radius: 8px; background: #fff; color: var(--ink); font-size: 16px; font-weight: 400;
 }
 input[type="date"], input[type="datetime-local"] { display: block; }
