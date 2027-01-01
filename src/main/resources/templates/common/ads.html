@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<!--
+  Google AdSense loader.
+  Include once per public page in <head>. The raw script remains visible to
+  AdSense verification on production hosts, while localhost and preview hosts
+  do not request the ad SDK. Ad placement is controlled by Auto ads in the
+  AdSense account or by adding explicit <ins class="adsbygoogle"> units later.
+-->
+<th:block th:fragment="adsense">
+    <script th:if="${@environment.getProperty('ads.enabled', 'true') == 'true'
+        and (#request.serverName.toLowerCase() == 'chinavisamap.com'
+             or #request.serverName.toLowerCase() == 'www.chinavisamap.com')}"
+            async
+            src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6835427992767268"
+            crossorigin="anonymous"></script>
+</th:block>
+</html>

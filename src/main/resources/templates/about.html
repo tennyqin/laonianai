@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <th:block th:replace="~{common/share :: metadata(
-    ${lang=='en'?'About ChinaVisaMap | Policy Sources & Verification':'关于 ChinaVisaMap｜政策来源与核验方法'},
-    ${lang=='en'?'Understand our official sources, policy screening limits, update dates and how to report a correction.':'了解本站官方来源、政策筛查边界、更新日期及纠错方式。'})}"></th:block>
+    ${lang=='en'?'About ChinaVisaMap | 2027 Policy Sources & Verification':'关于 ChinaVisaMap｜2027年政策来源与核验方法'},
+    ${lang=='en'?'See how we verified China’s 2027 visa-free rules against MFA and NIA sources, what our checker can and cannot confirm, and how to report a correction.':'了解本站如何对照外交部与国家移民管理局来源核验2027年来华免签政策、检查器的边界以及纠错方式。'})}"></th:block>
 <link rel="canonical" th:href="${canonicalUrl}"><link rel="alternate" hreflang="en" th:href="${hreflang['en']}"><link rel="alternate" hreflang="zh" th:href="${hreflang['zh']}"><link rel="alternate" hreflang="x-default" th:href="${hreflang['x-default']}">
     <link rel="stylesheet" href="/css/index.css?v=20261227a"><link rel="stylesheet" href="/css/footer.css?20260906">
 <div th:replace="~{common/ga :: google-analytics}"></div>
@@ -31,10 +31,21 @@
 <p th:text="${lang=='en'?'We screen the recorded nationality, document type, purpose, dates and basic itinerary. A matching result is not permission to enter. Immigration authorities decide admission.':'本站筛查记录中的国籍、证件类型、事由、日期与基础行程。基础条件匹配不等于入境许可，最终准入由主管机关决定。'}"></p>
 <p th:text="${lang=='en'?'For 240-hour transit, compare both ports with the published list and check the permitted area for every stop. Border inspection decides temporary entry, admission and the time allowed.':'核对240小时过境时，可对照公布名单查看入出境口岸和目的地活动范围。请逐站核实，临时入境许可、准入和停留期限由边检决定。'}"></p>
 <p th:text="${lang=='en'?'The stay planner calculates dates for unilateral entry, 240-hour transit and direct Hainan trips. For Malaysia it uses the embassy counting method. For Thailand it conservatively includes both entry and exit dates and reviews the previous 180 days. Confirm actual dates with border inspection. Other agreements require separate verification.':'日期工具可估算单方面免签、240小时过境、直达海南行程的期限。马来西亚按使馆公布的方法计算。泰国暂按首尾两天均计入、回看此前完整180天保守估算，实际计时请向边检核实。其他互免协定须另行确认。'}"></p></section>
+<section id="partner-disclosure"><h2 th:text="${lang=='en'?'Partner links and commissions':'推广链接与佣金披露'}"></h2>
+<p th:text="${lang=='en'?'Some city guides include optional booking links to Klook. If you book through one of these links, ChinaVisaMap may receive a commission at no extra cost to you.':'部分城市指南包含可选的 Klook 预订链接。如果你通过此类链接预订，ChinaVisaMap 可能获得佣金，你不会因此多付费用。'}"></p>
+<p th:text="${lang=='en'?'Commission links do not change our visa answers, policy data, verification dates or the official sources we cite. A partner booking is a separate transaction with Klook; prices, availability, entry rules and cancellation terms are set by Klook and the attraction operator.':'推广链接不会改变我们的签证结论、政策数据、核验日期或所引用的官方来源。通过合作链接预订属于与 Klook 之间的独立交易；价格、库存、入场规则和退改条件由 Klook 及景点运营方确定。'}"></p>
+<p th:text="${lang=='en'?'We currently include offers only where the product is directly related to the destination guide. Replace or remove an offer if it is no longer relevant or if its booking terms change.':'我们只在商品与目的地指南直接相关时展示预订入口。如果商品不再相关或预订条款发生变化，我们会替换或移除该入口。'}"></p>
+</section>
+<section id="advertising"><h2 th:text="${lang=='en'?'Advertising and privacy':'广告与隐私'}"></h2>
+<p th:text="${lang=='en'?'Some pages may display ads served by Google AdSense. Google and its advertising partners may use cookies or similar identifiers to deliver, measure and personalize ads, subject to your choices and applicable law. Advertising is separate from our editorial content and does not change our visa answers, policy data or official sources.':'部分页面可能展示由 Google AdSense 提供的广告。Google 及其广告合作伙伴可能使用 Cookie 或类似标识来投放、衡量和个性化广告，具体受你的选择及适用法律约束。广告与本站编辑内容相互独立，不会改变我们的签证结论、政策数据或官方来源。'}"></p>
+<p><a href="https://policies.google.com/technologies/partner-sites" th:text="${lang=='en'?'How Google uses information from sites that use its services':'Google 如何使用使用其服务的网站所提供的信息'}"></a> · <a href="https://adssettings.google.com/" th:text="${lang=='en'?'Manage personalized ads':'管理个性化广告'}"></a></p>
+<p><a th:href="@{/privacy(lang=${lang})}" th:text="${lang=='en'?'Read the full Privacy Policy':'查看完整隐私政策'}"></a> · <a th:href="@{/terms(lang=${lang})}" th:text="${lang=='en'?'Terms of use and disclaimer':'使用条款与免责声明'}"></a> · <a th:href="@{/contact(lang=${lang})}" th:text="${lang=='en'?'Contact us':'联系我们'}"></a></p>
+</section>
 <section><h2 th:text="${lang=='en'?'Dates and corrections':'日期与纠错'}"></h2>
-<p><span th:text="${lang=='en'?'Site policy data verification date: ':'站点政策数据核验日期：'}"></span><time th:text="${lastVerified}"></time></p>
-<p th:text="${lang=='en'?'The review covers the published nationality lists, the unilateral extension, the 240-hour port and permitted-area table, the regional visa exemptions, and the linked Thailand and Malaysia stay clauses. For other bilateral agreements, confirm the stay conditions with the responsible embassy.':'本次复核涵盖公布的国籍名单、单方面免签延期、240小时过境口岸及活动区域表、区域性免签，以及泰国和马来西亚协定的停留条款。其他双边协定的停留条件请向对应使领馆核对。'}"></p>
+<p><span th:text="${lang=='en'?'Site policy data verification date: ':'站点政策数据核验日期：'}"></span><time th:datetime="${lastVerified}" th:text="${lastVerified}"></time></p>
+<p th:text="${lang=='en'?'The January 1, 2027 review covers the published nationality lists, the extension of 49 unilateral waivers through December 31, 2028, the 57-country 240-hour transit list, the 81-country Hainan list and the February 1, 2027 start date for Guangzhou Baiyun transfers. The linked Thailand and Malaysia stay clauses are checked separately; for other bilateral agreements, confirm stay conditions with the responsible embassy.':'2027年1月1日复核涵盖公布的国籍名单、49国单方面免签延长至2028年12月31日、57国240小时过境名单、海南81国名单，以及广州白云机场中转自2027年2月1日起实施的时间安排。泰国和马来西亚协定的停留条款另行核对；其他双边协定的停留条件请向对应使领馆确认。'}"></p>
+<p><a th:href="@{/articles/china-visa-free-policy-2027(lang=${lang})}" th:text="${lang=='en'?'Read the 2027 China visa-free policy roundup':'查看2027年中国免签政策最新盘点'}"></a></p>
 <p th:text="${lang=='en'?'An article update date describes that article; it does not extend a policy or mean every linked rule was rechecked that day. Consult the dated source for your route and recheck before travel.':'文章修改日期仅说明该文章的修改，不代表政策自动续期，也不代表当天重新核验了所有关联规则。请查看具体路径的有日期来源，出行前再次确认。'}"></p>
-<p th:text="${lang=='en'?'To report a correction, use Contact Webmaster below and include the page URL, disputed statement and an official source. Do not send passport numbers or other identity documents.':'如发现错误，请通过页脚“联系站长”提供页面地址、待纠正表述和官方来源；无需提供护照号码或身份证件。'}"></p></section>
+<p th:text="${lang=='en'?'To report a correction, use the Contact page below and include the page URL, disputed statement and an official source. Do not send passport numbers or other identity documents.':'如发现错误，请通过页脚“联系我们”提供页面地址、待纠正表述和官方来源；无需提供护照号码或身份证件。'}"></p></section>
 <a th:href="@{/(lang=${lang})}" th:text="${lang=='en'?'Check my entry options →':'查询我的入境路径 →'}"></a>
 </main><div th:replace="~{common/footer :: footer}"></div></body></html>

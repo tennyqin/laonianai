@@ -14,6 +14,7 @@
   <th:block th:replace="~{common/ga :: google-analytics}"></th:block>
   <script defer th:src="@{/js/country-guide.js(v='20261227a')}"></script>
   <link rel="icon" href="/brand.svg" type="image/svg+xml">
+  <th:block th:replace="~{common/ads :: adsense}"></th:block>
 </head>
 <body data-page-kind="country_guide" th:attr="data-country-code=${guide.code}">
   <header class="guide-header">

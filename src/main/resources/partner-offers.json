@@ -1,0 +1,28 @@
+[
+  {
+    "id": "zhangjiajie-national-forest-park-ticket",
+    "city": "zhangjiajie",
+    "partner": "Klook",
+    "titleEn": "Zhangjiajie National Forest Park Ticket",
+    "titleZh": "张家界国家森林公园门票（可选百龙天梯）",
+    "descriptionEn": "Check current ticket options, including the Bailong Elevator option where available, visit dates and prices on Klook. Confirm ID requirements, entry instructions and cancellation terms before booking.",
+    "descriptionZh": "在 Klook 查看当前票种、入园日期和百龙天梯选项。预订前请核对证件要求、入园方式和退改规则。",
+    "ctaEn": "View tickets and dates",
+    "ctaZh": "查看门票与日期",
+    "linkEn": "https://affiliate.klook.com/redirect?aid=150588&_currency=USD&k_site=https%3A%2F%2Fwww.klook.com%2Fen-US%2Factivity%2F101803-zhangjiajie-national-forest-park&aff_label1=%E9%85%92%E5%BA%97%E5%92%8C%E7%8E%A9%E4%B9%90",
+    "linkZh": "https://affiliate.klook.com/redirect?aid=150588&_currency=USD&k_site=https%3A%2F%2Fwww.klook.com%2Fzh-CN%2Factivity%2F101803-zhangjiajie-national-forest-park&aff_label1=%E9%85%92%E5%BA%97%E5%92%8C%E7%8E%A9%E4%B9%90"
+  },
+  {
+    "id": "shanghai-disneyland-ticket",
+    "city": "shanghai",
+    "partner": "Klook",
+    "titleEn": "Shanghai Disneyland Ticket",
+    "titleZh": "上海迪士尼乐园门票",
+    "descriptionEn": "Check ticket types, visit dates and current prices on Klook. Some tickets may need a separate park reservation, so confirm Shanghai Disney Resort rules before your visit.",
+    "descriptionZh": "在 Klook 查看票种、入园日期和当前价格。部分门票可能需另行预约入园，出行前请核对上海迪士尼度假区规则。",
+    "ctaEn": "View tickets and dates",
+    "ctaZh": "查看门票与日期",
+    "linkEn": "https://affiliate.klook.com/redirect?aid=150588&_currency=USD&k_site=https%3A%2F%2Fwww.klook.com%2Fen-US%2Factivity%2F2128-disney-resort-shang-hai&aff_label1=%E9%85%92%E5%BA%97%E5%92%8C%E7%8E%A9%E4%B9%90",
+    "linkZh": "https://affiliate.klook.com/redirect?aid=150588&_currency=USD&k_site=https%3A%2F%2Fwww.klook.com%2Fzh-CN%2Factivity%2F2128-disney-resort-shang-hai&aff_label1=%E9%85%92%E5%BA%97%E5%92%8C%E7%8E%A9%E4%B9%90"
+  }
+]

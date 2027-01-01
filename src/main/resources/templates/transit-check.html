@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <th:block th:replace="~{common/share :: metadata(
-    ${lang=='en'?'China 24-Hour Visa-Free Transit Checker | All Nationalities':'中国24小时过境免签检查｜面向所有外国国籍'},
-    ${lang=='en'?'Check a short China connection by passport nationality, onward route and transit hours. See which document, port and temporary entry conditions still need confirmation.':'按护照国籍、后续路线和中转小时数核对中国24小时过境，明确仍需确认的证件、口岸和临时入境许可条件。'})}"></th:block>
+    ${lang=='en'?'2027 China 24-Hour Transit Visa Checker | All Passports':'2027中国24小时过境免签检查｜适用于所有外国护照'},
+    ${lang=='en'?'For 2027 travel, check a short China connection by passport nationality, onward route and transit hours. See which document, port and temporary entry conditions still need confirmation.':'2027年出行，按护照国籍、后续路线和中转小时数核对中国24小时过境，明确仍需确认的证件、口岸和临时入境许可条件。'})}"></th:block>
 <meta name="robots" content="index,follow"><link rel="canonical" th:href="${canonicalUrl}">
 <link rel="alternate" hreflang="en" th:href="${hreflang['en']}"><link rel="alternate" hreflang="zh" th:href="${hreflang['zh']}"><link rel="alternate" hreflang="x-default" th:href="${hreflang['x-default']}">
 <link rel="stylesheet" href="/css/index.css?v=20261227a"><link rel="stylesheet" href="/css/footer.css?20260906">
@@ -20,7 +20,7 @@
 <body data-page-kind="transit_checker"><div th:replace="~{common/header :: site-header}"></div>
 <main class="container transit-page" id="main-content" tabindex="-1">
 <h1 th:text="${lang=='en'?'Check a 24-hour connection through China':'检查在中国不超过24小时的中转'}"></h1>
-<p th:text="${lang=='en'?'This general transit facility applies to nationals of all countries, subject to its conditions. It is separate from the 57-country 240-hour policy. Leaving the port restricted area requires a temporary entry permit.':'一般24小时过境面向世界各国人员，但须满足规定条件；它与57国240小时政策不同。离开口岸限定区域须申请临时入境许可。'}"></p>
+<p th:text="${lang=='en'?'For 2027 travel, this general transit facility applies to nationals of all countries, subject to its conditions. It is separate from the 57-country 240-hour policy. Leaving the port restricted area requires a temporary entry permit.':'2027年出行时，一般24小时过境面向世界各国人员，但须满足规定条件；它与57国240小时政策不同。离开口岸限定区域须申请临时入境许可。'}"></p>
 <p><a th:href="@{/visa-guide(lang=${lang})}+'#visa-application'" th:text="${lang=='en'?'Staying in China instead? See visa application steps →':'打算在中国停留？查看签证申请步骤 →'}"></a></p>
 <section id="eligibility-checker">
 <form id="short-connection"><div class="trip-grid">

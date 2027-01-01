@@ -38,6 +38,7 @@ class SeoPerformanceIntegrationTest {
                 "/country/us/transit?lang=en", "/cities?lang=en", "/city/shanghai?lang=en",
                 "/routes/shanghai-suzhou-hangzhou?lang=en", "/visa-guide?lang=en",
                 "/transit-check?lang=en", "/transit-ports?lang=en", "/about?lang=en",
+                "/privacy?lang=en", "/terms?lang=en", "/contact?lang=en",
                 "/ja/china-visa/japan")) {
             MvcResult result = mvc.perform(get(URI.create(path)))
                     .andExpect(status().isOk())
@@ -175,5 +176,112 @@ class SeoPerformanceIntegrationTest {
         String header = html.substring(html.indexOf("<header"), html.indexOf("</header>"));
         assertTrue(header.contains("href=\"/country/jp?lang=en\""));
         assertTrue(header.contains("href=\"/country/jp?lang=zh\""));
+    }
+
+    @Test void homepageAndPolicyPagesPublishVerified2027Metadata() throws Exception {
+        for (String lang : Arrays.asList("en", "zh")) {
+            MvcResult homePage = mvc.perform(get("/").param("lang", lang))
+                    .andExpect(status().isOk()).andReturn();
+            String home = homePage.getResponse().getContentAsString(StandardCharsets.UTF_8);
+            String modelJson = String.valueOf(homePage.getModelAndView().getModel().get("structuredData"));
+            JsonNode graph = objectMapper.readTree(modelJson).path("@graph");
+            JsonNode faqPage = null;
+            for (JsonNode node : graph) {
+                if ("FAQPage".equals(node.path("@type").asText())) faqPage = node;
+            }
+            assertNotNull(faqPage, lang + " FAQPage schema missing");
+            assertEquals(6, faqPage.path("mainEntity").size(), lang);
+            String year = "2027";
+            assertTrue(home.contains(year), lang);
+            assertTrue(home.contains(lang.equals("en")
+                    ? "Which China visa-free rules apply in 2027?"
+                    : "2027年适用哪些中国免签政策？"), lang);
+            assertTrue(home.contains(lang.equals("en")
+                    ? "What changes on February 1, 2027?"
+                    : "2027年2月1日起"), lang);
+            assertEquals(lang.equals("en")
+                            ? "Which China visa-free rules apply in 2027?"
+                            : "2027年适用哪些中国免签政策？",
+                    faqPage.path("mainEntity").get(0).path("name").asText(), lang);
+            assertTrue(home.contains("<title>" + (lang.equals("en")
+                    ? "China Visa-Free 2027"
+                    : "2027中国免签政策")), lang);
+        }
+
+        String about = mvc.perform(get("/about").param("lang", "en")).andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString(StandardCharsets.UTF_8);
+        assertTrue(about.contains("About ChinaVisaMap | 2027"));
+        assertTrue(about.contains("datetime=\"2027-01-01\""));
+
+        assertTrue(mvc.perform(get("/transit-check").param("lang", "en")).andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString(StandardCharsets.UTF_8)
+                .contains("<title>2027 China 24-Hour Transit Visa Checker"));
+        assertTrue(mvc.perform(get("/transit-ports").param("lang", "en")).andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString(StandardCharsets.UTF_8)
+                .contains("<title>2027 China 240-Hour Visa-Free Transit"));
+        assertTrue(mvc.perform(get("/visa-guide").param("lang", "en")).andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString(StandardCharsets.UTF_8)
+                .contains("<title>2027 China Visa Guide"));
+
+        String canada = mvc.perform(get("/country/canada").param("lang", "zh")).andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString(StandardCharsets.UTF_8);
+        assertTrue(canada.contains("<title>2027加拿大护照去中国免签吗？30天条件与期限</title>"));
+        assertFalse(canada.contains("？年30天"));
+
+        for (String lang : Arrays.asList("en", "zh")) {
+            String article = mvc.perform(get("/articles/china-visa-free-policy-2027").param("lang", lang))
+                    .andExpect(status().isOk())
+                    .andReturn().getResponse().getContentAsString(StandardCharsets.UTF_8);
+            assertTrue(article.contains(lang.equals("en")
+                    ? "<title>China Visa-Free Policy 2027: Rules, Dates &amp; Eligibility</title>"
+                    : "<title>2027年中国免签政策：最新规则、有效期与适用国家</title>"), lang);
+            assertTrue(article.contains("datetime=\"2027-01-01\""), lang);
+            assertTrue(article.contains(lang.equals("en")
+                    ? "Checked on January 1, 2027"
+                    : "2027年1月1日对照"), lang);
+            assertTrue(article.contains(lang.equals("en")
+                    ? "January 1, 2027"
+                    : "2027年1月1日"), lang);
+        }
+        assertTrue(mvc.perform(get("/sitemap.xml")).andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString(StandardCharsets.UTF_8)
+                .contains("https://chinavisamap.com/articles/china-visa-free-policy-2027?lang=zh"));
+    }
+
+    @Test void adsenseLoaderAppearsOnceOnPublicPagesAndNeverOnLocalPreviews() throws Exception {
+        String loader = "pagead2.googlesyndication.com/pagead/js/adsbygoogle.js";
+        for (String path : Arrays.asList(
+                "/", "/country/us", "/transit-check", "/articles/china-visa-free-policy-2027",
+                "/cities", "/city/shanghai", "/routes/shanghai-suzhou-hangzhou", "/ja/china-visa/japan")) {
+            String local = mvc.perform(get(path).param("lang", "en"))
+                    .andExpect(status().isOk()).andReturn()
+                    .getResponse().getContentAsString(StandardCharsets.UTF_8);
+            assertFalse(local.contains(loader), "Local preview should not load AdSense: " + path);
+
+            String production = mvc.perform(get(path).param("lang", "en").with(request -> {
+                        request.setServerName("chinavisamap.com");
+                        return request;
+                    }))
+                    .andExpect(status().isOk()).andReturn()
+                    .getResponse().getContentAsString(StandardCharsets.UTF_8);
+            assertEquals(1, production.split(java.util.regex.Pattern.quote(loader), -1).length - 1,
+                    "AdSense loader must appear exactly once: " + path);
+            assertTrue(production.contains("client=ca-pub-6835427992767268"), path);
+            assertTrue(production.contains("crossorigin=\"anonymous\""), path);
+            assertTrue(production.indexOf(loader) < production.indexOf("</head>"), path);
+        }
+
+        String adsTxt = mvc.perform(get("/ads.txt")).andExpect(status().isOk()).andReturn()
+                .getResponse().getContentAsString(StandardCharsets.UTF_8).trim();
+        assertEquals("google.com, pub-6835427992767268, DIRECT, f08c47fec0942fa0", adsTxt);
+
+        for (String lang : Arrays.asList("en", "zh")) {
+            String about = mvc.perform(get("/about").param("lang", lang)).andExpect(status().isOk())
+                    .andReturn().getResponse().getContentAsString(StandardCharsets.UTF_8);
+            assertTrue(about.contains("id=\"advertising\""), lang);
+            assertTrue(about.contains("/privacy?lang=" + lang), lang);
+            assertTrue(about.contains("/contact?lang=" + lang), lang);
+            assertTrue(about.contains("Google AdSense"), lang);
+        }
     }
 }

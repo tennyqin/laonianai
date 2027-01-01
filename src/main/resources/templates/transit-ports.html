@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <th:block th:replace="~{common/share :: metadata(
-        ${lang=='en'?'China 240-Hour Visa-Free Transit | 65 Eligible Ports':'中国240小时过境免签｜65个适用口岸与活动区域'},
-        ${lang=='en'?'Check all 65 entry ports for China’s 240-hour visa-free transit, permitted areas in 24 provincial regions, and the special exit rule for Guangdong.':'查询中国240小时过境免签的65个适用入境口岸、24个省级地区允许停留活动的范围，以及广东出境口岸规定。'})}"></th:block>
+        ${lang=='en'?'2027 China 240-Hour Visa-Free Transit | 65 Eligible Ports & Areas':'2027中国240小时过境免签｜65个适用口岸与活动区域'},
+        ${lang=='en'?'2027 China 240-hour visa-free transit: check all 65 entry ports, permitted areas in 24 provincial regions, and the special exit rule for Guangdong.':'2027年中国240小时过境免签：查询65个适用入境口岸、24个省级地区允许停留活动范围，以及广东出境口岸规定。'})}"></th:block>
     <meta name="robots" content="index,follow">
     <link rel="canonical" th:href="${canonicalUrl}">
     <link rel="alternate" hreflang="en" th:href="${hreflang['en']}">
@@ -21,7 +21,7 @@
 <div th:replace="~{common/header :: site-header}"></div>
 <main class="container ports-page" id="main-content" tabindex="-1">
     <h1 id="transit-ports-title" th:text="${lang=='en'?'China’s 240-hour visa-free transit ports and permitted areas':'中国240小时过境免签适用口岸和活动区域'}"></h1>
-    <p th:text="${lang=='en'?'China lists 65 entry ports in 24 provincial regions for 240-hour visa-free transit. Travelers can cross provincial boundaries within the permitted areas. In Guangdong, departure is allowed through any port open to foreign travelers.':'中国240小时过境免签适用24个省级地区的65个入境口岸。旅客可在允许停留活动的区域内跨省活动。广东省可从全省所有对外开放口岸出境。'}"></p>
+    <p th:text="${lang=='en'?'As of January 1, 2027, China lists 65 entry ports in 24 provincial regions for 240-hour visa-free transit. Travelers can cross provincial boundaries within the permitted areas. In Guangdong, departure is allowed through any port open to foreign travelers.':'截至2027年1月1日，中国240小时过境免签适用24个省级地区的65个入境口岸。旅客可在允许停留活动的区域内跨省活动。广东省可从全省所有对外开放口岸出境。'}"></p>
     <p><a th:href="@{/(lang=${lang})} + '#transit'" th:text="${lang=='en'?'Check eligible passport nationalities':'查看适用护照国籍'}"></a></p>
     <p><a th:href="@{/cities(lang=${lang})}+'#routes'" th:text="${lang=='en'?'Explore city guides and multi-city routes →':'查看城市指南和跨城路线 →'}"></a></p>
     <div id="port-search">

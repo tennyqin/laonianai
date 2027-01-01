@@ -103,6 +103,9 @@ public class SitemapController {
         }
         addMultilingualUrl(xml, emittedUrls, "/visa-guide", "visa-guide", siteMetadataService.pageLastModified("/visa-guide"));
         addMultilingualUrl(xml, emittedUrls, "/about", "about", siteMetadataService.pageLastModified("/about"));
+        addMultilingualUrl(xml, emittedUrls, "/privacy", "privacy", siteMetadataService.pageLastModified("/privacy"));
+        addMultilingualUrl(xml, emittedUrls, "/terms", "terms", siteMetadataService.pageLastModified("/terms"));
+        addMultilingualUrl(xml, emittedUrls, "/contact", "contact", siteMetadataService.pageLastModified("/contact"));
 
         xml.append("</urlset>");
         return ResponseEntity.ok()

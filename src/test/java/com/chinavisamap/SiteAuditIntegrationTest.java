@@ -134,9 +134,14 @@ class SiteAuditIntegrationTest {
             dates.put(url.getElementsByTagName("loc").item(0).getTextContent(), url.getElementsByTagName("lastmod").item(0).getTextContent());
         }
         for (String lang : new String[]{"en", "zh"}) {
-            assertEquals("2026-12-26", dates.get("https://chinavisamap.com/?lang=" + lang));
-            assertEquals("2026-12-26", dates.get("https://chinavisamap.com/transit-check?lang=" + lang));
-            assertEquals("2026-12-26", dates.get("https://chinavisamap.com/transit-ports?lang=" + lang));
+            assertEquals("2027-01-01", dates.get("https://chinavisamap.com/?lang=" + lang));
+            assertEquals("2027-01-01", dates.get("https://chinavisamap.com/transit-check?lang=" + lang));
+            assertEquals("2027-01-01", dates.get("https://chinavisamap.com/transit-ports?lang=" + lang));
+            assertEquals("2027-01-01", dates.get("https://chinavisamap.com/about?lang=" + lang));
+            assertEquals("2027-01-01", dates.get("https://chinavisamap.com/visa-guide?lang=" + lang));
+            assertEquals("2027-01-01", dates.get("https://chinavisamap.com/country/canada?lang=" + lang));
+            assertEquals("2027-01-01", dates.get("https://chinavisamap.com/articles/china-visa-free-policy-2027?lang=" + lang));
+            assertEquals("2027-01-01", dates.get("https://chinavisamap.com/articles/hainan-visa-free-30-days-guangzhou-transfer?lang=" + lang));
             assertEquals("2026-12-25", dates.get("https://chinavisamap.com/country/pl?lang=" + lang));
             assertEquals("2026-12-25", dates.get("https://chinavisamap.com/country/italy/unilateral?lang=" + lang));
             assertEquals("2026-12-26", dates.get("https://chinavisamap.com/articles/calculate-visafree-stay-days-china?lang=" + lang));
@@ -150,7 +155,7 @@ class SiteAuditIntegrationTest {
                 assertNotEquals("2026-11-01", entry.getValue(), "Country page is using the sitemap fallback date: " + entry.getKey());
             }
         }
-        assertEquals("2026-12-25", metadata.lastVerified());
+        assertEquals("2027-01-01", metadata.lastVerified());
     }
 
     @Test void regionalGuidesAndTransitPortTableAreReachableInBothLanguages() throws Exception {

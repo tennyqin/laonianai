@@ -23,7 +23,7 @@ public class PublicHtmlCacheInterceptor implements HandlerInterceptor {
     private static final Set<String> PUBLIC_VIEWS = new HashSet<>(Arrays.asList(
             "index", "articles-list", "articles-detail", "cities", "city", "route",
             "country-home", "country-detail", "country-guide", "visa-guide",
-            "transit-check", "transit-ports", "about"
+            "transit-check", "transit-ports", "about", "privacy", "terms", "contact"
     ));
 
     @Override

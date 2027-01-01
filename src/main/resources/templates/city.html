@@ -179,6 +179,35 @@
             </ol>
         </div>
     </section>
+    <section class="city-section partner-offers" id="partner-offers"
+             th:if="${partnerOffers != null and !partnerOffers.isEmpty()}" aria-labelledby="partner-offers-title">
+        <div class="partner-heading">
+            <div>
+                <div class="partner-kicker" th:text="${zh?'合作预订':'Partner booking'}">Partner booking</div>
+                <h2 id="partner-offers-title" th:text="${zh?'可选门票与体验':'Optional tickets and experiences'}">Optional tickets and experiences</h2>
+            </div>
+            <span class="partner-badge" th:text="${partnerOffers[0].partner}">Klook</span>
+        </div>
+        <p class="partner-intro" th:text="${zh?'由 Klook 提供的可选预订入口。签证资格与政策结论不受预订影响。':'Optional booking links provided by Klook. They do not affect visa eligibility or policy answers.'}">Optional booking links provided by Klook.</p>
+        <div class="partner-grid">
+            <article class="partner-card" th:each="offer : ${partnerOffers}">
+                <div class="partner-card-body">
+                    <h3 th:text="${offer.title}"></h3>
+                    <p th:text="${offer.description}"></p>
+                </div>
+                <a class="partner-cta" th:href="${offer.link}" target="_blank" rel="sponsored noopener noreferrer"
+                   data-action="affiliate_click"
+                   th:attr="data-affiliate-product=${offer.id},data-affiliate-placement='city_partner_offers'"
+                   aria-describedby="partner-offers-disclosure"
+                   th:aria-label="${offer.ariaLabel}"
+                   th:text="${offer.cta}"></a>
+            </article>
+        </div>
+        <p class="partner-disclosure" id="partner-offers-disclosure">
+            <span th:text="${zh?'合作推广：通过以上链接预订，我们可能获得佣金，你不会因此多付费用。价格、库存和退改规则以 Klook 页面为准。':'Partner links: we may earn a commission if you book through them, at no extra cost to you. Prices, availability and cancellation terms are set by Klook.'}"></span>
+            <a th:href="@{/about(lang=${lang})}+'#partner-disclosure'" th:text="${zh?'查看推广披露':'Read our partner disclosure'}"></a>
+        </p>
+    </section>
     <section id="prepare" class="city-section">
         <div class="city-kicker" th:text="${zh?'出发前准备':'Before you go'}"></div>
         <h2 th:text="${zh?name+'交通、预约与花费':'Arrival, reservations & costs in '+name}"></h2>

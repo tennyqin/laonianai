@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${lang}">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<th:block th:replace="~{common/share :: metadata(
+    ${lang=='en'?'Terms of Use and Disclaimer | ChinaVisaMap':'使用条款与免责声明｜ChinaVisaMap'},
+    ${lang=='en'?'The terms for using ChinaVisaMap, including the limits of our independent visa information, acceptable use, third-party links and advertising.':'了解使用 ChinaVisaMap 的条款，包括独立签证信息的边界、合理使用、第三方链接及广告说明。'})}"></th:block>
+<meta name="robots" content="index,follow">
+<link rel="canonical" th:href="${canonicalUrl}">
+<link rel="alternate" hreflang="en" th:href="${hreflang['en']}"><link rel="alternate" hreflang="zh" th:href="${hreflang['zh']}"><link rel="alternate" hreflang="x-default" th:href="${hreflang['x-default']}">
+<link rel="stylesheet" href="/css/index.css?v=20261227a"><link rel="stylesheet" href="/css/footer.css?20260906">
+<div th:replace="~{common/ga :: google-analytics}"></div>
+<style>.legal-page{max-width:860px;line-height:1.78}.legal-page h1{line-height:1.25}.legal-page section{padding:20px;margin:18px 0;background:#fff;border:1px solid #d1d5db;border-radius:14px}.legal-page h2{line-height:1.35}.legal-page a{color:#047857;overflow-wrap:anywhere}.legal-page .legal-lead{font-size:17px;color:#374151}.legal-meta{color:#4b5563;font-size:14px}</style>
+<th:block th:replace="~{common/header :: styles}"></th:block>
+</head>
+<body><div th:replace="~{common/header :: site-header}"></div>
+<main class="container legal-page" id="main-content" tabindex="-1">
+<h1 th:text="${lang=='en'?'Terms of Use and Disclaimer':'使用条款与免责声明'}"></h1>
+<p class="legal-lead" th:text="${lang=='en'?'These terms apply when you use ChinaVisaMap. Please read them together with our Privacy Policy. If you do not agree, do not use the site.':'这些条款适用于你使用 ChinaVisaMap 的情形，请结合我们的隐私政策一并阅读。如果你不同意，请不要使用本站。'}"></p>
+<p class="legal-meta"><strong th:text="${lang=='en'?'Last updated:':'最近更新：'}"></strong> <time th:datetime="${lastModified}" th:text="${lastModified}">2027-01-01</time></p>
+
+<section>
+<h2 th:text="${lang=='en'?'1. Acceptance':'一、接受条款'}"></h2>
+<p th:text="${lang=='en'?'By accessing or using the site, its tools, articles or other content, you agree to these terms and acknowledge the Privacy Policy. If you use the site on behalf of an organization, you confirm that you have authority to accept these terms for it.':'当你访问或使用本站、工具、文章或其他内容，即表示你同意本条款并已知悉隐私政策。如你代表某组织使用本站，应确认已获得代表该组织接受本条款的授权。'}"></p>
+</section>
+
+<section>
+<h2 th:text="${lang=='en'?'2. Independent information, not an immigration decision':'二、独立信息，不构成入境决定'}"></h2>
+<p th:text="${lang=='en'?'ChinaVisaMap is an independent information and travel-planning site. It is not a government website, embassy, consulate, visa center, immigration authority or law firm. We do not provide legal advice, individual visa representation or an eligibility decision. Screening results, date estimates, route comparisons and articles are general information only and are not a guarantee of a visa, admission, temporary entry permit, stay period or any other immigration outcome.':'ChinaVisaMap 是独立的信息和旅行规划网站，不是政府网站、使领馆、签证中心、移民管理机关或律师事务所。我们不提供法律意见、个别签证代理或入境资格决定。筛查结果、日期估算、路径比较和文章仅提供一般信息，不保证取得签证、获准入境、取得临时入境许可、获准停留期限或其他出入境结果。'}"></p>
+<p th:text="${lang=='en'?'The competent authorities decide each application or entry. Rules, ports, permitted areas, documents, fees and appointment procedures can change without notice. Always verify your own passport, purpose, itinerary and travel date against the official sources identified in the relevant guide before booking or travelling.':'是否批准申请或准许入境由主管机关决定。规则、口岸、允许活动区域、材料、费用和预约程序可能随时调整而无须事先通知。在预订或出行前，请务必依据相关指南列出的官方来源，核对你的护照、事由、行程和出行日期。'}"></p>
+</section>
+
+<section>
+<h2 th:text="${lang=='en'?'3. Accuracy, availability and changes':'三、准确性、可用性与变更'}"></h2>
+<p th:text="${lang=='en'?'We try to keep policy summaries, official links and site content accurate and current, but we cannot promise that every page is complete, error-free or updated on a particular day. The verification date shown on a page describes its source review; it does not extend a policy. We may correct, update, suspend or remove content, tools or features at any time.':'我们努力保持政策摘要、官方链接和网站内容准确、及时，但无法保证每个页面都完整、无误或在特定日期已更新。页面显示的核验日期说明来源复核时间，不代表政策自动延期。我们可能随时更正、更新、暂停或移除内容、工具或功能。'}"></p>
+</section>
+
+<section>
+<h2 th:text="${lang=='en'?'4. Your responsibilities':'四、你的责任'}"></h2>
+<p th:text="${lang=='en'?'You are responsible for using accurate facts in any checker or calculator, keeping your travel documents valid, obtaining any required visa or permit and complying with applicable laws. Do not rely on a tool result as the only basis for a booking, flight, accommodation commitment or border-crossing decision. If an answer matters to your trip, confirm it with the responsible official authority.':'你有责任在查询器或计算器中填写真实信息、保持旅行证件有效、取得所需签证或许可，并遵守适用法律。不要将工具结果作为预订、购买机票、承诺住宿或决定出入境行程的唯一依据。如某项结论对你的行程很重要，请向主管官方机关确认。'}"></p>
+</section>
+
+<section>
+<h2 th:text="${lang=='en'?'5. Acceptable use':'五、合理使用'}"></h2>
+<p th:text="${lang=='en'?'You may use the site for personal travel planning and other lawful purposes. You must not attempt to disrupt or bypass security, overload the service, scrape content at scale, introduce malicious code, impersonate another person, misuse the contact email or use the site to break the law. We may restrict access when we reasonably believe this is necessary to protect the site, its users or third parties.':'你可以为个人旅行规划及其他合法目的使用本站。你不得试图破坏或绕过安全措施、使服务过载、大规模抓取内容、植入恶意代码、冒充他人、滥用联系邮箱或利用本站从事违法活动。当我们合理认为有必要保护本站、用户或第三方时，可以限制访问。'}"></p>
+</section>
+
+<section>
+<h2 th:text="${lang=='en'?'6. Third-party links, advertising and affiliate links':'六、第三方链接、广告与推广链接'}"></h2>
+<p th:text="${lang=='en'?'The site links to official sources and may show third-party advertisements and optional booking links, including Klook partner links. We do not control third-party websites, ads, prices, availability or terms. A link or advertisement is not an endorsement or a guarantee. Any purchase or other transaction with a third party is between you and that party and is governed by its terms and privacy policy. We may receive a commission or advertising revenue, which does not change our visa conclusions or policy data.':'本站链接至官方来源，并可能展示第三方广告和可选的预订链接，包括 Klook 合作链接。我们无法控制第三方网站、广告、价格、库存或条款。展示链接或广告不代表推荐或保证。你与第三方之间的购买或其他交易由你与该第三方完成，并适用其条款及隐私政策。我们可能获得佣金或广告收入，但这不会改变我们的签证结论或政策数据。'}"></p>
+</section>
+
+<section>
+<h2 th:text="${lang=='en'?'7. Content and intellectual property':'七、内容与知识产权'}"></h2>
+<p th:text="${lang=='en'?'The site’s original text, design, code and branding are protected by applicable intellectual property laws and belong to the operator or its licensors. You may view and share links for personal, non-commercial use and may quote short passages with clear attribution and a link to the source page. You must not republish substantial parts of the site, sell access to its content or use it to build a competing database without prior written permission. Government notices, third-party images and other third-party materials remain subject to their own rights and attribution.':'本站原创文字、设计、代码和品牌标识受适用知识产权法律保护，属于运营者或其许可方。你可以为个人非商业用途浏览页面、分享链接，并在注明出处并链接至来源页面的前提下引用简短内容。未经事先书面许可，你不得大量转载本站内容、出售内容访问权或利用其构建竞争性数据库。政府公告、第三方图片及其他第三方材料仍受其自身权利和署名要求约束。'}"></p>
+</section>
+
+<section>
+<h2 th:text="${lang=='en'?'8. Disclaimers and limitation of liability':'八、免责与责任限制'}"></h2>
+<p th:text="${lang=='en'?'To the maximum extent permitted by law, the site is provided “as is” and “as available”, without warranties of any kind, whether express or implied, including warranties of accuracy, fitness for a particular purpose or non-infringement. We are not responsible for losses caused by reliance on general information, third-party services, travel decisions, technical interruptions or events beyond our reasonable control. Nothing in these terms excludes or limits liability that cannot lawfully be excluded or limited, including mandatory consumer rights.':'在法律允许的最大范围内，本站按“现状”和“现有”基础提供，不作任何明示或默示的保证，包括关于准确性、特定用途适用性或非侵权的保证。对于因依赖一般信息、第三方服务、旅行决定、技术中断或超出我们合理控制的事件造成的损失，我们不承担责任。本条款不排除或限制依法不得排除或限制的责任，包括强制性的消费者权利。'}"></p>
+</section>
+
+<section>
+<h2 th:text="${lang=='en'?'9. Changes and general provisions':'九、条款变更与一般规定'}"></h2>
+<p th:text="${lang=='en'?'We may update these terms by posting a revised version with a new date. If a provision is found unenforceable, the remaining provisions continue to apply. These terms do not limit rights you have under mandatory law. If you do not agree to a revised term, you should stop using the site.':'我们可能通过刊载更新日期的修订版本来更新本条款。如某项条款被认定不可执行，其余条款仍然适用。本条款不限制你依据强制性法律享有的权利。如果你不同意修订后的条款，应停止使用本站。'}"></p>
+</section>
+
+<section>
+<h2 th:text="${lang=='en'?'10. Contact':'十、联系我们'}"></h2>
+<p><span th:if="${lang=='en'}">Questions about these terms, corrections or partnership requests can be sent to </span><span th:if="${lang!='en'}">如对本条款有疑问、需要纠错或提出合作请求，请联系 </span><a th:href="${'mailto:' + contactEmail}" th:text="${contactEmail}"></a><span th:if="${lang=='en'}">. Do not send passport numbers or other identity documents.</span><span th:if="${lang!='en'}">。请勿发送护照号码或其他身份证件。</span></p>
+<p><a th:href="@{/privacy(lang=${lang})}" th:text="${lang=='en'?'Privacy Policy':'隐私政策'}"></a> · <a th:href="@{/about(lang=${lang})}" th:text="${lang=='en'?'Sources and verification':'政策来源与核验'}"></a> · <a th:href="@{/contact(lang=${lang})}" th:text="${lang=='en'?'Contact':'联系我们'}"></a></p>
+</section>
+</main>
+<div th:replace="~{common/footer :: footer}"></div>
+</body>
+</html>

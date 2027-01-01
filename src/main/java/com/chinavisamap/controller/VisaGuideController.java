@@ -59,8 +59,8 @@ public class VisaGuideController {
                 ? (Map<String, Object>) vgData.get("meta")
                 : java.util.Collections.emptyMap();
         String title = "zh".equals(lang)
-                ? String.valueOf(meta.getOrDefault("pageTitleZh", "中国签证指南 2026"))
-                : String.valueOf(meta.getOrDefault("pageTitleEn", "China Visa Guide 2026"));
+                ? String.valueOf(meta.getOrDefault("pageTitleZh", "中国签证指南 2027"))
+                : String.valueOf(meta.getOrDefault("pageTitleEn", "China Visa Guide 2027"));
         String description = "zh".equals(lang)
                 ? String.valueOf(meta.getOrDefault("pageDescZh", "中国签证、免签、过境免签及入境政策完整指南。"))
                 : String.valueOf(meta.getOrDefault("pageDescEn", "Complete guide to China visas, visa-free entry, transit visa-free policies and entry requirements."));
@@ -80,4 +80,3 @@ public class VisaGuideController {
         return "visa-guide";
     }
 }
-

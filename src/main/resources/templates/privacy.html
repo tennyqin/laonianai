@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${lang}">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<th:block th:replace="~{common/share :: metadata(
+    ${lang=='en'?'Privacy Policy | ChinaVisaMap':'隐私政策｜ChinaVisaMap'},
+    ${lang=='en'?'How ChinaVisaMap processes contact details, analytics, saved trip data and advertising data, and how to exercise your privacy rights.':'了解 ChinaVisaMap 如何处理联系信息、访问统计、行程保存数据和广告数据，以及如何行使隐私权利。'})}"></th:block>
+<meta name="robots" content="index,follow">
+<link rel="canonical" th:href="${canonicalUrl}">
+<link rel="alternate" hreflang="en" th:href="${hreflang['en']}"><link rel="alternate" hreflang="zh" th:href="${hreflang['zh']}"><link rel="alternate" hreflang="x-default" th:href="${hreflang['x-default']}">
+<link rel="stylesheet" href="/css/index.css?v=20261227a"><link rel="stylesheet" href="/css/footer.css?20260906">
+<div th:replace="~{common/ga :: google-analytics}"></div>
+<style>.legal-page{max-width:860px;line-height:1.78}.legal-page h1{line-height:1.25}.legal-page section{padding:20px;margin:18px 0;background:#fff;border:1px solid #d1d5db;border-radius:14px}.legal-page h2{line-height:1.35}.legal-page h3{font-size:17px;margin:16px 0 6px}.legal-page a{color:#047857;overflow-wrap:anywhere}.legal-page .legal-lead{font-size:17px;color:#374151}.legal-meta{color:#4b5563;font-size:14px}</style>
+<th:block th:replace="~{common/header :: styles}"></th:block>
+</head>
+<body><div th:replace="~{common/header :: site-header}"></div>
+<main class="container legal-page" id="main-content" tabindex="-1">
+<h1 th:text="${lang=='en'?'Privacy Policy':'隐私政策'}"></h1>
+<p class="legal-lead" th:text="${lang=='en'?'This policy explains what information ChinaVisaMap processes, why we process it, who may receive it and the choices available to you. It covers the website and its bilingual pages, tools, articles and advertising.':'本政策说明 ChinaVisaMap 处理哪些信息、处理目的、可能接收信息的主体以及你可以作出的选择。本政策适用于本站及其中英文页面、查询工具、文章和广告。'}"></p>
+<p class="legal-meta"><strong th:text="${lang=='en'?'Last updated:':'最近更新：'}"></strong> <time th:datetime="${lastModified}" th:text="${lastModified}">2027-01-01</time></p>
+
+<section>
+<h2 th:text="${lang=='en'?'1. Who we are':'一、我们是谁'}"></h2>
+<p th:text="${lang=='en'?'ChinaVisaMap is an independent information website for foreign travelers entering mainland China. It is operated by the ChinaVisaMap site operator (“we”, “us” or “our”). We are not a government body, embassy, visa center or immigration authority. For privacy questions or requests, contact us at the address in section 11.':'ChinaVisaMap 是面向持外国护照进入中国大陆旅客的独立信息网站，由 ChinaVisaMap 站点运营者（下称“我们”）运营。本站不是政府机关、使领馆、签证中心或移民管理机关。如对本政策有疑问或提出隐私请求，请通过第十一部分所列邮箱联系我们。'}"></p>
+</section>
+
+<section>
+<h2 th:text="${lang=='en'?'2. Information we process':'二、我们处理的信息'}"></h2>
+<h3 th:text="${lang=='en'?'Information you provide directly':'你直接提供的信息'}"></h3>
+<p th:text="${lang=='en'?'When you email us about a correction, a partnership or a privacy request, we receive your email address, the content of your message, attachments you choose to send and the time of the exchange. Please do not send passport numbers, identity documents, payment details or other sensitive information unless we specifically ask for it.':'当你通过电子邮件提出纠错、合作或隐私请求时，我们会收到你的电子邮箱地址、邮件内容、你主动发送的附件及沟通时间。请不要发送护照号码、身份证件、支付信息或其他敏感信息，除非我们明确要求。'}"></p>
+<h3 th:text="${lang=='en'?'Information generated when you use the site':'你使用网站时产生的信息'}"></h3>
+<p th:text="${lang=='en'?'Like most websites, our hosting and security systems process technical data such as IP address, browser and device information, requested pages, referring page, timestamps and approximate region. We use this data to deliver pages, protect the service, diagnose errors and prevent abuse.':'与大多数网站一样，我们的托管和安全系统会处理技术数据，例如 IP 地址、浏览器和设备信息、访问的页面、来源页面、访问时间及大致地区。我们使用这些数据来提供页面、保护服务、排查错误和防止滥用。'}"></p>
+<p th:text="${lang=='en'?'Tools on this site run in your browser. Saved trips, itinerary notes and similar preferences may be stored in your browser’s local storage so they remain available when you return. They are not tied to a registered account because the site does not offer user accounts. You can remove them by clearing site data in your browser.':'本站工具在你的浏览器中运行。已保存的行程、行程备注和类似偏好可能存放在浏览器的本地存储中，以便你下次继续使用。本站不提供用户账号，因此这些内容不关联注册账户。你可以通过清除浏览器站点数据将其删除。'}"></p>
+<p th:text="${lang=='en'?'Our analytics events are configured to avoid sending checker dates, free-text search terms and saved notes. Standard page URLs and technical data may still be collected by third-party analytics services described below.':'我们的分析事件配置会避免发送查询日期、自由输入的搜索词和已保存备注。第三方分析服务仍可能按其常规方式收集页面网址和技术数据，详见下文。'}"></p>
+<h3 th:text="${lang=='en'?'Analytics':'访问统计'}"></h3>
+<p th:text="${lang=='en'?'We use Google Analytics 4 and Baidu Analytics to understand how pages are found and used, measure performance and improve content. These services may set cookies or similar identifiers and process device, browser, approximate location and interaction data.':'我们使用 Google Analytics 4 和百度统计来了解页面如何被发现和使用、衡量性能并改进内容。这些服务可能设置 Cookie 或类似标识，并处理设备、浏览器、大致位置和交互数据。'}"></p>
+<h3 th:text="${lang=='en'?'Advertising':'广告'}"></h3>
+<p th:text="${lang=='en'?'We use Google AdSense to display advertising. Google and its advertising partners may use cookies or similar identifiers to deliver ads, limit repetition, measure performance and, where permitted or consented, personalize ads. This may involve IP address, device and browser data, approximate location, pages viewed and interactions with ads. We do not receive your Google account identity from AdSense.':'我们使用 Google AdSense 展示广告。Google 及其广告合作伙伴可能使用 Cookie 或类似标识来投放广告、控制重复展示、衡量效果，并在获准或取得同意的情况下个性化广告。这可能涉及 IP 地址、设备和浏览器数据、大致位置、浏览页面及广告互动。我们不会从 AdSense 获得你的 Google 账号身份。'}"></p>
+<h3 th:text="${lang=='en'?'Outbound links and contact':'外部链接与联系'}"></h3>
+<p th:text="${lang=='en'?'When you follow an official-source link, a Klook booking link or another third-party link, the destination site applies its own privacy policy. We may receive commission information for qualifying bookings, but we do not receive your full payment card details.':'当你打开官方来源链接、Klook 预订链接或其他第三方链接时，目标网站适用其自己的隐私政策。我们可能收到符合条件的预订佣金信息，但不会收到你的完整支付卡信息。'}"></p>
+</section>
+
+<section>
+<h2 th:text="${lang=='en'?'3. Cookies, local storage and your choices':'三、Cookie、本地存储与你的选择'}"></h2>
+<p th:text="${lang=='en'?'We and third parties use storage technologies for basic site operation, saved-trip features, analytics and advertising. You can block or delete cookies in your browser and clear local storage from the browser’s site-data settings. Blocking some storage may affect saved-trip features.':'我们和第三方使用存储技术来实现网站基本运行、行程保存、访问统计和广告展示。你可以在浏览器中阻止或删除 Cookie，并通过浏览器的站点数据设置清除本地存储。阻止部分存储可能影响行程保存功能。'}"></p>
+<p th:text="${lang=='en'?'For advertising choices, you can use Google Ads Settings and the links below. Where applicable law requires consent for non-essential analytics or advertising technologies, the site uses the consent controls made available through its configured Google consent tools where required. You can withdraw consent at any time by changing the available consent choice, clearing cookies or changing your browser settings; withdrawal does not affect processing that occurred before withdrawal.':'关于广告选择，你可以使用 Google 广告设置和下方链接。适用法律要求就非必要分析或广告技术取得同意时，本站会按配置在需要地区使用 Google 同意工具提供的选择控件。你可以随时通过更改可用的同意选项、清除 Cookie 或调整浏览器设置撤回同意；撤回不影响撤回前已经进行的处理。'}"></p>
+<p><a href="https://policies.google.com/technologies/partner-sites" th:text="${lang=='en'?'How Google uses information from sites that use its services':'Google 如何使用使用其服务的网站所提供的信息'}"></a> · <a href="https://adssettings.google.com/" th:text="${lang=='en'?'Google Ads Settings':'Google 广告设置'}"></a> · <a href="https://policies.google.com/privacy" th:text="${lang=='en'?'Google Privacy Policy':'Google 隐私政策'}"></a></p>
+</section>
+
+<section>
+<h2 th:text="${lang=='en'?'4. Purposes and legal bases':'四、处理目的与合法依据'}"></h2>
+<p th:text="${lang=='en'?'We process personal data to operate and secure the site, provide tools and content, answer messages, understand and improve performance, display advertising that supports the service, prevent fraud or abuse and comply with legal obligations. Depending on the law that applies to you, our bases may be your consent (for example, non-essential analytics or advertising storage where consent is required), our legitimate interests in operating and securing the site, steps needed to respond to your request, and compliance with legal obligations.':'我们处理个人数据的目的包括：运行和保护网站、提供工具和内容、回复信息、了解并改进网站表现、展示支持服务运营的广告、防止欺诈或滥用以及履行法律义务。根据适用于你的法律，我们的依据可能包括你的同意（例如在需要同意的地区使用非必要分析或广告存储）、我们运营和保护网站的合法利益、回应你的请求所必需的处理，以及遵守法律义务。'}"></p>
+</section>
+
+<section>
+<h2 th:text="${lang=='en'?'5. Sharing and international processing':'五、共享与跨境处理'}"></h2>
+<p th:text="${lang=='en'?'We do not sell personal information. We share data with service providers that help us run the site, including hosting and content-delivery providers, email services, Google (Analytics and AdSense) and Baidu (analytics). Advertising partners may receive data directly from your browser under their own policies. These providers may process information in other countries or regions; where required, we use contractual or other safeguards and rely on the choices described in this policy. We may also disclose information when required by law, to protect rights or safety, or in connection with a good-faith legal request.':'我们不会出售个人信息。我们会与帮助运营网站的服务提供商共享数据，包括托管和内容分发服务、邮件服务、Google（分析及 AdSense）和百度（分析）。广告合作伙伴可能按照其自身政策直接从你的浏览器接收数据。这些提供商可能在其他国家或地区处理信息；在需要时，我们会采用合同或其他保障措施，并遵循本政策所述的选择。在法律要求、保护权利或安全，或回应善意法律请求时，我们也可能披露信息。'}"></p>
+</section>
+
+<section>
+<h2 th:text="${lang=='en'?'6. Retention':'六、保留期限'}"></h2>
+<p th:text="${lang=='en'?'We keep server logs only for the period needed for security, troubleshooting and service operation, unless a longer period is required by law. Contact messages are kept until the request is resolved and for a reasonable period afterwards where needed to document or defend the matter. Analytics and advertising data are retained according to the settings and policies of the relevant provider. Local storage remains in your browser until you clear it.':'我们会仅在安全、故障排查和网站运营所需期间保留服务器日志，法律要求更长保留期的除外。联系邮件会保留至请求处理完毕，并在之后为记录或处理相关事项所合理需要的期间内保留。分析和广告数据按照相关服务商的设置和政策保留。本地存储会一直保留在你的浏览器中，直至你清除。'}"></p>
+</section>
+
+<section>
+<h2 th:text="${lang=='en'?'7. Security':'七、信息安全'}"></h2>
+<p th:text="${lang=='en'?'We use reasonable technical and organizational measures to protect information. No internet transmission or storage method is completely secure, so we cannot guarantee absolute security. Please do not send passport numbers, identity documents, payment details or other sensitive information by email unless we specifically request it.':'我们采取合理的技术和组织措施保护信息。但任何互联网传输或存储方式都无法做到绝对安全，因此我们无法保证绝对安全。除非我们明确要求，请不要通过电子邮件发送护照号码、身份证件、支付信息或其他敏感信息。'}"></p>
+</section>
+
+<section>
+<h2 th:text="${lang=='en'?'8. Your rights':'八、你的权利'}"></h2>
+<p th:text="${lang=='en'?'Depending on applicable law, you may have the right to request access to, correction of or deletion of your personal data; to object to or restrict certain processing; to data portability; to withdraw consent; and to lodge a complaint with a supervisory authority. This includes rights available under the GDPR and UK GDPR where applicable, Swiss data protection law, and the Personal Information Protection Law of the People’s Republic of China where applicable. To exercise a right, email us with enough detail for us to locate the relevant information. We may need to verify your request before acting. Exercising privacy rights will not lead to discriminatory treatment.':'根据适用法律，你可能有权请求访问、更正或删除你的个人数据；反对或限制某些处理；要求数据可携带；撤回同意；以及向监管机构投诉。在适用情况下，这包括 GDPR、英国 GDPR、瑞士数据保护法以及中华人民共和国个人信息保护法提供的权利。行使权利时，请通过电子邮件提供足以让我们查找相关信息的详情。在处理前，我们可能需要核实你的请求。行使隐私权利不会导致歧视性待遇。'}"></p>
+</section>
+
+<section>
+<h2 th:text="${lang=='en'?'9. Children':'九、未成年人'}"></h2>
+<p th:text="${lang=='en'?'The site is not directed to children under 13, and we do not knowingly collect their personal information. If the law where you live sets a higher age for consent, that age applies. If you believe a child has sent us personal information, contact us and we will take appropriate steps to delete it.':'本站不面向 13 岁以下儿童，我们也不会明知而收集儿童个人信息。如果你所在法律辖区的同意年龄更高，则适用该年龄。如果你认为儿童向我们发送了个人信息，请联系我们，我们将采取适当措施删除。'}"></p>
+</section>
+
+<section>
+<h2 th:text="${lang=='en'?'10. Changes to this policy':'十、政策更新'}"></h2>
+<p th:text="${lang=='en'?'We may update this policy to reflect changes in the site, service providers or law. We will post the revised policy with a new update date. Where required, we will ask for fresh consent or provide additional notice. The rules for a particular destination are separate from this privacy policy and are described in the relevant guide and official sources.':'我们可能根据网站、服务提供商或法律变化更新本政策。修订后的政策会刊载更新日期。在法律要求时，我们会重新征求同意或提供额外通知。具体目的地的入境规则与本隐私政策相互独立，以相关指南和官方来源为准。'}"></p>
+</section>
+
+<section>
+<h2 th:text="${lang=='en'?'11. Contact':'十一、联系我们'}"></h2>
+<p><span th:if="${lang=='en'}">For privacy requests or questions about this policy, send an email to </span><span th:if="${lang!='en'}">如提出隐私请求或对本政策有疑问，请发送邮件至 </span><a th:href="${'mailto:' + contactEmail}" th:text="${contactEmail}"></a><span th:if="${lang=='en'}">. Please include the page or service concerned and the right you wish to exercise. Do not send identity documents unless we ask for them.</span><span th:if="${lang!='en'}">。请说明相关页面或服务以及你希望行使的权利。除非我们要求，请勿发送身份证件。</span></p>
+<p><a th:href="@{/about(lang=${lang})}" th:text="${lang=='en'?'About our sources and verification':'了解我们的来源与核验方法'}"></a> · <a th:href="@{/terms(lang=${lang})}" th:text="${lang=='en'?'Terms of use':'使用条款'}"></a> · <a th:href="@{/contact(lang=${lang})}" th:text="${lang=='en'?'Contact':'联系我们'}"></a></p>
+</section>
+</main>
+<div th:replace="~{common/footer :: footer}"></div>
+</body>
+</html>

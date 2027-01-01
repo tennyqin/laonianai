@@ -4,6 +4,7 @@ import com.chinavisamap.service.CityGuideService;
 import com.chinavisamap.service.CityGuideService.City;
 import com.chinavisamap.service.CityGuideService.Photo;
 import com.chinavisamap.service.PolicyRuleEngine;
+import com.chinavisamap.service.PartnerOfferService;
 import com.chinavisamap.service.SeoService;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -33,14 +34,17 @@ public class CityController {
     private final CityTripService trips;
     private final SeoService seo;
     private final ObjectMapper mapper;
+    private final PartnerOfferService partnerOffers;
 
     public CityController(CityGuideService cities, PolicyRuleEngine rules,
-                          SeoService seo, ObjectMapper mapper, CityTripService trips) {
+                          SeoService seo, ObjectMapper mapper, CityTripService trips,
+                          PartnerOfferService partnerOffers) {
         this.trips = trips;
         this.cities = cities;
         this.rules = rules;
         this.seo = seo;
         this.mapper = mapper;
+        this.partnerOffers = partnerOffers;
     }
 
     @PostMapping("/api/city-trip")
@@ -116,6 +120,7 @@ public class CityController {
         lang = seo.normalizeLang(lang);
         model.addAttribute("city", city);
         model.addAttribute("copy", city.copy(lang));
+        model.addAttribute("partnerOffers", partnerOffers.forCity(slug, lang));
         model.addAttribute("next", cities.find(city.next));
         model.addAttribute("area", cities.area(city, lang));
         model.addAttribute("ports", cities.cityPorts(city, lang));

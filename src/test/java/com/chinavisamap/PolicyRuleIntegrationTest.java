@@ -190,7 +190,7 @@ class PolicyRuleIntegrationTest {
             assertFalse(loc.contains("entryMode"));
         }
         List<Map<String,Object>> articles=mapper.readValue(new org.springframework.core.io.ClassPathResource("articles.json").getInputStream(),List.class);
-        assertEquals(98,articles.size());
+        assertEquals(99,articles.size());
         assertTrue(locations.contains("https://chinavisamap.com/articles/hainan-visa-free-30-days-guangzhou-transfer?lang=zh"));
         for(Map<String,Object> a:articles)for(String lang:Arrays.asList("en","zh"))assertTrue(locations.contains("https://chinavisamap.com/articles/"+a.get("id")+"?lang="+lang));
         for(String lang:Arrays.asList("en","zh")){
@@ -236,11 +236,16 @@ class PolicyRuleIntegrationTest {
         }
     }
     @Test void allRecordedPolicyRoutesAndArticlesRender() throws Exception {
+        String sitemap = mvc.perform(get("/sitemap.xml")).andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString();
         for(String type:Arrays.asList("unilateral","mutual","transit","hainan")) {
             Map<String,Object> countries=mapper.readValue(new org.springframework.core.io.ClassPathResource(type+".json").getInputStream(),Map.class);
             for(String key:countries.keySet()) for(String lang:Arrays.asList("en","zh")) {
                 String code=resolver.routeCode(key);
-                mvc.perform(get("/country/"+code+"/"+type).param("lang",lang)).andExpect(status().isOk());
+                String html=mvc.perform(get("/country/"+code+"/"+type).param("lang",lang)).andExpect(status().isOk())
+                        .andReturn().getResponse().getContentAsString(java.nio.charset.StandardCharsets.UTF_8);
+                assertTrue(html.contains("<meta name=\"robots\" content=\"index,follow\">"),code+"/"+type+":"+lang);
+                assertTrue(sitemap.contains("<loc>https://chinavisamap.com/country/"+code+"/"+type+"?lang="+lang+"</loc>"),code+"/"+type+":"+lang);
                 mvc.perform(get("/country/"+code).param("lang",lang)).andExpect(status().isOk());
             }
         }

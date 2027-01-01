@@ -33,7 +33,7 @@ public class SiteMetadataService {
 
     public String lastVerified() {
         String value = text("siteDataLastVerified");
-        return value.isEmpty() ? "2026-09-13" : value;
+        return value.isEmpty() ? "2027-01-01" : value;
     }
 
     public String verificationLabel(String lang) {
@@ -44,12 +44,12 @@ public class SiteMetadataService {
 
     public String contentLastModified() {
         String value = text("siteContentLastModified");
-        return value.isEmpty() ? "2026-09-24" : value;
+        return value.isEmpty() ? "2027-01-01" : value;
     }
 
     public String sitemapBaselineLastModified() {
         String value = text("siteSitemapBaselineLastModified");
-        return value.isEmpty() ? "2026-09-16" : value;
+        return value.isEmpty() ? "2027-01-01" : value;
     }
 
     public String pageLastModified(String path) {

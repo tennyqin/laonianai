@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${lang}">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<th:block th:replace="~{common/share :: metadata(
+    ${lang=='en'?'Contact ChinaVisaMap | Corrections and Privacy Requests':'联系 ChinaVisaMap｜纠错、隐私请求与合作'},
+    ${lang=='en'?'Email ChinaVisaMap to report a policy correction, make a privacy request or discuss a partnership. Include the page URL and an official source for corrections.':'通过电子邮件联系 ChinaVisaMap，提交政策纠错、隐私请求或合作咨询。纠错时请附页面地址和官方来源。'})}"></th:block>
+<meta name="robots" content="index,follow">
+<link rel="canonical" th:href="${canonicalUrl}">
+<link rel="alternate" hreflang="en" th:href="${hreflang['en']}"><link rel="alternate" hreflang="zh" th:href="${hreflang['zh']}"><link rel="alternate" hreflang="x-default" th:href="${hreflang['x-default']}">
+<link rel="stylesheet" href="/css/index.css?v=20261227a"><link rel="stylesheet" href="/css/footer.css?20260906">
+<div th:replace="~{common/ga :: google-analytics}"></div>
+<style>.legal-page{max-width:860px;line-height:1.78}.legal-page h1{line-height:1.25}.legal-page section{padding:20px;margin:18px 0;background:#fff;border:1px solid #d1d5db;border-radius:14px}.legal-page h2{line-height:1.35}.legal-page a{color:#047857;overflow-wrap:anywhere}.legal-page .legal-lead{font-size:17px;color:#374151}.legal-meta{color:#4b5563;font-size:14px}.contact-card{padding:20px;border:1px solid #a7f3d0;background:#f0fdf4;border-radius:14px}.contact-card a{font-size:21px;font-weight:800}</style>
+<th:block th:replace="~{common/header :: styles}"></th:block>
+</head>
+<body><div th:replace="~{common/header :: site-header}"></div>
+<main class="container legal-page" id="main-content" tabindex="-1">
+<h1 th:text="${lang=='en'?'Contact ChinaVisaMap':'联系 ChinaVisaMap'}"></h1>
+<p class="legal-lead" th:text="${lang=='en'?'ChinaVisaMap is maintained as an independent information site. Email is the best way to reach us with corrections, privacy requests, accessibility issues or partnership questions.':'ChinaVisaMap 是独立维护的信息网站。如你希望提交纠错、隐私请求、无障碍问题或合作咨询，电子邮件是最直接的联络方式。'}"></p>
+<div class="contact-card">
+<p><strong th:text="${lang=='en'?'Email':'电子邮箱'}"></strong><span th:if="${lang != 'en'}">：</span><span th:if="${lang == 'en'}">: </span><a th:href="${'mailto:' + contactEmail}" th:text="${contactEmail}"></a></p>
+<p class="legal-meta" th:text="${lang=='en'?'We reply when we can. Complex privacy or partnership requests may take longer.':'我们会在条件允许时回复；较复杂的隐私或合作请求可能需要更长时间。'}"></p>
+</div>
+
+<section>
+<h2 th:text="${lang=='en'?'Report a policy correction':'政策纠错'}"></h2>
+<p th:text="${lang=='en'?'If a page has an outdated country list, stay limit, effective date, port or source link, please include:':'如页面中的国家名单、停留期限、生效日期、口岸或来源链接有误，请提供：'}"></p>
+<ul>
+<li th:text="${lang=='en'?'The full page URL and your language (English or Chinese).':'完整的页面网址及语言版本（英文或中文）。'}"></li>
+<li th:text="${lang=='en'?'The sentence or data you believe is wrong.':'你认为有误的句子或数据。'}"></li>
+<li th:text="${lang=='en'?'A link to an official MFA, NIA, embassy or consulate source. Screenshots are helpful, but a link is more useful.':'外交部、国家移民管理局、使领馆等官方来源的链接；截图也可以，但链接更有帮助。'}"></li>
+<li th:text="${lang=='en'?'Your travel date only if the issue depends on when a rule takes effect. Do not send your passport or other identity documents.':'仅在问题取决于规则生效日期时，说明计划出行日期。请勿发送护照或其他身份证件。'}"></li>
+</ul>
+<p th:text="${lang=='en'?'We review corrections against the cited source and update the page, date and site metadata when appropriate. A correction request does not guarantee a particular result.':'我们会对照所引官方来源复核，并在适当情况下更新页面、日期和站点元数据。提出纠错请求并不保证得到特定处理结果。'}"></p>
+</section>
+
+<section>
+<h2 th:text="${lang=='en'?'Privacy and data requests':'隐私与数据请求'}"></h2>
+<p th:text="${lang=='en'?'To request access, correction or deletion of personal data, or to ask about cookies and advertising, email us with the subject “Privacy Request”. Tell us what data or page the request concerns and how we can contact you. We may need to verify the request before acting. See the Privacy Policy for the categories of data we process and your rights.':'如希望访问、更正或删除个人数据，或咨询 Cookie 与广告问题，请发送邮件并将主题写为“隐私请求”。请说明请求涉及的数据或页面以及联系方式。处理前我们可能需要核实请求。有关我们处理的数据类别和你的权利，请查看隐私政策。'}"></p>
+<p><a th:href="@{/privacy(lang=${lang})}" th:text="${lang=='en'?'Read the Privacy Policy':'查看隐私政策'}"></a></p>
+</section>
+
+<section>
+<h2 th:text="${lang=='en'?'Travel and visa questions':'旅行与签证问题'}"></h2>
+<p th:text="${lang=='en'?'We cannot give individual visa advice, predict a border decision or respond to urgent travel problems. Before travelling, check the official sources linked from the relevant country guide and contact the competent Chinese embassy, consulate or border inspection authority. If you believe you are in immediate danger, contact local emergency services.':'我们无法提供个别签证意见、预测边检决定或处理紧急旅行问题。出行前，请查阅相关国家指南链接的官方来源，并联系主管的中国使领馆或边检机关。如你认为自己面临即时危险，请联系当地紧急服务。'}"></p>
+</section>
+
+<section>
+<h2 th:text="${lang=='en'?'Partnerships, advertising and corrections of attribution':'合作、广告与署名更正'}"></h2>
+<p th:text="${lang=='en'?'For advertising, affiliate, content licensing or media enquiries, use the subject “Partnership”. For a photo or quotation attribution correction, include the page URL and the attribution you want us to review. Advertising and commissions do not determine our policy answers or editorial conclusions.':'如咨询广告、推广合作、内容授权或媒体事宜，请将邮件主题写为“合作”。如请求更正图片或引用署名，请提供页面网址和希望我们复核的署名信息。广告和佣金不会决定我们的政策结论或编辑判断。'}"></p>
+</section>
+
+<section>
+<h2 th:text="${lang=='en'?'What not to send':'请勿发送的内容'}"></h2>
+<p th:text="${lang=='en'?'Do not email passport numbers, copies of identity documents, payment card details, passwords or other sensitive information. We do not need these to answer a correction or privacy question.':'请勿通过电子邮件发送护照号码、身份证件复印件、支付卡信息、密码或其他敏感信息。回复纠错或隐私问题并不需要这些材料。'}"></p>
+</section>
+</main>
+<div th:replace="~{common/footer :: footer}"></div>
+</body>
+</html>

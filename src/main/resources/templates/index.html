@@ -170,11 +170,18 @@
         </section>
         <th:block th:unless="${searched}">
             <section class="section policy-update" aria-labelledby="policy-news">
-                <h2 id="policy-news" th:text="${zh?'出行前的政策提醒':'Policy updates before you travel'}"></h2>
+                <h2 id="policy-news" th:text="${zh?'2027年来华政策提醒':'2027 China policy check before you travel'}"></h2>
                 <div class="alert-block expiry-block">
-                    <strong th:text="${lang == 'en' ? 'Check the policy end date' : '确认政策截止日期'}"></strong>
+                    <strong th:text="${lang == 'en' ? 'Unilateral visa-free deadlines for 2027 and 2028' : '2027—2028年单方面免签截止日期'}"></strong>
                     <p th:text="${lang == 'en' ? expiryNote : expiryNoteZh}"></p>
                     <a th:href="${expiryNoticeUrl}" th:text="${lang == 'en' ? 'Official extension notice' : '官方延期公告'}"></a>
+                </div>
+                <div class="alert-block" style="background:#eff6ff;border-color:#bfdbfe;">
+                    <strong th:text="${zh?'2027年2月1日起：海南免签可经广州白云机场中转':'What changes on February 1, 2027? Hainan transfers via Guangzhou Baiyun'}"></strong>
+                    <p th:text="${zh?'符合条件的海南免签旅客可经广州白云国际机场中转入出境：入境后24小时内须搭乘国内航班前往海南，出境经白云中转须在24小时内离境，每次中转期间限在广州市内活动。':'From February 1, 2027, eligible Hainan visa-free travelers may enter or exit through Guangzhou Baiyun International Airport. Arriving passengers must take a domestic flight to Hainan within 24 hours; departing passengers must leave China within 24 hours of the connection. Stay within Guangzhou during each transfer.'}"></p>
+                    <a th:href="@{/articles/hainan-visa-free-30-days-guangzhou-transfer(lang=${lang})}" th:text="${zh?'查看81国名单、中转示例与停留期限':'See the 81-country list, transfer examples and stay limits'}"></a>
+                    <span aria-hidden="true"> · </span>
+                    <a th:href="@{/articles/china-visa-free-policy-2027(lang=${lang})}" th:text="${zh?'查看2027年中国免签政策最新盘点':'Read the 2027 China visa-free policy roundup'}"></a>
                 </div>
             </section>
             <nav id="policies" class="policy-links" th:aria-label="${zh?'政策分类':'Policy sections'}">

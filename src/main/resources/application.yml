@@ -3,6 +3,10 @@ analytics:
   enabled: true
   allowed-hosts: chinavisamap.com,www.chinavisamap.com
 
+# Google AdSense loads only on the production hosts below. Set false to suspend it.
+ads:
+  enabled: true
+
 # ================= 核心服务器配置 =================
 server:
   port: 8080

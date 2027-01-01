@@ -10,12 +10,15 @@
     <span class="footer-divider">|</span>
     <a th:href="@{/about(lang=${lang})}" th:text="${lang=='en'?'Sources & verification':'政策来源与核验'}"></a>
     <span class="footer-divider">|</span>
-    <a href="#" id="contact-link" class="footer-contact-link"><svg class="footer-email-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg><span th:if="${lang == 'en'}">Contact Webmaster</span><span th:if="${lang != 'en'}">联系站长</span></a>
+    <a th:href="@{/about(lang=${lang})}+'#partner-disclosure'" th:text="${lang=='en'?'Partner disclosure':'推广披露'}"></a>
+    <span class="footer-divider">|</span>
+    <a th:href="@{/privacy(lang=${lang})}" th:text="${lang=='en'?'Privacy':'隐私政策'}"></a>
+    <span class="footer-divider">|</span>
+    <a th:href="@{/terms(lang=${lang})}" th:text="${lang=='en'?'Terms':'使用条款'}"></a>
+    <span class="footer-divider">|</span>
+    <a th:href="@{/contact(lang=${lang})}" class="footer-contact-link"><svg class="footer-email-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg><span th:if="${lang == 'en'}">Contact</span><span th:if="${lang != 'en'}">联系我们</span></a>
     <style>.footer-content-cluster{max-width:980px;margin:0 auto 24px;padding:16px;border:1px solid #d1fae5;background:#f7fffb;border-radius:14px;text-align:left}.footer-content-cluster strong{display:block;color:#065f46;margin-bottom:10px}.footer-link-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 14px}.footer-link-grid a{color:#047857;font-size:13px;line-height:1.5}.footer-link-grid a:hover{text-decoration:underline}@media(max-width:640px){.footer-link-grid{grid-template-columns:1fr}.footer-content-cluster{margin-left:12px;margin-right:12px}}</style>
     <script>(function(){
-        var link=document.getElementById('contact-link');
-        if(link){link.addEventListener('click',function(e){e.preventDefault();window.location.href='mailto:'+'tennyqin1988'+'@'+'gmail.com';});}
-
         // The eligibility checker uses compact machine values internally. Never expose those
         // values directly to users, especially on Chinese pages.
         if(document.documentElement.lang==='zh'){

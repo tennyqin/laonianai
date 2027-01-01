@@ -83,12 +83,13 @@ public class IndexController {
 
         String siteName = String.valueOf(allData.getOrDefault("siteName", "ChinaVisaMap"));
         String title = "zh".equals(currentLang)
-                ? String.valueOf(allData.getOrDefault("siteTitleZh", "2026中国免签政策指南"))
-                : String.valueOf(allData.getOrDefault("siteTitle", "China Visa-Free Policy 2026"));
+                ? String.valueOf(allData.getOrDefault("siteTitleZh", "2027中国免签政策指南"))
+                : String.valueOf(allData.getOrDefault("siteTitle", "China Visa-Free Policy 2027"));
         String description = "zh".equals(currentLang)
                 ? String.valueOf(allData.getOrDefault("siteDescZh", ""))
                 : String.valueOf(allData.getOrDefault("siteDesc", ""));
-        model.addAttribute("structuredData", structuredDataService.buildHome(currentLang, siteName, title, description));
+        model.addAttribute("structuredData", structuredDataService.buildHome(
+                currentLang, siteName, title, description, homeFaqs()));
 
         if (keyword == null || keyword.trim().isEmpty()) {
             return "index";
@@ -236,5 +237,11 @@ public class IndexController {
 
     private String normalize(Object value) {
         return value == null ? "" : String.valueOf(value).trim().toLowerCase(Locale.ROOT);
+    }
+
+    @SuppressWarnings("unchecked")
+    private List<Map<String, Object>> homeFaqs() {
+        Object faqs = allData.get("faqs");
+        return faqs instanceof List ? (List<Map<String, Object>>) faqs : Collections.emptyList();
     }
 }

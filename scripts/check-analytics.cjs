@@ -199,3 +199,18 @@ test('production analytics SDK waits for page load and an idle slot', () => {
     assert.equal(scripts.length, 1);
     assert.equal(scripts[0].src, 'https://www.googletagmanager.com/gtag/js?id=G-829K3T2NNP');
 });
+
+test('affiliate clicks record the product and placement without extra link data', () => {
+    const page = analytics('chinavisamap.com', 'city');
+    const events = page.click('https://affiliate.klook.com/redirect?aid=150588', 'affiliate_click', {
+        affiliateProduct: 'zhangjiajie-national-forest-park-ticket',
+        affiliatePlacement: 'city_partner_offers',
+        email: 'private'
+    });
+    assert.equal(events.length, 1);
+    assert.equal(events[0][1], 'affiliate_click');
+    assert.equal(events[0][2].affiliate_product, 'zhangjiajie-national-forest-park-ticket');
+    assert.equal(events[0][2].affiliate_placement, 'city_partner_offers');
+    assert.equal(events[0][2].page_kind, 'city');
+    assert.doesNotMatch(JSON.stringify(events[0][2]), /private/);
+});

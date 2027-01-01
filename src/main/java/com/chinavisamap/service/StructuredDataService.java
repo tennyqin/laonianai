@@ -26,6 +26,11 @@ public class StructuredDataService {
     }
 
     public String buildHome(String lang, String siteName, String title, String description) {
+        return buildHome(lang, siteName, title, description, Collections.emptyList());
+    }
+
+    public String buildHome(String lang, String siteName, String title, String description,
+                            List<Map<String, Object>> faqs) {
         Map<String, Object> graph = new LinkedHashMap<>();
         List<Map<String, Object>> items = new ArrayList<>();
 
@@ -62,6 +67,36 @@ public class StructuredDataService {
         webpage.put("dateModified", siteMetadataService.pageLastModified("/"));
         items.add(webpage);
 
+        // The FAQ block is visible on the homepage. Mirror those exact questions in
+        // JSON-LD so crawlers receive the same 2027 policy answers as readers.
+        if (faqs != null && !faqs.isEmpty()) {
+            List<Map<String, Object>> questions = new ArrayList<>();
+            for (Map<String, Object> faq : faqs) {
+                if (faq == null) continue;
+                boolean zh = "zh".equals(lang);
+                String question = stringValue(faq.get(zh ? "qZh" : "q"));
+                String answer = stringValue(faq.get(zh ? "aZh" : "a"));
+                if (isBlank(question) || isBlank(answer)) continue;
+                Map<String, Object> questionNode = new LinkedHashMap<>();
+                questionNode.put("@type", "Question");
+                questionNode.put("name", question);
+                Map<String, Object> acceptedAnswer = new LinkedHashMap<>();
+                acceptedAnswer.put("@type", "Answer");
+                acceptedAnswer.put("text", answer);
+                questionNode.put("acceptedAnswer", acceptedAnswer);
+                questions.add(questionNode);
+            }
+            if (!questions.isEmpty()) {
+                Map<String, Object> faqPage = new LinkedHashMap<>();
+                faqPage.put("@type", "FAQPage");
+                faqPage.put("@id", BASE_URL + "/?lang=" + lang + "#faq");
+                faqPage.put("inLanguage", lang);
+                faqPage.put("isPartOf", Collections.singletonMap("@id", BASE_URL + "/?lang=" + lang + "#webpage"));
+                faqPage.put("mainEntity", questions);
+                items.add(faqPage);
+            }
+        }
+
         graph.put("@context", "https://schema.org");
         graph.put("@graph", items);
         return toJson(graph);
@@ -88,7 +123,11 @@ public class StructuredDataService {
             if (!isBlank(resolvedTitle)) title = resolvedTitle;
             if (!isBlank(resolvedDesc)) description = resolvedDesc;
         }
-        if (isBlank(title)) title = name + " China Visa-Free Policy 2026";
+        if (isBlank(title)) {
+            String verified = siteMetadataService.lastVerified();
+            String policyYear = verified.length() >= 4 ? verified.substring(0, 4) : "2027";
+            title = name + " China Visa-Free Policy " + policyYear;
+        }
         if (isBlank(description)) description = name + " China visa-free policy, stay duration, requirements and entry information.";
 
         String canonicalRoute = canonicalCountryRoute(detail.getCode());
